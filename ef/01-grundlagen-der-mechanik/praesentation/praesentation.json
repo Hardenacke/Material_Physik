@@ -81,6 +81,21 @@
         "D = 50 N/m, s = 4 cm. Was zeigt der Federkraftmesser an?",
         "6 N nach rechts, 4 N nach links. Wie groß ist die Resultierende und wohin zeigt sie?"
       ]
+    },
+    {
+      "title": "Die Newtonschen Axiome",
+      "learned": [
+        "Im Inertialsystem bleibt bei ΣF = 0 die Geschwindigkeit konstant.",
+        "Bei konstanter Masse zeigt die Beschleunigung in Richtung der resultierenden Kraft.",
+        "Wechselwirkungskräfte sind gleich groß und entgegengesetzt. Sie wirken auf verschiedene Körper."
+      ],
+      "experiment": "Ziehe eine Karte unter einer Münze ruckartig weg. Die Reibung wirkt nur kurz. Die Münze bewegt sich seitlich kaum und fällt in den Becher.",
+      "key": "ΣF = m · a (vektoriell, im Inertialsystem bei konstanter Masse)",
+      "check": [
+        "Wohin rutscht lose Ladung beim Bremsen?",
+        "ΣF = 8 N, m = 2 kg. Wie groß ist a?",
+        "Ein Ruderblatt drückt Wasser nach hinten. Welche Gegenkraft wirkt?"
+      ]
     }
   ],
   "klp": {
