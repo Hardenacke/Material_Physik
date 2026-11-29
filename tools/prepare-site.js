@@ -6,7 +6,11 @@ const SITE = path.join(ROOT, "_site");
 
 function copy(source, destination) {
   if (!fs.existsSync(source)) return;
-  fs.cpSync(source, destination, { recursive: true, force: true });
+  fs.cpSync(source, destination, {
+    recursive: true,
+    force: true,
+    filter: (entry) => path.basename(entry) !== "_lehrkraft"
+  });
 }
 
 function isContentRoot(name) {

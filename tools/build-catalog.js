@@ -42,7 +42,8 @@ const CATEGORY_BY_FOLDER = {
 
 const RESOURCE_LABELS = {
   aufgabe: { category: "Zusatzaufgabe", label: "Aufgabe" },
-  klausurvorbereitung: { category: "Klausurvorbereitung", label: "Klausurvorbereitung" }
+  klausurvorbereitung: { category: "Klausurvorbereitung", label: "Klausurvorbereitung" },
+  pruefung: { category: "Leistungsüberprüfung", label: "Passwortgeschützt" }
 };
 
 const SUPPORT_DIR_NAME = "unterstuetzung";
