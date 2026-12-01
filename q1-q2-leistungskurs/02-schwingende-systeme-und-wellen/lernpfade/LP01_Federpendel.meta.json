@@ -1,0 +1,7 @@
+{
+  "title": "Federpendel",
+  "description": "Den Einfluss von Masse und Federkonstante getrennt untersuchen und dieselbe unbekannte Feder statisch sowie dynamisch bestimmen.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 101
+}

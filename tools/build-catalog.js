@@ -166,7 +166,9 @@ function createLearningPath(htmlPath, metaPath, fallbackName) {
     title: meta.title || htmlInfo.title || humanize(fallbackName),
     description: meta.description || htmlInfo.description || "",
     order: toNumber(meta.order, 9999),
-    url: repoRelative(htmlPath)
+    url: repoRelative(htmlPath),
+    ...(meta.type === "schluesselexperiment" ? { label: "Schlüsselexperiment" } : {}),
+    ...(meta.level ? { level: meta.level } : {})
   };
 }
 

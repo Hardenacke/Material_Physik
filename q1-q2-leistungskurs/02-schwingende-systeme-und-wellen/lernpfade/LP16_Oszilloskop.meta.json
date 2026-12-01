@@ -1,0 +1,7 @@
+{
+  "title": "Oszilloskop und digitale Messwerterfassung",
+  "description": "Messmethode für Schwingungsversuche. Zeitbasis und Spannungsskala passend einstellen und Frequenz sowie Scheitelwert korrekt ablesen.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 116
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Modellversuch zur Freileitung",
+  "description": "Anwendung zum elektrischen Energietransport. Leitungsverluste bei klar festgelegten Vergleichsbedingungen bestimmen und eine technische Maßnahme begründen.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 115
+}

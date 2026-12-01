@@ -1,0 +1,7 @@
+{
+  "title": "Michelson-Interferometer",
+  "description": "Aus der Änderung eines Interferenzsignals eine Spiegelverschiebung bestimmen und den doppelten Lichtweg erklären.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 128
+}

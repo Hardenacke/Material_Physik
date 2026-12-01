@@ -1,0 +1,7 @@
+{
+  "title": "Generator",
+  "description": "Spulenstellung, Fluss und Spannung synchron zuordnen und den Einfluss der Drehzahl erklären.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 113
+}

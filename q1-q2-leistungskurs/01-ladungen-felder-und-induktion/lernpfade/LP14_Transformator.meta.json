@@ -1,0 +1,7 @@
+{
+  "title": "Transformator",
+  "description": "Anwendung der elektromagnetischen Induktion. Spannungsübersetzung messen und die Unterschiede zwischen Leerlauf, Last und realen Verlusten erklären.",
+  "type": "schluesselexperiment",
+  "level": "LK",
+  "order": 114
+}

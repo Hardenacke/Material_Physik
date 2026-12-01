@@ -296,9 +296,11 @@ function renderResourceLink(item, theme, learningPath = false) {
   copy.appendChild(createText("span", learningPath ? "path-title" : "file-title", item.title));
   if (item.description) copy.appendChild(createText("span", "file-description", item.description));
   link.appendChild(copy);
-  if (!learningPath) {
+  if (!learningPath || item.label || item.level) {
     const meta = createText("span", "file-meta", "");
-    meta.appendChild(createText("span", "badge", item.label || item.category || "Datei"));
+    if (item.label || !learningPath) {
+      meta.appendChild(createText("span", "badge", item.label || item.category || "Datei"));
+    }
     if (item.level) meta.appendChild(createText("span", "badge soft", item.level));
     if (item.type) meta.appendChild(createText("span", "badge soft", item.type));
     link.appendChild(meta);
