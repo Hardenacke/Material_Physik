@@ -36,6 +36,11 @@ Neue Materialien immer in das fachlich passende Themenfeld einordnen.
 
 Bestehende Ordnerstrukturen nicht ohne ausdrückliche Anweisung verändern.
 
+## Lokale Browsertests unter Windows
+
+- Edge-Tests mit Playwright direkt im Hintergrund starten (`headless: true`, `chromiumSandbox: true`). Für den Start außerhalb der Codex-Dateisystem-Sandbox `require_escalated` verwenden. Direkte Edge-Starts aus dieser Dateisystem-Sandbox haben wiederholt den Windows-Anwendungsfehler `0x80000003` ausgelöst.
+- Ein temporäres Testprofil unter `.build/` verwenden und den Testbrowser in `finally` schließen. Persönliche Edge-Profile und bereits geöffnete Browserfenster bleiben unberührt.
+
 ## Git
 
 Keine Commits und keine Pushes ohne ausdrückliche Aufforderung durchführen.
