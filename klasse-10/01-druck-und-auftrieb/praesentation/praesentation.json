@@ -61,7 +61,23 @@
     "Wovon hängt der Schweredruck in einer Flüssigkeit ab?",
     "Wann schwebt ein Körper in einer Flüssigkeit?"
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "title": "Auftriebskraft – Steigen, Schweben, Sinken",
+      "learned": [
+        "Die Auftriebskraft wirkt senkrecht nach oben.",
+        "Beim Loslassen gilt: F_A > F_G → steigt, F_A = F_G → schwebt, F_A < F_G → sinkt.",
+        "Bei vollständigem Eintauchen entscheidet die mittlere Körperdichte im Vergleich zur Dichte des Mediums."
+      ],
+      "experiment": "Drei 10-L-Ballons in Luft (ρ = 1,2 kg/m³) erfahren gleich viel Auftrieb. Bei 8 g Gesamtmasse steigt der Ballon, bei 12 g schwebt er, bei 16 g sinkt er.",
+      "key": "Der Betrag der Auftriebskraft ist die Gewichtskraft des verdrängten Mediums: F_A = ρ_Medium · V_verdrängt · g.",
+      "check": [
+        "Warum ist F_A bei allen drei Ballons gleich?",
+        "Warum schwebt der Ballon mit 12 g?",
+        "Warum reichen hier die Dichten zum Vergleich aus?"
+      ]
+    }
+  ],
   "klp": {
     "name": "Inhaltsfeld 8: Druck und Auftrieb",
     "foci": [
