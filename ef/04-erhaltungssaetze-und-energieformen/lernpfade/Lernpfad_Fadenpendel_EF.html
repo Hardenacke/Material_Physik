@@ -484,13 +484,13 @@ const BASE_ENERGY = MASS * GRAVITY * START_HEIGHT;
 const INTEGRATION_STEP = 0.002;
 const STEP = 0.020;
 const TOLERANCE = 0.001;
-const STORAGE = 'fadenpendel-energie-ef-final-v4';
+const STORAGE = 'fadenpendel-energie-ef-final-v5';
+const PREVIOUS_STORAGE = 'fadenpendel-energie-ef-final-v4';
 const TEACHER_PASSWORD = 'Erhaltung';
-const names = { start: 'A · Nahe dem Umkehrpunkt', home: 'B · Nahe dem tiefsten Punkt', mid: 'C · Zwischenposition' };
+const names = { start: 'A · Nahe dem linken Umkehrpunkt', home: 'B · Nahe dem tiefsten Punkt', mid: 'C · Zwischenposition rechts' };
 const RULER_MAX = Math.round(START_HEIGHT * 100);
 const ENDPOINT_RANGE = .012;
-const MID_MIN=.035, MID_MAX=.14;
-const measurementRanges={start:[START_HEIGHT-ENDPOINT_RANGE,START_HEIGHT],home:[0,ENDPOINT_RANGE],mid:[MID_MIN,MID_MAX]};
+const MID_REFERENCE_HEIGHT = .14;
 const RULER_TOLERANCE = .0051; // Halbe Zentimeterteilung plus kleine Darstellungsreserve.
 const phaseNames = ['Beobachten', 'Messwerte erfassen', 'Energien berechnen', 'Diagramme beobachten'];
 const nextLabels = ['Zur Messung', 'Zu den Geschwindigkeitspfeilen', 'Zu den Diagrammen'];
@@ -530,7 +530,17 @@ function firstQuarter(height) {
 
 const runs = [firstQuarter(START_HEIGHT)];
 const CENTER_TIME = runs[0].quarter;
-const PERIOD = 4 * CENTER_TIME;
+const RIGHT_TURN_TIME = 2 * CENTER_TIME;
+const PERIOD = 2 * RIGHT_TURN_TIME;
+const angleAtHeight = height => Math.acos(1 - height / LENGTH);
+const lowAngle = angleAtHeight(ENDPOINT_RANGE);
+const midAngle = angleAtHeight(MID_REFERENCE_HEIGHT);
+const MID_REFERENCE_TIME = RIGHT_TURN_TIME - timeAtAngle(midAngle);
+const measurementRanges = {
+  start: [-runs[0].samples[0].angle, -angleAtHeight(START_HEIGHT - ENDPOINT_RANGE)],
+  home: [-lowAngle, lowAngle],
+  mid: [angleAtHeight(.035), midAngle]
+};
 
 function model(time, run = 0) {
   const { samples, quarter } = runs[run];
@@ -541,7 +551,7 @@ function model(time, run = 0) {
   const index = Math.min(samples.length - 2, Math.floor(fromStart / INTEGRATION_STEP));
   const a = samples[index], b = samples[index + 1];
   const fraction = Math.max(0, Math.min(1, (fromStart - a.time) / (b.time - a.time)));
-  const angle = (a.angle + fraction * (b.angle - a.angle)) * (section === 1 || section === 2 ? -1 : 1);
+  const angle = (a.angle + fraction * (b.angle - a.angle)) * (section === 1 || section === 2 ? 1 : -1);
   const speed = LENGTH * Math.abs(a.angularSpeed + fraction * (b.angularSpeed - a.angularSpeed));
   const h = LENGTH * (1 - Math.cos(angle));
   const potential = MASS * GRAVITY * h;
@@ -554,9 +564,9 @@ function snapshot(time) {
   return { time, h: Number(value.h.toFixed(3)), speed: Number(value.speed.toFixed(2)) };
 }
 
-function exampleMidpoint() {
-  const angle = Math.acos(1 - START_HEIGHT / (2 * LENGTH));
-  return snapshot(timeAtAngle(angle));
+function velocityTangent(time, angle) {
+  const direction = time < RIGHT_TURN_TIME ? 1 : -1;
+  return { x: direction * Math.cos(angle), y: -direction * Math.sin(angle) };
 }
 
 function fresh() {
@@ -572,16 +582,16 @@ function teacherExample() {
   const example = fresh();
   example.observed = true;
   example.guess = 'Am Startpunkt ist die Kugel hoch und steht still. Am tiefsten Punkt ist sie am schnellsten.';
-  example.points = { start: snapshot(0), home: snapshot(CENTER_TIME), mid: exampleMidpoint() };
+  example.points = { start: snapshot(0), home: snapshot(CENTER_TIME), mid: snapshot(MID_REFERENCE_TIME) };
   for (const [key, point] of Object.entries(example.points)) {
     const p = MASS * GRAVITY * point.h;
     const k = MASS * point.speed ** 2 / 2;
     example.energies[key] = { p: p.toFixed(3), k: k.toFixed(3) };
   }
   for (const [key, point] of Object.entries(example.points)) {
-    const angle = model(point.time).angle;
+    const tangent = velocityTangent(point.time, model(point.time).angle);
     const size = .5 * point.speed / model(CENTER_TIME).speed;
-    example.arrows[key] = { x: -size * Math.cos(angle), y: size * Math.sin(angle) };
+    example.arrows[key] = { x: size * tangent.x, y: size * tangent.y };
   }
   example.checked = {start:true,home:true,mid:true};
   return example;
@@ -589,19 +599,39 @@ function teacherExample() {
 
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE));
+    const stored = localStorage.getItem(STORAGE);
+    const saved = JSON.parse(stored ?? localStorage.getItem(PREVIOUS_STORAGE));
     if (saved && phaseNames[saved.phase]
         && Array.isArray(saved.positions) && saved.positions.length === phaseNames.length) {
       saved.arrows ??= {};
       saved.graphProgress ??= {}; saved.graphFinished ??= false; saved.pendingMeasurement ??= '';
       if (saved.pendingMeasurement && !saved.points[saved.pendingMeasurement]) saved.pendingMeasurement='';
       if (!['height','speed','both'].includes(saved.graphMode)) saved.graphMode = 'height';
+      if (stored === null) migrateMeasurementSide(saved);
       return saved;
     }
   } catch (error) {
     // Der Lernpfad bleibt in Browsern mit gesperrtem Speicher nutzbar.
   }
   return fresh();
+}
+
+function migrateMeasurementSide(saved) {
+  // Gleiche Höhe und gleicher Geschwindigkeitsbetrag auf der anderen Seite der Lotlinie.
+  if (saved.points.mid) {
+    saved.points.mid.time = RIGHT_TURN_TIME - saved.points.mid.time;
+    for (const position of saved.positions) {
+      if (position.selected === 'mid') position.time = saved.points.mid.time;
+    }
+  }
+  const measurement = saved.positions[1];
+  if (saved.points.home && !saved.points.mid && !saved.pendingMeasurement && !measurement.selected) {
+    measurement.time = RIGHT_TURN_TIME - measurement.time;
+  }
+  for (const [key, arrow] of Object.entries(saved.arrows)) {
+    arrow.x = -arrow.x;
+    if (key === 'mid') arrow.y = -arrow.y;
+  }
 }
 
 let state = load();
@@ -794,11 +824,11 @@ function measurementStep() {
 }
 
 function measurementPositionIsReady(key) {
-  const time = current().time;
-  const height = model(time).h;
-  if (key === 'start') return START_HEIGHT - height <= ENDPOINT_RANGE;
-  if (key === 'home') return height <= ENDPOINT_RANGE;
-  return key === 'mid' && height >= MID_MIN && height <= MID_MAX;
+  const range = measurementRanges[key];
+  if (!range) return false;
+  const { angle } = model(current().time);
+  const [min, max] = range;
+  return angle >= min - 1e-8 && angle <= max + 1e-8;
 }
 
 function measurementGuide() {
@@ -806,9 +836,9 @@ function measurementGuide() {
   if (state.pendingMeasurement && key!=='done') return 'Messwert gespeichert.';
   if (key === 'done') return 'Alle Messwerte erfasst.';
   if (measurementPositionIsReady(key)) return 'Ziehe die rote Messlinie auf die Höhe der Kugelmitte. Übernimm dann den Messwert.';
-  if (key === 'start') return 'Ziehe die Kugel in den Bereich des rechten Umkehrpunkts.';
+  if (key === 'start') return 'Ziehe die Kugel in den Bereich des linken Umkehrpunkts.';
   if (key === 'home') return 'Ziehe die Kugel in den Bereich des tiefsten Punkts.';
-  return 'Ziehe die Kugel in den markierten Zwischenbereich. Wähle dort frei eine Position.';
+  return 'Ziehe die Kugel rechts vom tiefsten Punkt in den markierten Zwischenbereich.';
 }
 
 function renderControls() {
@@ -827,9 +857,10 @@ function renderControls() {
       controls = button('C neu messen', 'edit-mid');
     } else if (!state.pendingMeasurement) {
       const ready = measurementPositionIsReady(key);
-      if (!ready && key === 'start') controls = button('Zum höchsten Punkt', 'go-start');
+      if (!ready && key === 'start') controls = button('Zum linken Umkehrpunkt', 'go-start');
       if (!ready && key === 'home') controls = button('Zum tiefsten Punkt', 'go-home');
-      if (key === 'mid') controls = button('Anheben', 'step-back') + button('Absenken', 'step-forward');
+      if (!ready && key === 'mid') controls = button('Zur Zwischenposition rechts', 'go-mid');
+      if (key === 'mid') controls += button('Anheben', 'mid-raise') + button('Absenken', 'mid-lower');
       const letter = names[key].split(' ')[0];
       controls += button(`${letter} übernehmen`, `record-${key}`, { primary: true, disabled: !ready, guide:ready&&Math.abs(heightDifference())<=RULER_TOLERANCE });
       if (changingMidpoint) controls += button('Messpunkt behalten', 'cancel-mid');
@@ -930,7 +961,7 @@ function updateHeightMeter() {
 function pointObservation(key) {
   if (key === 'start') return 'Die Kugel ist weit oben. Ihr Geschwindigkeitsbetrag ist hier klein.';
   if (key === 'home') return 'Die Kugel ist nahe der Nulllinie und bewegt sich schnell.';
-  return 'Die Kugel bewegt sich und ist noch über dem tiefsten Punkt.';
+  return 'Die Kugel schwingt rechts vom tiefsten Punkt nach oben.';
 }
 
 function pointValues(key, withEnergies) {
@@ -1306,16 +1337,29 @@ function clickAction(event) {
     case 'next': if (canAdvance()) goPhase(state.phase + 1); break;
     case 'back':
       if(state.phase===2&&state.energyOpen){state.energyOpen=false;arrowDraft=null;refresh();}else goPhase(state.phase - 1);break;
-    case 'next-measure': if(state.pendingMeasurement){state.pendingMeasurement='';refresh();}break;
+    case 'next-measure':
+      if (state.pendingMeasurement) {
+        state.pendingMeasurement = '';
+        if (measurementStep() === 'mid') place(MID_REFERENCE_TIME);
+        refresh();
+      }
+      break;
     case 'next-arrow': {const k=nextIncomplete(k=>Boolean(state.arrows[k]),pointKeys,state.row);if(k&&(teacher||state.arrows[state.row]&&!arrowDraft))showPoint(k);break;}
     case 'next-energy': {const k=nextIncomplete(k=>Boolean(state.checked[k]),pointKeys,state.row);if(k&&(teacher||state.checked[state.row]))showPoint(k);break;}
     case 'next-graph': {const k=nextIncomplete(graphDone,graphModes,state.graphMode);if(k&&(teacher||graphDone(state.graphMode)))switchGraphMode(k);break;}
     case 'finish-graph': if(teacher||graphModes.every(graphDone)){stop();state.graphFinished=true;refresh();}break;
     case 'go-start': place(0, 0, 'start'); pane = 'tools'; refresh(); break;
     case 'go-home': place(CENTER_TIME, 0, 'home'); pane = 'tools'; refresh(); break;
-    case 'step-back': case 'step-forward':
-      place(Math.max(0, Math.min(CENTER_TIME, current().time + (target.dataset.action === 'step-back' ? -STEP : STEP))));
-      pane = 'tools'; refresh(); $('transport').querySelector(`[data-action="${target.dataset.action}"]`)?.focus({ preventScroll: true }); break;
+    case 'go-mid': place(MID_REFERENCE_TIME); pane = 'tools'; refresh(); break;
+    case 'mid-raise': case 'mid-lower': {
+      const step = target.dataset.action === 'mid-raise' ? STEP : -STEP;
+      const time = Math.max(CENTER_TIME, current().time) + step;
+      place(Math.max(CENTER_TIME, Math.min(RIGHT_TURN_TIME, time)));
+      pane = 'tools';
+      refresh();
+      $('transport').querySelector(`[data-action="${target.dataset.action}"]`)?.focus({ preventScroll: true });
+      break;
+    }
     case 'record-start': case 'record-home': case 'record-mid': record(target.dataset.action.slice(7)); break;
     case 'ruler-down': case 'ruler-up':
       setRulerHeight(rulerValue() + (target.dataset.action === 'ruler-up' ? 1 : -1));
@@ -1452,7 +1496,7 @@ function moveToPointer(event, starting = false) {
   if (starting) {
     const previousAngle = model(current().time).angle;
     const nearBall = Math.hypot(x - length * Math.sin(previousAngle), y - length * Math.cos(previousAngle)) <= Math.max(28, radius + 8);
-    const nearArc = Math.abs(Math.hypot(x, y) - length) <= 23 && angle >= (state.phase===3?-startAngle-.04:-.04) && angle <= startAngle + .04;
+    const nearArc = Math.abs(Math.hypot(x, y) - length) <= 23 && Math.abs(angle) <= startAngle + .04;
     if (!nearBall && !nearArc) return;
     if(state.phase===3 && running){stop();const play=$('transport').querySelector('[data-action=play]');if(play)play.textContent='Fortsetzen';}
     positionGrip = nearBall ? previousAngle - angle : 0;
@@ -1461,14 +1505,16 @@ function moveToPointer(event, starting = false) {
     state.rulerCm = 0;
   }
   event.preventDefault();
-  if(state.phase===3){
-    const chosen=Math.min(startAngle,Math.max(-startAngle,angle+positionGrip));
-    const local=timeAtAngle(Math.abs(chosen));
-    const candidates=chosen>=0?[local,PERIOD-local]:[2*CENTER_TIME-local,2*CENTER_TIME+local];
-    seekGraph(candidates.reduce((a,b)=>Math.abs(a-current().time)<Math.abs(b-current().time)?a:b));return;
+  const chosenAngle = Math.min(startAngle, Math.max(-startAngle, angle + positionGrip));
+  const localTime = timeAtAngle(Math.abs(chosenAngle));
+  const outwardTime = chosenAngle <= 0 ? localTime : RIGHT_TURN_TIME - localTime;
+  if (state.phase === 3) {
+    const returnTime = PERIOD - outwardTime;
+    const time = current().time;
+    seekGraph(Math.abs(time - outwardTime) <= Math.abs(time - returnTime) ? outwardTime : returnTime);
+    return;
   }
-  const chosenAngle = Math.min(startAngle, Math.max(0, angle + positionGrip));
-  place(timeAtAngle(chosenAngle));
+  place(outwardTime);
   message = '';
   $('control-feedback').textContent = '';
   updateHeightMeter();
@@ -1477,10 +1523,11 @@ function moveToPointer(event, starting = false) {
 
 function arrowAssessment(point,arrow){
  if(!arrow)return {ok:false,text:'Zeichne zuerst einen Pfeil von der Kugelmitte aus.'};
- const size=Math.hypot(arrow.x,arrow.y),angle=model(point.time).angle;
+ const size=Math.hypot(arrow.x,arrow.y);
  if(point.speed===0)return size===0?{ok:true,text:'✓ Richtig! Die Kugel steht kurz still. Es gibt keinen Geschwindigkeitspfeil.'}:{ok:false,text:'Die Kugel steht hier kurz still. Wähle die Schaltfläche für Stillstand.'};
  if(size<.005)return {ok:false,text:'Die Kugel bewegt sich hier. Zeichne einen sichtbaren Pfeil.'};
- const projection=(-arrow.x*Math.cos(angle)+arrow.y*Math.sin(angle))/size;
+ const tangent = velocityTangent(point.time, model(point.time).angle);
+ const projection = (arrow.x * tangent.x + arrow.y * tangent.y) / size;
  if(projection<0)return {ok:false,text:'Die Richtung ist umgekehrt. Beobachte, in welche Richtung die Kugel vom Startpunkt aus schwingt.'};
  if(projection<Math.cos(Math.PI/7))return {ok:false,text:'Der Pfeil soll tangential am Bahnbogen liegen, nicht entlang des Fadens. Ändere seine Richtung.'};
  const expected=.5*point.speed/model(CENTER_TIME).speed;
@@ -1589,11 +1636,10 @@ function drawScene() {
   ctx.arc(pivotX, pivotY, length, Math.PI / 2 - startAngle, Math.PI / 2 + startAngle);
   ctx.stroke();
    if(measuring()){
-     const [lo,hi]=measurementRanges[measurementStep()];
-     const a=Math.acos(1-lo/LENGTH),b=Math.acos(1-hi/LENGTH);
+     const [min,max]=measurementRanges[measurementStep()];
      ctx.save();ctx.strokeStyle='rgba(33,131,128,.25)';ctx.lineWidth=Math.max(16,radius*1.6);ctx.lineCap='round';
-     ctx.beginPath();ctx.arc(pivotX,pivotY,length,Math.PI/2-b,Math.PI/2-a);ctx.stroke();
-     ctx.strokeStyle='#218380';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pivotX,pivotY,length,Math.PI/2-b,Math.PI/2-a);ctx.stroke();ctx.restore();
+     ctx.beginPath();ctx.arc(pivotX,pivotY,length,Math.PI/2-max,Math.PI/2-min);ctx.stroke();
+     ctx.strokeStyle='#218380';ctx.lineWidth=2;ctx.stroke();ctx.restore();
    }
 
   const ceiling = Math.min(w * .36, 200);
@@ -1647,9 +1693,9 @@ function drawScene() {
     heightTag.style.left=`${Math.max(halfHeightTag,Math.min(w-halfHeightTag,hx-14))}px`;
   }
   if (showSpeed) {
-    const direction = point.time < 2 * CENTER_TIME ? -1 : 1;
+    const tangent = velocityTangent(point.time, data.angle);
     const size = length*.5 * data.speed / graphFields.speed.max;
-    const dx = direction*size*Math.cos(data.angle), dy = -direction*size*Math.sin(data.angle);
+    const dx = size * tangent.x, dy = size * tangent.y;
     if (size > 1) {
       const a = Math.atan2(dy,dx), tip = Math.min(12,size*.45);
       ctx.strokeStyle = graphColors.speed; ctx.lineWidth = 4; ctx.lineCap='round';
@@ -1665,11 +1711,13 @@ function drawScene() {
   zeroTag.style.left = `${pivotX}px`;
   zeroTag.style.top = `${Math.min(h - 26, bottom + radius + 6)}px`;
   const tag = $('point-tag');
-  tag.hidden = running || !point.selected || point.selected === 'home';
+  const taggedPoint = point.selected || (showLine ? measurementStep() : '');
+  tag.hidden = running || !taggedPoint || taggedPoint === 'home';
   if (!tag.hidden) {
-    tag.style.left = state.phase===3?'50%':`${Math.max(51, Math.min(w - 51, ballX))}px`;
+    tag.textContent = names[taggedPoint];
+    const labelMargin = tag.offsetWidth / 2 + 5;
+    tag.style.left = state.phase===3?'50%':`${Math.max(labelMargin, Math.min(w - labelMargin, ballX))}px`;
     tag.style.top = state.phase===3?'8px':`${Math.max(3, ballY - radius - 25)}px`;
-    tag.textContent = names[point.selected];
   }
 }
 
