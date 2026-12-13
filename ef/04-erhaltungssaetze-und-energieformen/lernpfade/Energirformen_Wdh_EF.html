@@ -13,6 +13,27 @@
 .definition{margin:14px 0;padding:12px 16px;border-inline-start:5px solid #6b4597;border-radius:0 12px 12px 0;background:#f1e8fa;color:#36214e}
 .key-formula{border:2px solid #ae6c17;background:#fff2d6;color:#4b2b08}
 .definition>strong,.key-formula>strong{display:block;margin-bottom:5px;font-size:1rem}
+
+.slider-card{--range-color:var(--accent);--range-empty:#dfe7ea;--range-fill:0%;margin:12px 0;padding:14px 16px;border:1px solid #d5e0e3;border-radius:14px;background:#f6fafb}
+.slider-card.is-fixed{--range-color:#657681;--range-empty:#e2e8eb;background:#f4f6f7}
+.slider-card label{margin:0;font-weight:700}
+.slider-reading{display:inline-block;padding:3px 9px;border-radius:8px;background:#fff;border:1px solid var(--range-color);color:var(--ink);font-weight:750}
+.slider-fixed-label{display:block;color:var(--muted);font-size:.82rem;font-weight:500}
+.slider-card input[type=range]{appearance:none;display:block;margin:4px 0 0;height:44px;background:transparent}
+.slider-card input[type=range]:disabled{cursor:default}
+.slider-card input::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(to right,var(--range-color) var(--range-fill),var(--range-empty) var(--range-fill))}
+.slider-card input::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(to right,var(--range-color) var(--range-fill),var(--range-empty) var(--range-fill))}
+.slider-card input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-7px;border:3px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
+.slider-card input::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
+.slider-scale{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;padding-inline:12px;color:var(--muted);font-size:.82rem;text-align:center}
+.slider-scale>span:first-child{text-align:start}
+.slider-scale>span:last-child{text-align:end}
+.slider-scale>span::before{content:"";display:block;width:1px;height:5px;margin:0 auto 4px;background:#7a8a95}
+.slider-scale>span:first-child::before{margin-inline:0 auto}
+.slider-scale>span:last-child::before{margin-inline:auto 0}
+button.guide-next{box-shadow:0 0 0 3px #68aaa8a8;animation:guide-glow 1.65s ease-in-out 2}
+@keyframes guide-glow{0%,100%{box-shadow:0 0 0 3px #68aaa8a8}50%{box-shadow:0 0 0 6px #68aaa84d,0 0 17px #68aaa883}}
+@media(prefers-reduced-motion:reduce){button.guide-next{animation:none}}
 </style></head><body><a class="skip" href="#work">Zum Lernbereich</a><header><div class="head-inner"><button class="brand" id="home" aria-label="Modulübersicht"><span class="brandmark">↗</span><span>Energiewerkstatt<small>PHYSIK · EF</small></span></button><button class="subtle" id="teacher">Lehrkraft</button></div></header><main id="work" tabindex="-1"></main><footer><button class="subtle" id="reset">Neu beginnen</button><span id="storage" role="status"></span></footer><dialog id="teacherDialog"><form id="teacherForm"><h2>Lehrkraftzugang</h2><p>Alle Lernschritte öffnen, ohne Lösungen einzublenden.</p><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="off"><p id="pwmsg" role="status"></p><div class="actions"><button type="button" class="subtle" id="closeTeacher">Schließen</button><button>Freischalten</button></div></form></dialog><script>/* KaTeX license
 The MIT License (MIT)
 
@@ -432,6 +453,8 @@ function registerCases() {
       if (!active || reducedMotion.matches) {
         status.textContent=active ? after : before;
         drawCase(box,active ? 1 : 0);
+        if (active) button.dataset.played = 'true';
+        updateNext();
         return;
       }
 
@@ -447,6 +470,8 @@ function registerCases() {
         } else {
           status.textContent=after;
           frame=0;
+          button.dataset.played = 'true';
+          updateNext();
         }
       }
       frame=requestAnimationFrame(tick);
@@ -535,13 +560,39 @@ function resume(i){if(i===5&&state.mc.submitted)return mcQuestions.length;const 
 function status(i){return completed(i)?(i===5?'Test abgegeben':'Selbstcheck abgeschlossen'):state.opened[i]?'In Bearbeitung':available(i)?'Bereit':'Noch nicht freigeschaltet'}
 function home(){state.module=-1;state.step=0;render();save()}
 function go(i,step=0){if(!available(i))return;state.module=i;state.step=step;state.opened[i]=true;state.seen[i]=Math.max(state.seen[i],step+1);render();save();window.scrollTo(0,0);$('work').focus({preventScroll:true})}
-function overview(){return `<div class="hero"><div><div class="eyebrow">Mechanik · Einführungsphase</div><h1>Energie im Alltag</h1><p>Entdecke, untersuche und erkläre mechanische Energie. Halte deine wichtigsten Ergebnisse im Heft fest.</p><button id="start">${completed(0)?'Zu den Laboren':'Einstieg beginnen'} →</button></div><svg viewBox="0 0 260 155" aria-hidden="true"><circle cx="130" cy="77" r="43" fill="#87468c"/><g fill="none" stroke="#75a8a9" stroke-width="2"><ellipse cx="130" cy="77" rx="105" ry="33" transform="rotate(-25 130 77)"/><ellipse cx="130" cy="77" rx="105" ry="33" transform="rotate(25 130 77)"/></g><path d="M135 43 109 81h19l-5 31 30-45h-19z" fill="#edf2f2"/></svg></div>${teacherMode?'<p class="prompt">Lehrkraftmodus · Alle Module frei. Antworten bleiben getrennt von deinem Lernstand.</p>':''}<div class="modules">${modules.map((m,i)=>`<article class="module" style="--accent:${m.color}"><span class="eyebrow">${m.tag}</span>${art(i)}<h2>${m.name}</h2><p>${m.goal}</p><div class="status">${status(i)}</div><div class="track" aria-hidden="true"><span style="width:${completed(i)?100:Math.min(90,state.seen[i]/m.phases.length*100)}%"></span></div><button data-open="${i}" ${available(i)?'':'disabled'}>${state.opened[i]?'Fortsetzen':'Öffnen'} →</button></article>`).join('')}</div>`}
+function overview(target){const action=!state.opened[0]?'Einstieg beginnen':target===5?'Zum Selbstcheck':'Lernpfad fortsetzen';return `<div class="hero"><div><div class="eyebrow">Mechanik · Einführungsphase</div><h1>Energie im Alltag</h1><p>Entdecke, untersuche und erkläre mechanische Energie. Halte deine wichtigsten Ergebnisse im Heft fest.</p><button class="guide-next" id="start">${action} →</button></div><svg viewBox="0 0 260 155" aria-hidden="true"><circle cx="130" cy="77" r="43" fill="#87468c"/><g fill="none" stroke="#75a8a9" stroke-width="2"><ellipse cx="130" cy="77" rx="105" ry="33" transform="rotate(-25 130 77)"/><ellipse cx="130" cy="77" rx="105" ry="33" transform="rotate(25 130 77)"/></g><path d="M135 43 109 81h19l-5 31 30-45h-19z" fill="#edf2f2"/></svg></div>${teacherMode?'<p class="prompt">Lehrkraftmodus · Alle Module frei. Antworten bleiben getrennt von deinem Lernstand.</p>':''}<div class="modules">${modules.map((m,i)=>`<article class="module" style="--accent:${m.color}"><span class="eyebrow">${m.tag}</span>${art(i)}<h2>${m.name}</h2><p>${m.goal}</p><div class="status">${status(i)}</div><div class="track" aria-hidden="true"><span style="width:${completed(i)?100:Math.min(90,state.seen[i]/m.phases.length*100)}%"></span></div><button data-open="${i}" ${available(i)?'':'disabled'}>${state.opened[i]?'Fortsetzen':'Öffnen'} →</button></article>`).join('')}</div>`}
 function note(k,label){return `<div class="field"><label for="note-${k}">${label}</label><textarea id="note-${k}" data-note="${k}" placeholder="Deine Gedanken …">${esc(state.notes[k])}</textarea></div>`}
 function choice(k,opts){return `<div class="choices" role="group" aria-label="Antwort auswählen">${opts.map(([v,t])=>`<button data-choice="${k}" data-val="${v}" aria-pressed="${state.choice[k]===v}">${t}</button>`).join('')}</div>`}
 function self(k,text){return `<div class="checklist"><label><input type="checkbox" data-self="${k}" ${state.checks[k]?'checked':''}>${text}</label></div>`}
 function verification(k,correct,good,bad){return `<button data-verify="${k}" data-correct="${correct}" data-good="${esc(good)}" data-bad="${esc(bad)}">Antwort prüfen</button><p class="feedback ${state.verified[k]?'good':''}" id="fb-${k}" role="status">${state.verified[k]?'✓ '+good:''}</p>`}
 function intro(step){if(step<3)return `<div class="scene">${caseMarkup(startCases[step])}</div>`;if(step===3)return `<h2>Was haben die Beispiele gemeinsam?</h2><p>Überlege anhand der drei Beispiele, was du unter Energie verstehst.</p>${note('intro','Was verstehst du unter Energie?')}`;return `<h2>Energie in der Physik</h2><p class="definition"><strong>Definition</strong>Energie ist eine physikalische Größe. Sie kann gespeichert, übertragen und umgewandelt werden. Mithilfe der Energie lassen sich Veränderungen von Bewegungen, Verformungen und Temperaturen beschreiben.</p><p class="definition"><strong>Energieerhaltungssatz</strong>Ohne Energieaustausch mit der Umgebung bleibt die Gesamtenergie eines Systems erhalten.</p><div class="formula key-formula"><strong>Einheit der Energie</strong>${math('1\\,\\mathrm{J}=1\\,\\mathrm{N}\\,\\mathrm{m}')}</div><p>Die Einheit der Energie ist das Joule. Vergleiche die Erklärung mit deiner Vorstellung.</p>${self('introSelf','Ich habe meine Vorstellung verglichen und den Energiebegriff im Heft gesichert.')}<details><summary>Weitere Energieformen entdecken</summary>${forms.slice(3).map((f,i)=>`<details><summary>${f[0]}</summary><div class="scene">${caseMarkup(formCases[i+3],f[2])}</div></details>`).join('')}</details>`}
-function ranges(l,j,r){const a=state.series[j][r],fixed=r===0?'p':'x';return `<div class="field"><div class="value-row"><label for="p">${l.p} ${fixed==='p'?'(konstant)':''}</label><span id="pv"></span></div><input id="p" type="range" min="${l.pmin}" max="${l.pmax}" step="${l.step}" value="${a.p}" ${fixed==='p'?'disabled':''}></div><div class="field"><div class="value-row"><label for="x">${l.x} ${fixed==='x'?'(konstant)':''}</label><span id="xv"></span></div><input id="x" type="range" min="${r===0?0:0}" max="${l.xmax}" step="${l.xstep}" value="${a.x}" ${fixed==='x'?'disabled':''}></div>`}
+function slider({id,label,min,max,step,value,reading,scale,fixed=false}) {
+  return `<div class="slider-card${fixed?' is-fixed':''}">
+    <div class="value-row"><label for="${id}">${label}${fixed?'<span class="slider-fixed-label">Bleibt konstant</span>':''}</label>
+    <output class="slider-reading" id="${id}v" for="${id}" aria-live="off">${reading}</output></div>
+    <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" ${fixed?'disabled':''}>
+    <div class="slider-scale" aria-hidden="true">${scale.map(text=>`<span>${text}</span>`).join('')}</div>
+  </div>`;
+}
+function ranges(l,j,r) {
+  const {p,x} = state.series[j][r];
+  return slider({id:'p',label:l.p,min:l.pmin,max:l.pmax,step:l.step,value:p,fixed:r===0,
+    reading:math(qty(p,l.pu)),scale:[math(qty(l.pmin,l.pu)),math(qty(l.pmax,l.pu))]})
+    + slider({id:'x',label:l.x,min:0,max:l.xmax,step:l.xstep,value:x,fixed:r===1,
+      reading:math(qty(x,l.xu)),scale:[math(qty(0,l.xu)),math(qty(l.xmax,l.xu))]});
+}
+function updateSlider(input,valueText) {
+  const min = Number(input.min);
+  const fraction = (Number(input.value) - min) / (Number(input.max) - min);
+  input.closest('.slider-card').style.setProperty('--range-fill', fraction * 100 + '%');
+  input.setAttribute('aria-valuetext', valueText);
+}
+function rampPosition(value) {
+  if (value === 0) return 'Start';
+  if (value === 1) return 'Feder entspannt';
+  if (value === 2) return 'Umkehrpunkt';
+  return value < 1 ? 'Feder entspannt sich' : 'Wagen rollt bergauf';
+}
 function rowTable(l,j,r,del=true){let a=state.series[j][r];return `<div class="table-wrap"><table><thead><tr><th>${math(l.ps+'\\,[ '+l.pu+']')}</th><th>${math(l.xs+'\\,[ '+l.xu+']')}</th><th>${math('E\\,[\\mathrm{J}]')}</th>${del?'<th><span class="muted">Entfernen</span></th>':''}</tr></thead><tbody>${a.rows.length?a.rows.map((v,i)=>`<tr><td>${math(tex(v.p))}</td><td>${math(tex(v.x))}</td><td>${math(tex(l.calc(v.p,v.x)))}</td>${del?`<td><button class="subtle" data-remove="${i}" aria-label="Modellwert entfernen">×</button></td>`:''}</tr>`).join(''):`<tr><td colspan="${del?4:3}">Noch keine Modellwerte aufgenommen.</td></tr>`}</tbody></table></div>`}
 function svgLab(j,p,x){const l=labs[j],c=l.color;let shape='';if(j===0){const y=155-x/5*111;shape=`<path d="M18 173h304M35 17v156M35 17h155" stroke="#323c4b" stroke-width="5"/><path d="M140 17V${y-18}" stroke="#323c4b" stroke-width="2"/><rect x="${140-18-p*2}" y="${y-18}" width="${36+p*4}" height="36" rx="5" fill="${c}"/><path d="M210 ${y}V155M204 ${y+6}l6-6 6 6M204 149l6 6 6-6" stroke="#457b9d" stroke-width="2" fill="none"/><path d="M20 155h300" stroke="#75a8a9" stroke-dasharray="6 4"/>`}
 else if(j===1){const end=165+x/8*125;shape=`<path d="M15 142h310" stroke="#323c4b" stroke-width="4"/><g id="moving-cart"><rect x="80" y="88" width="78" height="33" rx="6" fill="${c}"/><rect x="100" y="${88-p*8}" width="38" height="${p*8}" rx="4" fill="#75a8a9"/><circle cx="96" cy="130" r="10" fill="#323c4b"/><circle cx="143" cy="130" r="10" fill="#323c4b"/><path d="M165 100H${end} ${x>0?`m-8 -6 8 6 -8 6`:''}" stroke="#457b9d" stroke-width="3" fill="none"/></g>`}
@@ -556,7 +607,7 @@ function numeric(k,stem,target,digits,hintList,solution,formula=false,correct=0)
 function lab(j,step){const l=labs[j];if(step===0)return `<h2>${l.goal}</h2><div class="scene">${caseMarkup(formCases[j])}</div>`;if(step===1)return `<h2>Was vermutest du?</h2><p>Die ${l.x} wird verdoppelt, ${l.p} bleibt gleich. Wie verändert sich die Energie?</p>${choice('pred'+j,[['same','Bleibt gleich'],['double','Verdoppelt sich'],['quad','Vervierfacht sich']])}${note('pred'+j,'Begründe deine Vermutung.')}<p class="muted">Du überprüfst sie mit deinen eigenen Modellwerten.</p>`;if(step===2||step===3)return experiment(j,step-2);if(step===4)return `<h2>Was zeigen deine Modellwerte?</h2><div class="twocol"><div><h3>Reihe A · ${l.x}</h3>${rowTable(l,j,0,false)}${graph(l,j,0)}<p>Welche Beziehung erkennst du?</p>${choice('shape'+j,shapes)}${verification('shape'+j,j===0?'linear':'quad','Die Modellwerte passen zu diesem Zusammenhang.','Vergleiche Energieverhältnisse bei verschiedenen Werten.')}</div><div><h3>Reihe B · ${l.p}</h3>${rowTable(l,j,1,false)}${graph(l,j,1)}<p>Welche Beziehung erkennst du?</p>${choice('shapeB'+j,shapes)}${verification('shapeB'+j,'linear','Bei konstanter anderer Größe ist dieser Zusammenhang proportional.','Vergleiche das Verhältnis von Energie und veränderter Größe.')}</div></div>${note('explain'+j,'Erkläre beide Zusammenhänge anhand deiner Werte und vergleiche mit deiner Vermutung.')} ${hints('ex'+j,['Vergleiche zunächst zwei Werte: Wie groß ist das Verhältnis der veränderten Größe?','Vergleiche das Verhältnis der beiden Energien. Ist es gleich groß oder das Quadrat des Größenverhältnisses?'])}`;if(step===5)return `<h2>Deine Erkenntnisse sichern</h2><p class="definition"><strong>Definition</strong>${forms[j][2]}</p><div class="formula key-formula"><strong>Formel für ${l.name}</strong>${math(l.formula)}</div><p>${l.conclusion}</p><p>${l.condition}</p><p>Vergleiche deine Erklärung aus der Auswertung. Notiere die Formel, Größen, Einheiten und den Zusammenhang im Heft.</p>${self('self'+j,'Ich habe meine Ergebnisse verglichen und die Erkenntnisse im Heft gesichert.')}<details><summary>Vertiefung · ${j===2?'Warum steht dort ein Faktor ein Halb?':'Weiterdenken'}</summary><p>${l.challenge}</p>${note('challenge'+j,'Deine Überlegung')}<details><summary>Erklärung vergleichen</summary><p>${l.challengeAnswer}</p></details></details>`;return numeric('apply'+j,l.task,l.task.target,l.task.digits,[l.task.formulaHint,l.task.hint,j===0?'Multipliziere Masse, Ortsfaktor und Höhe.':j===1?'Quadriere erst die Geschwindigkeit in Meter pro Sekunde und verwende den Faktor ein Halb.':'Quadriere erst die Verformung in Metern und verwende den Faktor ein Halb.'],l.task.solution,true,j)}
 function rampBars(t){const e=t<=1?[(1-t)**2,1-(1-t)**2,0]:[0,2-t,t-1];return ['Spannenergie','Bewegungsenergie','Lageenergie'].map((n,i)=>`<div><div class="value-row"><strong>${n}</strong>${q(e[i]*100,'\\%')}</div><div class="bar"><span style="width:${e[i]*100}%;background:${['#457b9d','#666195','#87468c'][i]}"></span></div></div>`).join('')}
 function rampSvg(t){const end=t<=1?57+70*t:127, x=end+18,y=t<=1?139:139-100*(t-1);return `<svg viewBox="0 0 340 190" aria-label="Federwagen auf einer Rampe" role="img"><path d="M12 153H145l150-100h32" stroke="#323c4b" stroke-width="4" fill="none"/><path d="M20 100v53" stroke="#323c4b" stroke-width="5"/><path d="${Array.from({length:21},(_,i)=>`${i?'L':'M'}${20+(end-20)*i/20} ${i===0||i===20?133:i%2?121:145}`).join(' ')}" stroke="#457b9d" stroke-width="2.5" fill="none"/><g transform="translate(${t<=1?x:145+150*(t-1)} ${y}) rotate(${t>1?-34:0})"><rect x="-18" y="-15" width="36" height="19" rx="4" fill="#666195"/><circle cx="-10" cy="9" r="6" fill="#323c4b"/><circle cx="10" cy="9" r="6" fill="#323c4b"/></g></svg>`}
-function ramp(step){if(step===0)return `<h2>Von der Feder auf die Rampe</h2><div class="lab-visual">${rampSvg(0)}</div><p>Eine gespannte Feder beschleunigt einen Wagen. Danach rollt er eine Rampe hinauf. Welche Energieform ist am höchsten Punkt am größten?</p>${choice('ramp',[['spring','Spannenergie'],['kin','Bewegungsenergie'],['pot','Lageenergie']])}${note('rampPred','Begründe deine Vorhersage.')}`;if(step===1)return `<h2>Verfolge die Energie</h2><p class="case-caption">Beim Entspannen der Feder wird Spannenergie in Bewegungsenergie des Wagens umgewandelt. Auf der Rampe nimmt die Bewegungsenergie wieder ab, während die Lageenergie zunimmt.</p><p>Mit dem Regler kannst du zwischen Start und Umkehrpunkt wechseln.</p><div class="twocol"><div class="lab-visual" id="ramp-svg">${rampSvg(state.ramp)}</div><div class="bars" id="ramp-bars">${rampBars(state.ramp)}</div></div><div class="field"><label for="ramp">Position entlang des Modellwegs</label><input type="range" id="ramp" min="0" max="2" step=".02" value="${state.ramp}"><div class="value-row muted"><span>Start</span><span>Feder entspannt</span><span>Umkehrpunkt</span></div></div><div class="actions"><button id="rampPlay">Animation starten</button><button id="rampReset" class="subtle">Zurücksetzen</button></div><p class="prompt">Gesamtenergie im Modell: ${q(100,'\\%')}. Ohne Reibung, Rotationsenergie und Energieaustausch; Bezugsebene ist die untere Strecke. Der Regler steuert Modellzustände, nicht die Zeit.</p>`;return `<h2>Erkläre den Energieverlauf</h2>${note('rampExplain','Beschreibe, wie die drei Energieformen ineinander übergehen. Was würde sich bei Reibung ändern?')}<details><summary>Vergleichskriterien ansehen</summary><p>Spannenergie geht beim Entspannen in Bewegungsenergie über. Beim Anstieg wächst die Lageenergie, während die Bewegungsenergie abnimmt. Bei Reibung wächst die innere Energie von Wagen und Umgebung; Energie geht nicht verloren.</p></details>${self('rampSelf','Ich habe meine Erklärung mit den Kriterien verglichen und ergänzt.')}`}
+function ramp(step){if(step===0)return `<h2>Von der Feder auf die Rampe</h2><div class="lab-visual">${rampSvg(0)}</div><p>Eine gespannte Feder beschleunigt einen Wagen. Danach rollt er eine Rampe hinauf. Welche Energieform ist am höchsten Punkt am größten?</p>${choice('ramp',[['spring','Spannenergie'],['kin','Bewegungsenergie'],['pot','Lageenergie']])}${note('rampPred','Begründe deine Vorhersage.')}`;if(step===1)return `<h2>Verfolge die Energie</h2><p class="case-caption">Beim Entspannen der Feder wird Spannenergie in Bewegungsenergie des Wagens umgewandelt. Auf der Rampe nimmt die Bewegungsenergie wieder ab, während die Lageenergie zunimmt.</p><p>Mit dem Regler kannst du zwischen Start und Umkehrpunkt wechseln.</p><div class="twocol"><div class="lab-visual" id="ramp-svg">${rampSvg(state.ramp)}</div><div class="bars" id="ramp-bars">${rampBars(state.ramp)}</div></div>${slider({id:'ramp',label:'Position entlang des Modellwegs',min:0,max:2,step:.02,value:state.ramp,reading:rampPosition(state.ramp),scale:['Start','Feder entspannt','Umkehrpunkt']})}<div class="actions"><button id="rampPlay">Animation starten</button><button id="rampReset" class="subtle">Zurücksetzen</button></div><p class="prompt">Gesamtenergie im Modell: ${q(100,'\\%')}. Ohne Reibung, Rotationsenergie und Energieaustausch; Bezugsebene ist die untere Strecke. Der Regler steuert Modellzustände, nicht die Zeit.</p>`;return `<h2>Erkläre den Energieverlauf</h2>${note('rampExplain','Beschreibe, wie die drei Energieformen ineinander übergehen. Was würde sich bei Reibung ändern?')}<details><summary>Vergleichskriterien ansehen</summary><p>Spannenergie geht beim Entspannen in Bewegungsenergie über. Beim Anstieg wächst die Lageenergie, während die Bewegungsenergie abnimmt. Bei Reibung wächst die innere Energie von Wagen und Umgebung; Energie geht nicht verloren.</p></details>${self('rampSelf','Ich habe meine Erklärung mit den Kriterien verglichen und ergänzt.')}`}
 
 
 function mcText(t){return t.split('§').map((x,i)=>i%2?math(x):esc(x)).join('')}
@@ -668,11 +719,94 @@ function bindMC(step) {
   };
 }
 function canNext(i,s){if(teacherMode)return true;if(i===0)return s<3||(s===3?!!state.notes.intro?.trim():completed(0));if(i<=3){const j=i-1;return s===0||(s===1?!!state.choice['pred'+j]&&!!state.notes['pred'+j]?.trim():s===2||s===3?state.series[j][s-2].rows.length>=3:s===4?!!state.verified['shape'+j]&&!!state.verified['shapeB'+j]&&!!state.notes['explain'+j]?.trim():s===5?!!state.checks['self'+j]:completed(i))}if(i===4)return s===0?!!state.choice.ramp&&!!state.notes.rampPred?.trim():s===1||completed(i);return s<mcQuestions.length?Number.isFinite(state.mc.answers[s]):state.mc.submitted}
-function updateNext(){const b=$('next');if(b){b.disabled=!canNext(state.module,state.step);$('nextmsg').textContent=b.disabled?'Bearbeite zuerst den Arbeitsauftrag.':''}}
-function render(){const i=state.module,s=state.step,root=$('work');document.documentElement.style.setProperty('--accent',i<0?'#87468c':modules[i].color);if(i<0){root.innerHTML=overview();$('start').onclick=()=>completed(0)?go([1,2,3,4,5].find(j=>!completed(j))??5):go(0,resume(0));root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(+b.dataset.open,teacherMode?Math.max(0,state.seen[+b.dataset.open]-1):resume(+b.dataset.open)));return}const m=modules[i];root.innerHTML=`<div class="lesson-head"><button class="subtle" id="backhome">← Module</button><div class="phase">${m.tag} · ${m.phases[s]}</div></div><div class="eyebrow">${math(String(s+1)+'\\,/\\,'+m.phases.length)} · Lernschritt</div><div class="track" style="margin-bottom:20px"><span style="width:${(s+1)/m.phases.length*100}%"></span></div><h1>${m.name}</h1><section class="panel">${i===0?intro(s):i<=3?lab(i-1,s):i===4?ramp(s):quiz(s)}</section><div class="nav"><button class="subtle" id="prev">← Zurück</button><span id="nextmsg" class="muted" role="status"></span><button class="next" id="next">${s===m.phases.length-1?'Modul abschließen':'Weiter'} →</button></div>`;renderMath(root);registerCases();$('backhome').onclick=home;$('prev').onclick=()=>s?go(i,s-1):home();$('next').onclick=()=>{if(canNext(i,s)){s+1<m.phases.length?go(i,s+1):home()}};if($('finish'))$('finish').onclick=home;
+function suggestedButton(next) {
+  const root = $('work');
+  const animation = root.querySelector('.panel > .scene .case-toggle:not([data-played])');
+  if (animation) return animation;
+  if ($('ramp') && !$('ramp').dataset.explored) return $('rampPlay');
+  if ($('mcSubmit') && !$('mcSubmit').disabled) return $('mcSubmit');
+  if ($('finish')) return $('finish');
+  if (!next.disabled && !next.hidden) return next;
+
+  if ($('take')) {
+    const series = state.series[state.module - 1][state.step - 2];
+    if (!series.rows.some(row => row.p === series.p && row.x === series.x)) return $('take');
+  }
+  const verify = [...root.querySelectorAll('[data-verify]')].find(({dataset: {verify: key}}) =>
+    state.choice[key] && !state.verified[key]);
+  if (verify) return verify;
+
+  const check = root.querySelector('[data-numcheck]');
+  if (check && state.answers[check.dataset.numcheck]?.trim()
+      && (!check.dataset.formula || state.choice[check.dataset.numcheck + 'Formula'])) return check;
+  if ($('mcNumber')?.value.trim()) return root.querySelector('#mcCalculation button:not(:disabled)');
+  return null;
+}
+function updateNext() {
+  const next = $('next');
+  if (!next) return;
+  next.disabled = !canNext(state.module,state.step);
+  const message = next.disabled && !next.hidden ? 'Bearbeite zuerst den Arbeitsauftrag.' : '';
+  if ($('nextmsg').textContent !== message) $('nextmsg').textContent = message;
+  const previous = $('work').querySelector('.guide-next');
+  const suggested = suggestedButton(next);
+  if (previous !== suggested) {
+    previous?.classList.remove('guide-next');
+    suggested?.classList.add('guide-next');
+  }
+}
+function render(){const i=state.module,s=state.step,root=$('work');document.documentElement.style.setProperty('--accent',i<0?'#87468c':modules[i].color);if(i<0){const incomplete=modules.findIndex((_,index)=>!completed(index));const target=incomplete<0?modules.length-1:incomplete;root.innerHTML=overview(target);$('start').onclick=()=>go(target,resume(target));root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(+b.dataset.open,teacherMode?Math.max(0,state.seen[+b.dataset.open]-1):resume(+b.dataset.open)));return}const m=modules[i];root.innerHTML=`<div class="lesson-head"><button class="subtle" id="backhome">← Module</button><div class="phase">${m.tag} · ${m.phases[s]}</div></div><div class="eyebrow">${math(String(s+1)+'\\,/\\,'+m.phases.length)} · Lernschritt</div><div class="track" style="margin-bottom:20px"><span style="width:${(s+1)/m.phases.length*100}%"></span></div><h1>${m.name}</h1><section class="panel">${i===0?intro(s):i<=3?lab(i-1,s):i===4?ramp(s):quiz(s)}</section><div class="nav"><button class="subtle" id="prev">← Zurück</button><span id="nextmsg" class="muted" role="status"></span><button class="next" id="next">${s===m.phases.length-1?'Modul abschließen':'Weiter'} →</button></div>`;renderMath(root);registerCases();$('backhome').onclick=home;$('prev').onclick=()=>s?go(i,s-1):home();$('next').onclick=()=>{if(canNext(i,s)){s+1<m.phases.length?go(i,s+1):home()}};if($('finish'))$('finish').onclick=home;
 root.querySelectorAll('[data-note]').forEach(e=>e.oninput=()=>{state.notes[e.dataset.note]=e.value;save();updateNext()});root.querySelectorAll('[data-self]').forEach(e=>e.onchange=()=>{state.checks[e.dataset.self]=e.checked;save();updateNext()});root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let k=b.dataset.choice;state.choice[k]=b.dataset.val;delete state.verified[k];if(k.endsWith('Formula'))delete state.verified[k.slice(0,-7)];root.querySelectorAll(`[data-choice="${k}"]`).forEach(el=>el.setAttribute('aria-pressed',el===b));const fb=$('fb-'+k);if(fb)fb.textContent='';save();updateNext()});root.querySelectorAll('[data-verify]').forEach(b=>b.onclick=()=>{const {verify:k,correct,good,bad}=b.dataset;const valid=state.choice[k]===correct;state.verified[k]=valid;const f=$('fb-'+k);f.textContent=state.choice[k]?(valid?'✓ '+good:'Noch nicht. '+bad):'Wähle zuerst eine Antwort.';f.className='feedback '+(valid?'good':'warn');save();updateNext()});root.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{const k=b.dataset.hint;state.hints[k]=Math.min(+b.dataset.max,(state.hints[k]||0)+1);save();render()});root.querySelectorAll('[data-num]').forEach(e=>{const k=e.dataset.num;const view=()=>{let n=parse(e.value);$('numView-'+k).innerHTML=Number.isFinite(n)?q(n,eUnit):'';renderMath($('numView-'+k))};e.oninput=()=>{state.answers[k]=e.value;delete state.verified[k];$('fb-'+k).textContent='';view();save();updateNext()};view()});root.querySelectorAll('[data-numcheck]').forEach(b=>b.onclick=()=>{const k=b.dataset.numcheck,n=parse(state.answers[k]||''),target=+b.dataset.target,d=+b.dataset.digits,formula=b.dataset.formula;let valid=false,msg;if(formula!==''&&state.choice[k+'Formula']!==formula)msg='Wähle zuerst die passende Formel.';else if(!Number.isFinite(n))msg='Gib einen gültigen Zahlenwert ein, mit Komma oder Punkt.';else if(Math.abs(n-target)<=.5*10**(-d)+1e-10){valid=true;msg='✓ Ergebnis stimmt. Vergleiche bei Bedarf deine Rechnung.'}else if(Math.abs(n-2*target)<.5*10**(-d)+1e-10&&k!=='apply0')msg='Prüfe, ob du den Faktor ein Halb berücksichtigt hast.';else if((k==='apply1'||k==='apply2')&&Math.abs(n-tasks[k==='apply1'?1:2].commonError)<.5*10**(-d)+1e-10)msg=k==='apply1'?'Rechne zuerst Kilometer pro Stunde in Meter pro Sekunde um.':'Rechne zuerst Zentimeter in Meter um.';else msg='Überprüfe die Einheiten, den Rechenweg und die Rundung. Nutze bei Bedarf den Tipp.';state.verified[k]=valid;save();if(valid){render();return}const f=$('fb-'+k);f.textContent=msg;f.className='feedback warn';updateNext()});if(i>=1&&i<=3&&(s===2||s===3))bindExperiment(i-1,s-2);if(i===4&&s===1)bindRamp();if(i===5)bindMC(s);updateNext()}
 function parse(v){v=v.trim().replace(',','.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)?Number(v):NaN}
-function bindExperiment(j,r){const l=labs[j],a=state.series[j][r];function update(){a.p=+$('p').value;a.x=+$('x').value;$('lab-svg').innerHTML=svgLab(j,a.p,a.x);putMath($('pv'),qty(a.p,l.pu));putMath($('xv'),qty(a.x,l.xu));putMath($('ev'),tex(l.calc(a.p,a.x))+'\\,\\mathrm J');save()}function table(){ $('rows').innerHTML=rowTable(l,j,r);renderMath($('rows'));$('rows').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{a.rows.splice(+b.dataset.remove,1);delete state.verified['shape'+j];delete state.verified['shapeB'+j];table();save();updateNext()})} $('p').oninput=update;$('x').oninput=update;$('double').onclick=()=>{const e=$(r===0?'x':'p'),n=+e.value*2;if(n>+e.max||n===0){$('modelmsg').textContent='Wähle einen positiven Ausgangswert innerhalb des verdoppelbaren Bereichs.';return}e.value=n;update();$('modelmsg').textContent='Wert verdoppelt. Übernimm ihn in die Tabelle.'};$('take').onclick=()=>{if(a.rows.some(v=>v.p===a.p&&v.x===a.x)){$('modelmsg').textContent='Dieser Modellwert ist bereits in der Tabelle.';return}if(a.rows.length>=12){$('modelmsg').textContent='Entferne einen Wert, bevor du weitere aufnimmst.';return}a.rows.push({p:a.p,x:a.x});delete state.verified['shape'+j];delete state.verified['shapeB'+j];table();$('modelmsg').textContent='Modellwert übernommen.';save();updateNext()};if($('animate'))$('animate').onclick=()=>{const g=$('moving-cart');if(g&&g.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&a.x>0)g.animate([{transform:'translateX(0px)'},{transform:'translateX(34px)'}],{duration:Math.max(400,1800/a.x),iterations:2})};update();table()}
-let rampFrame=0;function bindRamp(){const e=$('ramp');const update=()=>{if(!$('ramp'))return;state.ramp=+e.value;$('ramp-svg').innerHTML=rampSvg(state.ramp);$('ramp-bars').innerHTML=rampBars(state.ramp);renderMath($('ramp-bars'));save()};e.oninput=()=>{cancelAnimationFrame(rampFrame);update()};$('rampReset').onclick=()=>{cancelAnimationFrame(rampFrame);e.value=0;update()};$('rampPlay').onclick=()=>{cancelAnimationFrame(rampFrame);if(matchMedia('(prefers-reduced-motion: reduce)').matches){e.value=2;update();return}let start;function tick(now){if($('ramp')!==e)return;start??=now;e.value=Math.min(2,(now-start)/2300);update();if(+e.value<2)rampFrame=requestAnimationFrame(tick)}rampFrame=requestAnimationFrame(tick)}}
+function bindExperiment(j,r){const l=labs[j],a=state.series[j][r];function update(){const p=$('p'),x=$('x');a.p=+p.value;a.x=+x.value;updateSlider(p,fmt.format(a.p)+(j===2?' Newton pro Meter':' Kilogramm'));updateSlider(x,fmt.format(a.x)+[' Meter',' Meter pro Sekunde',' Zentimeter'][j]);$('lab-svg').innerHTML=svgLab(j,a.p,a.x);putMath($('pv'),qty(a.p,l.pu));putMath($('xv'),qty(a.x,l.xu));putMath($('ev'),tex(l.calc(a.p,a.x))+'\\,\\mathrm J');save();updateNext()}function table(){ $('rows').innerHTML=rowTable(l,j,r);renderMath($('rows'));$('rows').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{a.rows.splice(+b.dataset.remove,1);delete state.verified['shape'+j];delete state.verified['shapeB'+j];table();save();updateNext()})} $('p').oninput=update;$('x').oninput=update;$('double').onclick=()=>{const e=$(r===0?'x':'p'),n=+e.value*2;if(n>+e.max||n===0){$('modelmsg').textContent='Wähle einen positiven Ausgangswert innerhalb des verdoppelbaren Bereichs.';return}e.value=n;update();$('modelmsg').textContent='Wert verdoppelt. Übernimm ihn in die Tabelle.'};$('take').onclick=()=>{if(a.rows.some(v=>v.p===a.p&&v.x===a.x)){$('modelmsg').textContent='Dieser Modellwert ist bereits in der Tabelle.';return}if(a.rows.length>=12){$('modelmsg').textContent='Entferne einen Wert, bevor du weitere aufnimmst.';return}a.rows.push({p:a.p,x:a.x});delete state.verified['shape'+j];delete state.verified['shapeB'+j];table();$('modelmsg').textContent='Modellwert übernommen.';save();updateNext()};if($('animate'))$('animate').onclick=()=>{const g=$('moving-cart');if(g&&g.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&a.x>0)g.animate([{transform:'translateX(0px)'},{transform:'translateX(34px)'}],{duration:Math.max(400,1800/a.x),iterations:2})};update();table()}
+let rampFrame = 0;
+function bindRamp() {
+  const input = $('ramp');
+  function update() {
+    state.ramp = Number(input.value);
+    const position = rampPosition(state.ramp);
+    $('rampv').textContent = position;
+    updateSlider(input, position + ', ' + fmt.format(state.ramp * 50) + ' Prozent des Modellwegs');
+    $('ramp-svg').innerHTML = rampSvg(state.ramp);
+    $('ramp-bars').innerHTML = rampBars(state.ramp);
+    renderMath($('ramp-bars'));
+    save();
+  }
+  function markExplored() {
+    input.dataset.explored = 'true';
+    updateNext();
+  }
+  input.oninput = () => {
+    cancelAnimationFrame(rampFrame);
+    update();
+    markExplored();
+  };
+  $('rampReset').onclick = () => {
+    cancelAnimationFrame(rampFrame);
+    input.value = 0;
+    update();
+  };
+  $('rampPlay').onclick = () => {
+    cancelAnimationFrame(rampFrame);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      input.value = 2;
+      update();
+      markExplored();
+      return;
+    }
+    let start;
+    function tick(now) {
+      if ($('ramp') !== input) return;
+      start ??= now;
+      input.value = Math.min(2,(now-start)/2300);
+      update();
+      if (Number(input.value) < 2) rampFrame = requestAnimationFrame(tick);
+      else markExplored();
+    }
+    rampFrame = requestAnimationFrame(tick);
+  };
+  if (state.ramp !== 0) input.dataset.explored = 'true';
+  update();
+}
 $('home').onclick=home;$('teacher').onclick=()=>{if(teacherMode){teacherMode=false;state=snapshot;snapshot=null;$('teacher').textContent='Lehrkraft';home()}else{$('pw').value='';$('pwmsg').textContent='';$('teacherDialog').showModal()}};$('closeTeacher').onclick=()=>$('teacherDialog').close();$('teacherForm').onsubmit=e=>{e.preventDefault();if($('pw').value!=='EnergieEF'){$('pwmsg').textContent='Passwort stimmt nicht.';return}snapshot=JSON.parse(JSON.stringify(state));teacherMode=true;$('teacher').textContent='Schüleransicht';$('teacherDialog').close();home()};$('reset').onclick=()=>{if(confirm('Möchtest du alle Eingaben und deinen Lernfortschritt auf diesem Gerät zurücksetzen?')){state=makeState();home()}};if(state.module>=0&&!available(state.module))state.module=-1;render();save();
 </script></body></html>
