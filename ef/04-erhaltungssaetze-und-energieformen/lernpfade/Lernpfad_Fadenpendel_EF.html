@@ -480,14 +480,16 @@ const MASS = 0.20;
 const GRAVITY = 9.81;
 const LENGTH = 0.60;
 const START_HEIGHT = 0.180;
+const MAX_SPEED = Math.sqrt(2 * GRAVITY * START_HEIGHT);
 const BASE_ENERGY = MASS * GRAVITY * START_HEIGHT;
 const INTEGRATION_STEP = 0.002;
 const STEP = 0.020;
 const TOLERANCE = 0.001;
-const STORAGE = 'fadenpendel-energie-ef-final-v5';
-const PREVIOUS_STORAGE = 'fadenpendel-energie-ef-final-v4';
+const STORAGE = 'fadenpendel-energie-ef-final-v6';
+const PREVIOUS_STORAGE = 'fadenpendel-energie-ef-final-v5';
+const LEGACY_STORAGE = 'fadenpendel-energie-ef-final-v4';
 const TEACHER_PASSWORD = 'Erhaltung';
-const names = { start: 'A · Nahe dem linken Umkehrpunkt', home: 'B · Nahe dem tiefsten Punkt', mid: 'C · Zwischenposition rechts' };
+const names = { start: 'A · Linker Umkehrpunkt', home: 'B · Tiefster Punkt', mid: 'C · Zwischenposition rechts' };
 const RULER_MAX = Math.round(START_HEIGHT * 100);
 const ENDPOINT_RANGE = .012;
 const MID_REFERENCE_HEIGHT = .14;
@@ -541,19 +543,22 @@ const measurementRanges = {
   home: [-lowAngle, lowAngle],
   mid: [angleAtHeight(.035), midAngle]
 };
+const fixedTimes = { start: 0, home: CENTER_TIME };
 
 function model(time, run = 0) {
   const { samples, quarter } = runs[run];
   const clampedTime = Math.min(4 * quarter, Math.max(0, time));
   const section = Math.min(3, Math.floor(clampedTime / quarter));
   const localTime = clampedTime - section * quarter;
-  const fromStart = section % 2 ? quarter - localTime : localTime;
+  const rawTime = section % 2 ? quarter - localTime : localTime;
+  const fromStart = rawTime < 1e-10 ? 0 : Math.abs(rawTime - quarter) < 1e-10 ? quarter : rawTime;
   const index = Math.min(samples.length - 2, Math.floor(fromStart / INTEGRATION_STEP));
   const a = samples[index], b = samples[index + 1];
   const fraction = Math.max(0, Math.min(1, (fromStart - a.time) / (b.time - a.time)));
   const angle = (a.angle + fraction * (b.angle - a.angle)) * (section === 1 || section === 2 ? 1 : -1);
-  const speed = LENGTH * Math.abs(a.angularSpeed + fraction * (b.angularSpeed - a.angularSpeed));
-  const h = LENGTH * (1 - Math.cos(angle));
+  // An den Extrema gelten die Grenzwerte exakt, auch nach einem ganzen Umlauf.
+  const h = fromStart === 0 ? START_HEIGHT : fromStart === quarter ? 0 : Math.min(START_HEIGHT, LENGTH * (1 - Math.cos(angle)));
+  const speed = h === 0 ? MAX_SPEED : Math.sqrt(2 * GRAVITY * (START_HEIGHT - h));
   const potential = MASS * GRAVITY * h;
   const kinetic = MASS * speed * speed / 2;
   return { angle, h, speed, potential, kinetic };
@@ -572,16 +577,16 @@ function velocityTangent(time, angle) {
 function fresh() {
   return {
     phase: 0, observed: false, guess: '',
-    points: {}, arrows: {}, energyOpen: false, energies: {}, checked: {}, row: 'start', graphMode: 'height', graphExtent: 0, graphSeen: ['height'], graphProgress: {}, graphFinished: false, pendingMeasurement: '', hiddenSeries: [], playback: .5, loop: false, observations: {},
+    points: {}, arrows: {}, motionChoices: {}, energyOpen: false, energies: {}, checked: {}, row: 'start', graphMode: 'height', graphExtent: 0, graphSeen: ['height'], graphProgress: {}, graphFinished: false, pendingMeasurement: '', hiddenSeries: [], playback: .5, loop: false, observations: {},
     rulerCm: 0,
-    positions: phaseNames.map((_, phase) => ({ time: phase === 1 ? CENTER_TIME : 0, run: 0, selected: '' }))
+    positions: phaseNames.map(() => ({ time: 0, run: 0, selected: '' }))
   };
 }
 
 function teacherExample() {
   const example = fresh();
   example.observed = true;
-  example.guess = 'Am Startpunkt ist die Kugel hoch und steht still. Am tiefsten Punkt ist sie am schnellsten.';
+  example.guess = 'Am linken Umkehrpunkt gilt h = h_max und v = 0. Am tiefsten Punkt gilt h = 0 und v = v_max.';
   example.points = { start: snapshot(0), home: snapshot(CENTER_TIME), mid: snapshot(MID_REFERENCE_TIME) };
   for (const [key, point] of Object.entries(example.points)) {
     const p = MASS * GRAVITY * point.h;
@@ -594,20 +599,26 @@ function teacherExample() {
     example.arrows[key] = { x: size * tangent.x, y: size * tangent.y };
   }
   example.checked = {start:true,home:true,mid:true};
+  example.motionChoices = { start: false, home: true, mid: true };
   return example;
 }
 
 function load() {
   try {
     const stored = localStorage.getItem(STORAGE);
-    const saved = JSON.parse(stored ?? localStorage.getItem(PREVIOUS_STORAGE));
+    const previous = localStorage.getItem(PREVIOUS_STORAGE);
+    const saved = JSON.parse(stored ?? previous ?? localStorage.getItem(LEGACY_STORAGE));
     if (saved && phaseNames[saved.phase]
         && Array.isArray(saved.positions) && saved.positions.length === phaseNames.length) {
       saved.arrows ??= {};
+      saved.motionChoices ??= {};
       saved.graphProgress ??= {}; saved.graphFinished ??= false; saved.pendingMeasurement ??= '';
       if (saved.pendingMeasurement && !saved.points[saved.pendingMeasurement]) saved.pendingMeasurement='';
       if (!['height','speed','both'].includes(saved.graphMode)) saved.graphMode = 'height';
-      if (stored === null) migrateMeasurementSide(saved);
+      if (stored === null) {
+        if (previous === null) migrateMeasurementSide(saved);
+        migrateExtrema(saved);
+      }
       return saved;
     }
   } catch (error) {
@@ -631,6 +642,38 @@ function migrateMeasurementSide(saved) {
   for (const [key, arrow] of Object.entries(saved.arrows)) {
     arrow.x = -arrow.x;
     if (key === 'mid') arrow.y = -arrow.y;
+  }
+}
+
+function migrateExtrema(saved) {
+  let changed = false;
+  for (const [key, time] of Object.entries(fixedTimes)) {
+    if (!saved.points[key]) continue;
+    const exact = snapshot(time), old = saved.points[key];
+    if (old.time !== time || old.h !== exact.h || old.speed !== exact.speed) {
+      saved.points[key] = exact;
+      delete saved.arrows[key];
+      delete saved.energies[key];
+      delete saved.checked[key];
+      changed = true;
+    }
+    for (const position of saved.positions) {
+      if (position.selected === key) position.time = time;
+    }
+  }
+  for (const [key, arrow] of Object.entries(saved.arrows)) {
+    if (saved.points[key]) saved.motionChoices[key] = arrow.x !== 0 || arrow.y !== 0;
+  }
+  if (!saved.points.start) saved.positions[1] = { time: 0, run: 0, selected: '' };
+  if (changed) {
+    saved.graphProgress = {}; saved.graphExtent = 0; saved.graphFinished = false;
+    saved.graphMode = 'height'; saved.graphSeen = ['height']; saved.hiddenSeries = [];
+    saved.positions[3] = { time: 0, run: 0, selected: '' };
+    if (saved.phase >= 2) {
+      saved.phase = 2; saved.energyOpen = false;
+      saved.row = ['start','home'].find(key => saved.points[key] && !saved.arrows[key]) || 'start';
+      saved.positions[2] = { time: saved.points[saved.row].time, run: 0, selected: saved.row };
+    }
   }
 }
 
@@ -725,15 +768,15 @@ function renderTask() {
   const show = [
     () => state.observed
       ? `<p>Wo ist die Lageenergie am größten? Wo ist die Bewegungsenergie am größten?</p><p>Notiere deine Vermutung im Ergebnisbereich. Begründe mit Höhe und Geschwindigkeit.</p>`
-      : '<p>Beobachte eine Schwingung. Achte auf die Höhe und die Geschwindigkeit der Kugel.</p>',
-    () => `<p>Verschiebe die Kugel in den markierten Bereich. Wähle dort eine Position und miss die Höhe.</p><ol class="measurement-sequence" aria-label="Messreihenfolge">${Object.entries(names).map(([key,name])=>`<li${key===measurementStep()?' aria-current="step"':''}><strong>${name}</strong>${state.points[key]&&!(key==='mid'&&changingMidpoint)?'<span>Gemessen</span>':''}</li>`).join('')}</ol>`,
+      : `<p>Start am linken Umkehrpunkt: ${math('h=h_{\\max}')} und ${math('v=0')}. Beobachte die Schwingung.</p>`,
+    () => `<p>Miss exakt am linken Umkehrpunkt A und am tiefsten Punkt B. Die Kugel rastet dort ein. Wähle danach eine Zwischenposition C rechts und miss ihre Höhe.</p><ol class="measurement-sequence" aria-label="Messreihenfolge">${Object.entries(names).map(([key,name])=>`<li${key===measurementStep()?' aria-current="step"':''}><strong>${name}</strong>${state.points[key]&&!(key==='mid'&&changingMidpoint)?'<span>Gemessen</span>':''}</li>`).join('')}</ol>`,
     () => drawingArrows()
-      ? `<ol class="work-steps"><li>Zeichne den Pfeil am ausgewählten Messpunkt von der Kugelmitte aus in Bewegungsrichtung.</li><li>Nutze den Pfeilmaßstab im Ergebnisbereich. Zeichne kleinere Geschwindigkeiten entsprechend kürzer.</li><li>Wähle bei Stillstand ${math('v=0')}.</li></ol><p class="note">Mit der Tastatur: Pfeiltasten zum Zeichnen, Enter zum Prüfen.</p>`
+      ? `<p>Bewegt sich die Kugel hier? Wähle <strong>Nein</strong> oder <strong>Ja</strong>. Nur bei Bewegung zeichnest du einen Pfeil.</p>`
       : `<p>Berechne für jeden Messpunkt die ${formulaButton('p')} und die ${formulaButton('k')}. Tippe bei Bedarf auf einen Begriff, um die passende Formel zu sehen.</p>`,
     () => `<p>Beobachte nacheinander <strong>Höhe</strong>, <strong>Geschwindigkeit</strong> und <strong>Beides</strong>. Starte die Bewegung und lass die Kurven entstehen.</p><p>Wähle anschließend A, B und C und vergleiche die angezeigten Werte. Notizen sind freiwillig.</p>`
   ];
   const jump=teacher?`<nav class="teacher-nav buttons" aria-label="Stationen im Lehrkraftmodus">${phaseNames.map((name,phase)=>button(name,'jump',{key:String(phase),pressed:phase===state.phase})).join('')}</nav>`:'';
-  const label=drawingArrows()?'Geschwindigkeit einzeichnen':phaseNames[state.phase];
+  const label=drawingArrows()?'Bewegung oder Stillstand?':phaseNames[state.phase];
   $('task-content').innerHTML=`${jump}<div class="note">${math(String(state.phase===0?1:state.phase===1?2:state.phase===2?(drawingArrows()?3:4):5))} von ${math('5')}</div><h2 tabindex="-1" id="phase-title">${label}</h2>${show[state.phase]()}`;
   renderMath($('task-content'));
   highlightTerms($('task-content'));
@@ -741,6 +784,10 @@ function renderTask() {
 
 function drawingArrows() {
   return state.phase === 2 && !state.energyOpen;
+}
+
+function canDrawArrow() {
+  return drawingArrows() && !loginOpen && state.motionChoices[state.row] === true;
 }
 
 function allArrowsReady() {
@@ -778,11 +825,11 @@ function navState(){
  if(state.phase===0)return {action:'next',label:'Weiter: Zur Messung',ready:canAdvance(),hint:!state.observed?'Beobachte zuerst die Pendelbewegung.':'Notiere deine Vermutung.'};
  if(state.phase===1){
    if(state.pendingMeasurement && measurementStep()!=='done')return {action:'next-measure',label:'Weiter: Punkt '+names[measurementStep()].split(' ')[0]+' messen',ready:true};
-   return {action:'next',label:'Weiter: Geschwindigkeit einzeichnen',ready:canAdvance(),hint:'Erfasse zuerst alle Messpunkte.'};
+    return {action:'next',label:'Weiter: Geschwindigkeit untersuchen',ready:canAdvance(),hint:'Erfasse zuerst alle Messpunkte.'};
  }
  if(drawingArrows()){
    const other=nextIncomplete(k=>Boolean(state.arrows[k]),pointKeys,state.row);
-   return {action:other?'next-arrow':'open-energies',label:other?'Weiter: Pfeil bei Punkt '+names[other].split(' ')[0]:'Weiter: Energien berechnen',ready:teacher||Boolean(state.arrows[state.row])&&!arrowDraft&&(Boolean(other)||allArrowsReady()),hint:'Zeichne oder korrigiere zuerst den aktuellen Pfeil.'};
+    return {action:other?'next-arrow':'open-energies',label:other?'Weiter: Geschwindigkeit bei Punkt '+names[other].split(' ')[0]:'Weiter: Energien berechnen',ready:teacher||Boolean(state.arrows[state.row])&&!arrowDraft&&(Boolean(other)||allArrowsReady()),hint:state.motionChoices[state.row]===true?'Zeichne und prüfe den Geschwindigkeitspfeil.':'Entscheide zuerst: Bewegt sich die Kugel hier?'};
  }
  if(state.phase===2){
    const other=nextIncomplete(k=>Boolean(state.checked[k]),pointKeys,state.row);
@@ -824,6 +871,7 @@ function measurementStep() {
 }
 
 function measurementPositionIsReady(key) {
+  if (Object.hasOwn(fixedTimes, key)) return current().time === fixedTimes[key];
   const range = measurementRanges[key];
   if (!range) return false;
   const { angle } = model(current().time);
@@ -836,8 +884,8 @@ function measurementGuide() {
   if (state.pendingMeasurement && key!=='done') return 'Messwert gespeichert.';
   if (key === 'done') return 'Alle Messwerte erfasst.';
   if (measurementPositionIsReady(key)) return 'Ziehe die rote Messlinie auf die Höhe der Kugelmitte. Übernimm dann den Messwert.';
-  if (key === 'start') return 'Ziehe die Kugel in den Bereich des linken Umkehrpunkts.';
-  if (key === 'home') return 'Ziehe die Kugel in den Bereich des tiefsten Punkts.';
+  if (key === 'start') return 'Ziehe die Kugel ganz nach links zum Umkehrpunkt oder nutze die Schaltfläche. Sie rastet exakt ein.';
+  if (key === 'home') return 'Ziehe die Kugel zum tiefsten Punkt oder nutze die Schaltfläche. Sie rastet bei h = 0 ein.';
   return 'Ziehe die Kugel rechts vom tiefsten Punkt in den markierten Zwischenbereich.';
 }
 
@@ -848,7 +896,7 @@ function renderControls() {
   if (loginOpen) {
     guide = 'Gib das Passwort im rechten Bereich ein.';
   } else if (state.phase === 0) {
-    guide = 'Die Bewegung wird in Zeitlupe gezeigt.';
+    guide = 'Start am linken Umkehrpunkt aus der Ruhe. Die Bewegung wird in Zeitlupe gezeigt.';
     controls = play(current().time >= PERIOD ? 'Wiederholen' : (current().time > 0 ? 'Fortsetzen' : 'Pendel starten'));
   } else if (state.phase === 1) {
     guide = measurementGuide();
@@ -866,8 +914,10 @@ function renderControls() {
       if (changingMidpoint) controls += button('Messpunkt behalten', 'cancel-mid');
     }
   } else if (drawingArrows()) {
-    guide = `Zeichne den Pfeil für ${names[state.row]}.`;
-    controls = button('Pfeil prüfen', 'save-arrow', { primary: true, disabled:!arrowDraft&&!state.arrows[state.row] }) + button(`${math('v=0')} · Kugel steht still`, 'zero-arrow');
+    const choice = state.motionChoices[state.row];
+    guide = choice === true ? `Zeichne den Geschwindigkeitspfeil für ${names[state.row]}.` : choice === false ? 'Stillstand bestätigt: v = 0. Hier wird kein Pfeil gezeichnet.' : `Bewegt sich die Kugel bei ${names[state.row]}?`;
+    controls = button(`Nein · ${math('v=0')}`, 'zero-arrow', { pressed: choice === false }) + button('Ja · Pfeil zeichnen', 'moving-arrow', { pressed: choice === true });
+    if (choice === true) controls += button('Pfeil prüfen', 'save-arrow', { primary: true, disabled:!arrowDraft&&!state.arrows[state.row] });
   } else if (state.phase === 2) {
     guide = balanceGuide();
     controls = '';
@@ -950,7 +1000,7 @@ function updateHeightMeter() {
   const recordButton=$('transport').querySelector('[data-action^=record-]');
   if(recordButton){recordButton.classList.toggle('guide-next',!ready.hidden);recordButton.disabled=!measurementPositionIsReady(measurementStep());}
   const speed = $('meter-speed');
-  const speedValue = quantity(value.speed, 2, units.v);
+  const speedValue = speedExpression(value.speed);
   if (speed.dataset.value !== speedValue) {
     speed.dataset.value = speedValue;
     speed.innerHTML = math(speedValue);
@@ -959,15 +1009,23 @@ function updateHeightMeter() {
 }
 
 function pointObservation(key) {
-  if (key === 'start') return 'Die Kugel ist weit oben. Ihr Geschwindigkeitsbetrag ist hier klein.';
-  if (key === 'home') return 'Die Kugel ist nahe der Nulllinie und bewegt sich schnell.';
+  if (key === 'start') return 'Maximale Höhe am linken Umkehrpunkt: Die Kugel steht für einen Moment still. Kein Geschwindigkeitspfeil.';
+  if (key === 'home') return 'Am tiefsten Punkt ist die Höhe null und der Geschwindigkeitsbetrag maximal. Hier gehört der längste Pfeil hin.';
   return 'Die Kugel schwingt rechts vom tiefsten Punkt nach oben.';
+}
+
+function heightExpression(height, maximum = height === START_HEIGHT) {
+  return 'h=' + (maximum ? 'h_{\\max}=' : '') + quantity(height, height === 0 ? 0 : 3, units.m);
+}
+
+function speedExpression(speed, maximum = speed === MAX_SPEED) {
+  return 'v=' + (maximum ? 'v_{\\max}\\approx ' : '') + quantity(speed, speed === 0 ? 0 : 2, units.v);
 }
 
 function pointValues(key, withEnergies) {
   const point = state.points[key];
   if (!point) return 'Noch kein Messwert';
-  const measurements = '<span class="value-h">'+math('h=' + quantity(point.h, 3, units.m))+'</span><span class="value-v">'+math('v=' + quantity(point.speed, 2, units.v))+'</span>';
+  const measurements = '<span class="value-h">'+math(heightExpression(point.h, key === 'start'))+'</span><span class="value-v">'+math(speedExpression(point.speed, key === 'home'))+'</span>';
   if (!withEnergies) return measurements;
   const energies = energyKinds.map(kind => {
     const value = parseNumber(state.energies[key]?.[kind] ?? '');
@@ -981,17 +1039,19 @@ function recordList(withEnergies) {
     const point = state.points[key];
     const isActive = current().selected === key;
     const check = withEnergies ? `<p class="note">${state.checked[key]?'✓ Rechnung geprüft':'Rechnung noch prüfen'}</p>` : '';
-    const observation = point && !withEnergies ? `<p class="measurement-saved">✓ Messwert gespeichert</p>` : '';
+    const observation = point && !withEnergies ? `<p class="note">${pointObservation(key)}</p><p class="measurement-saved">✓ Messwert gespeichert</p>` : '';
     return `<article class="row${isActive ? ' active' : ''}">${button(name, withEnergies ? 'energy-row' : 'measurement-row', { key, pressed: isActive, disabled: !point || (state.phase === 1 && measurementStep() !== 'done') })}<div class="row-summary">${pointValues(key, withEnergies)}</div>${observation}${check}</article>`;
   }).join('')}</div>`;
 }
 
 function arrowPoints() {
-  return `<section class="card"><h3>Deine Geschwindigkeitspfeile</h3><div class="arrow-scale" aria-label="Pfeilmaßstab: maximale Pfeillänge ist die halbe Fadenlänge"><div><span>Fadenlänge</span><i class="scale-rope"></i></div><div><span>Größte Geschwindigkeit</span><i class="scale-arrow"></i></div><p class="note">Je größer die Geschwindigkeit, desto länger der Pfeil.</p></div><div class="rows">${Object.entries(names).map(([key, name]) => {
+  const still = state.arrows[state.row] && state.motionChoices[state.row] === false;
+  const prompt = state.motionChoices[state.row] === true ? 'Zeichne jetzt den Pfeil an der Kugel.' : 'Bewegt sich die Kugel hier? Wähle zuerst Nein oder Ja.';
+  return `<section class="card"><h3>Bewegung oder Stillstand?</h3><p class="note">${names[state.row]}: ${pointObservation(state.row)}</p><div class="arrow-scale" aria-label="Pfeilmaßstab: maximale Pfeillänge ist die halbe Fadenlänge"><div><span>Fadenlänge</span><i class="scale-rope"></i></div><div><span>${math('v_{\\max}')} am tiefsten Punkt</span><i class="scale-arrow"></i></div><p class="note">Je größer die Geschwindigkeit, desto länger der Pfeil. Bei ${math('v=0')} gibt es keinen Pfeil.</p></div><div class="rows">${Object.entries(names).map(([key, name]) => {
     const arrow = state.arrows[key];
-    const status = arrow ? (arrow.x === 0 && arrow.y === 0 ? math('v=0') + ' · ✓ Stillstand erkannt' : '✓ Richtung und Länge bestätigt') : 'Pfeil einzeichnen';
-    return `<article class="row${state.row === key ? ' active' : ''}">${button(name, 'energy-row', { key, pressed: state.row === key })}<p class="note${arrow?' done-text':''}">${math('v=' + quantity(state.points[key].speed, 2, units.v))} · <span data-arrow-status="${key}">${status}</span></p></article>`;
-  }).join('')}</div><p class="feedback${state.arrows[state.row]?' success':' alert'}" id="arrow-result" role="status">${state.arrows[state.row]?(feedbackSuccess&&message?message:'✓ Pfeil richtig eingezeichnet.'):(message||'Zeichne den Pfeil an der Kugel.')}</p></section>`;
+    const status = arrow ? (arrow.x === 0 && arrow.y === 0 ? '✓ Stillstand erkannt · kein Pfeil' : '✓ Richtung und Länge bestätigt') : 'Bewegung oder Stillstand bestimmen';
+    return `<article class="row${state.row === key ? ' active' : ''}">${button(name, 'energy-row', { key, pressed: state.row === key })}<div class="row-summary">${pointValues(key,false)}</div><p class="note${arrow?' done-text':''}"><span data-arrow-status="${key}">${status}</span></p></article>`;
+  }).join('')}</div><p class="feedback${state.arrows[state.row]?' success':' alert'}" id="arrow-result" role="status">${state.arrows[state.row]?(feedbackSuccess&&message?message:still?'✓ Stillstand erkannt: v = 0, kein Pfeil.':'✓ Pfeil richtig eingezeichnet.'):(message||prompt)}</p></section>`;
 }
 
 function parseNumber(text) {
@@ -1086,8 +1146,8 @@ function renderTools() {
   let content = '';
   if (loginOpen) {
     content = `<form class="card" id="teacher-login"><h3>Lehrkraftmodus</h3><label class="field-label" for="teacher-password">Passwort</label><input id="teacher-password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><div class="buttons"><button class="primary" type="submit">Freischalten</button>${button('Abbrechen', 'teacher')}</div><p class="feedback alert" id="login-feedback" role="alert"></p></form>`;
-  } else if (state.phase === 0 && state.observed) {
-    content = guessCard(true);
+  } else if (state.phase === 0) {
+    content = `<section class="card"><h3>Start am linken Umkehrpunkt</h3><div class="row-summary">${math(heightExpression(START_HEIGHT))}${math(speedExpression(0))}</div><p class="note">Hier wird die Kugel ohne Anschub losgelassen. Am tiefsten Punkt gilt h = 0 und v = v_max.</p></section>` + (state.observed ? guessCard(true) : '');
   } else if (state.phase === 1) {
     const meter = measuring() && measurementPositionIsReady(measurementStep()) ? heightMeter() : (running ? '<p class="note">Halte die Kugel an, um die Werte abzulesen.</p>' : '');
     content = `${meter}<section class="card"><h3>Dein Messprotokoll</h3>${recordList(false)}</section>`;
@@ -1257,7 +1317,8 @@ function record(key) {
     setControlFeedback(message);
     return;
   }
-  state.points[key] = { ...snapshot(time), h: height };
+  // A und B sind feste Orte. Nur C übernimmt eine frei gewählte Messhöhe.
+  state.points[key] = Object.hasOwn(fixedTimes, key) ? snapshot(fixedTimes[key]) : { ...snapshot(time), h: height };
   state.pendingMeasurement=key==='mid'?'':key;
   state.rulerCm = 0;
   place(time, 0, key);
@@ -1266,11 +1327,12 @@ function record(key) {
     changingMidpoint = false;
     delete state.energies.mid;
     delete state.arrows.mid;
+    delete state.motionChoices.mid;
     state.energyOpen = false;
     delete state.checked.mid;
     resetGraphProgress();
   }
-  setControlFeedback('✓ Messpunkt '+names[key].split(' ')[0]+' gespeichert.',true);
+  setControlFeedback('✓ Messpunkt '+names[key].split(' ')[0]+' gespeichert. '+pointObservation(key),true);
   refresh();
 }
 
@@ -1340,6 +1402,7 @@ function clickAction(event) {
     case 'next-measure':
       if (state.pendingMeasurement) {
         state.pendingMeasurement = '';
+        if (measurementStep() === 'home') place(CENTER_TIME, 0, 'home');
         if (measurementStep() === 'mid') place(MID_REFERENCE_TIME);
         refresh();
       }
@@ -1370,6 +1433,15 @@ function clickAction(event) {
     case 'measurement-row': case 'energy-row': showPoint(key); break;
     case 'save-arrow': checkArrow(arrowDraft ?? state.arrows[state.row]); break;
     case 'zero-arrow': checkArrow({ x: 0, y: 0 }); break;
+    case 'moving-arrow':
+      if (state.points[state.row].speed === 0) {
+        setControlFeedback('Am linken Umkehrpunkt steht die Kugel für einen Moment still: v = 0. Wähle Nein; hier gibt es keinen Geschwindigkeitspfeil.');
+      } else {
+        state.motionChoices[state.row] = true;
+        setControlFeedback(state.row === 'home' ? 'Richtig: Am tiefsten Punkt ist v = v_max. Zeichne den längsten Pfeil waagerecht nach rechts.' : 'Richtig: Die Kugel bewegt sich. Zeichne den Pfeil in Bewegungsrichtung.', true);
+      }
+      refresh();
+      break;
     case 'open-energies':
       formulaHelp='';formulaTrigger=null;
       if (allArrowsReady() || teacher) { state.energyOpen = true; arrowDraft = null; pane = 'tools'; state.row=pointKeys.find(k=>!state.checked[k])||'start';showPoint(state.row); }
@@ -1514,7 +1586,10 @@ function moveToPointer(event, starting = false) {
     seekGraph(Math.abs(time - outwardTime) <= Math.abs(time - returnTime) ? outwardTime : returnTime);
     return;
   }
-  place(outwardTime);
+  const key = measurementStep();
+  const range = measurementRanges[key];
+  const snap = Object.hasOwn(fixedTimes, key) && chosenAngle >= range[0] - 1e-8 && chosenAngle <= range[1] + 1e-8;
+  place(snap ? fixedTimes[key] : outwardTime, 0, snap ? key : '');
   message = '';
   $('control-feedback').textContent = '';
   updateHeightMeter();
@@ -1524,22 +1599,22 @@ function moveToPointer(event, starting = false) {
 function arrowAssessment(point,arrow){
  if(!arrow)return {ok:false,text:'Zeichne zuerst einen Pfeil von der Kugelmitte aus.'};
  const size=Math.hypot(arrow.x,arrow.y);
- if(point.speed===0)return size===0?{ok:true,text:'✓ Richtig! Die Kugel steht kurz still. Es gibt keinen Geschwindigkeitspfeil.'}:{ok:false,text:'Die Kugel steht hier kurz still. Wähle die Schaltfläche für Stillstand.'};
- if(size<.005)return {ok:false,text:'Die Kugel bewegt sich hier. Zeichne einen sichtbaren Pfeil.'};
+ if(point.speed===0)return size===0?{ok:true,text:'✓ Richtig! Am linken Umkehrpunkt gilt h = h_max und v = 0. Die Kugel steht für einen Moment still: kein Geschwindigkeitspfeil.'}:{ok:false,text:'Am linken Umkehrpunkt gilt v = 0. Wähle Nein; hier wird kein Pfeil gezeichnet.'};
+ if(size<.005)return {ok:false,text:point.time===CENTER_TIME?'Am tiefsten Punkt bewegt sich die Kugel mit v = v_max. Wähle Ja und zeichne den längsten Pfeil.':'Die Kugel bewegt sich hier. Wähle Ja und zeichne einen sichtbaren Pfeil.'};
  const tangent = velocityTangent(point.time, model(point.time).angle);
  const projection = (arrow.x * tangent.x + arrow.y * tangent.y) / size;
  if(projection<0)return {ok:false,text:'Die Richtung ist umgekehrt. Beobachte, in welche Richtung die Kugel vom Startpunkt aus schwingt.'};
  if(projection<Math.cos(Math.PI/7))return {ok:false,text:'Der Pfeil soll tangential am Bahnbogen liegen, nicht entlang des Fadens. Ändere seine Richtung.'};
  const expected=.5*point.speed/model(CENTER_TIME).speed;
- const tolerance=Math.max(.045,.28*expected);
+ const tolerance=point.time===CENTER_TIME ? .05 : Math.max(.045,.28*expected);
  if(size<expected-tolerance)return {ok:false,text:'Die Richtung stimmt. Dein Pfeil ist noch zu kurz. Zeichne ihn etwas länger.'};
  if(size>expected+tolerance)return {ok:false,text:'Die Richtung stimmt. Dein Pfeil ist zu lang. Zeichne ihn etwas kürzer.'};
- return {ok:true,text:'✓ Richtig! Richtung und Pfeillänge passen zur Geschwindigkeit an diesem Punkt.'};
+ return {ok:true,text:point.time===CENTER_TIME?'✓ Richtig! Am tiefsten Punkt gilt h = 0 und v = v_max. Der längste Pfeil zeigt waagerecht nach rechts.':'✓ Richtig! Richtung und Pfeillänge passen zur Geschwindigkeit an diesem Punkt.'};
 }
 function checkArrow(arrow) {
  if(!drawingArrows()||loginOpen)return;
  const result=arrowAssessment(state.points[state.row],arrow);
- if(result.ok){state.arrows[state.row]=arrow;arrowDraft=null;pane='tools';setControlFeedback(result.text,true);refresh();}
+  if(result.ok){state.motionChoices[state.row]=state.points[state.row].speed>0;state.arrows[state.row]=state.row==='home'?{x:.5,y:0}:arrow;arrowDraft=null;pane='tools';setControlFeedback(result.text,true);refresh();}
  else {clearArrowStatus();setControlFeedback(result.text);const resultNode=$('arrow-result');if(resultNode){resultNode.textContent=result.text;highlightTerms(resultNode);resultNode.classList.remove('success');resultNode.classList.add('alert');}updateAvailability();save();drawScene();}
 }
 function clearArrowStatus(){
@@ -1554,7 +1629,7 @@ function startArrowEdit(){
 }
 
 function arrowFromPointer(event, starting = false) {
-  if (!drawingArrows() || loginOpen) return;
+  if (!canDrawArrow()) return;
   const canvas = $('pendulum');
   const bounds = canvas.getBoundingClientRect();
   const { pivotX, pivotY, length, radius } = sceneGeometry(bounds.width, bounds.height);
@@ -1595,7 +1670,7 @@ function drawScene() {
   const { ctx, width: w, height: h } = drawing;
   const { pivotX, pivotY, length, radius } = sceneGeometry(w, h);
   const canvas = $('pendulum');
-  const canDraw = drawingArrows() && !loginOpen;
+  const canDraw = canDrawArrow();
   canvas.classList.toggle('adjustable', positionCanMove());
   canvas.classList.toggle('vector-drawing', canDraw);
   canvas.tabIndex = canDraw ? 0 : -1;
@@ -1636,9 +1711,15 @@ function drawScene() {
   ctx.arc(pivotX, pivotY, length, Math.PI / 2 - startAngle, Math.PI / 2 + startAngle);
   ctx.stroke();
    if(measuring()){
-     const [min,max]=measurementRanges[measurementStep()];
+      const key = measurementStep();
+      const [min,max]=measurementRanges[key];
      ctx.save();ctx.strokeStyle='rgba(33,131,128,.25)';ctx.lineWidth=Math.max(16,radius*1.6);ctx.lineCap='round';
-     ctx.beginPath();ctx.arc(pivotX,pivotY,length,Math.PI/2-max,Math.PI/2-min);ctx.stroke();
+      ctx.beginPath();
+      if (Object.hasOwn(fixedTimes, key)) {
+        const target = model(fixedTimes[key]).angle;
+        ctx.arc(pivotX + length*Math.sin(target), pivotY + length*Math.cos(target), radius+5, 0, Math.PI*2);
+      } else ctx.arc(pivotX,pivotY,length,Math.PI/2-max,Math.PI/2-min);
+      ctx.stroke();
      ctx.strokeStyle='#218380';ctx.lineWidth=2;ctx.stroke();ctx.restore();
    }
 
@@ -1674,12 +1755,13 @@ function drawScene() {
 
   const arrow = state.phase === 2 && (arrowDraft ?? state.arrows[state.row]);
   if (arrow) {if(drawingArrows()&&state.arrows[state.row]&&!arrowDraft){ctx.save();ctx.strokeStyle='#218380';ctx.lineWidth=3;ctx.beginPath();ctx.arc(ballX,ballY,radius+4,0,Math.PI*2);ctx.stroke();ctx.restore();}drawVelocityArrow(ctx, arrow, ballX, ballY, length);}
-   const sf=$('scene-feedback');sf.hidden=!canDraw||(!message&&!state.arrows[state.row]);if(!sf.hidden){const ok=Boolean(state.arrows[state.row])&&!arrowDraft;sf.classList.toggle('ok',ok);sf.textContent=ok?'✓ Pfeil bestätigt':message||'Pfeil korrigieren';}
+   const sf=$('scene-feedback');sf.hidden=!drawingArrows()||loginOpen||(!message&&!state.arrows[state.row]);if(!sf.hidden){const confirmed=Boolean(state.arrows[state.row])&&!arrowDraft;sf.classList.toggle('ok',confirmed||feedbackSuccess);sf.textContent=confirmed?(state.motionChoices[state.row]?'✓ Geschwindigkeitspfeil bestätigt':'✓ v = 0 · kein Pfeil'):message||'Pfeil korrigieren';}
   if(state.phase===3 && current().selected && state.arrows[current().selected] && state.graphMode!=='height'){ctx.save();ctx.globalAlpha=.6;drawVelocityArrow(ctx,state.arrows[current().selected],ballX,ballY,length,true);ctx.restore();}
 
   const live = state.phase === 3 && !loginOpen;
-  const showHeight = live && state.graphMode !== 'speed';
-  const showSpeed = live && state.graphMode !== 'height';
+  const staticExtremum = !running && !loginOpen && (data.h === START_HEIGHT || data.h === 0);
+  const showHeight = live ? state.graphMode !== 'speed' : staticExtremum;
+  const showSpeed = live ? state.graphMode !== 'height' : staticExtremum;
   const heightTag = $('live-height-tag'), speedTag = $('live-speed-tag');
   heightTag.hidden = !showHeight; speedTag.hidden = !showSpeed;
   if (showHeight) {
@@ -1688,7 +1770,7 @@ function drawScene() {
     ctx.beginPath(); ctx.moveTo(ballX, ballY); ctx.lineTo(hx, ballY); ctx.stroke(); ctx.setLineDash([]);
     ctx.beginPath(); ctx.moveTo(hx, ballY); ctx.lineTo(hx, bottom); ctx.moveTo(hx-5,ballY); ctx.lineTo(hx+5,ballY); ctx.moveTo(hx-5,bottom); ctx.lineTo(hx+5,bottom); ctx.stroke();
     heightTag.style.left = `${Math.max(28,hx-14)}px`; heightTag.style.top = `${Math.max(4,(ballY+bottom)/2-12)}px`;
-    setLiveMath(heightTag,'h='+quantity(data.h,3,units.m));
+    setLiveMath(heightTag,heightExpression(data.h));
     const halfHeightTag=heightTag.offsetWidth/2+5;
     heightTag.style.left=`${Math.max(halfHeightTag,Math.min(w-halfHeightTag,hx-14))}px`;
   }
@@ -1696,14 +1778,14 @@ function drawScene() {
     const tangent = velocityTangent(point.time, data.angle);
     const size = length*.5 * data.speed / graphFields.speed.max;
     const dx = size * tangent.x, dy = size * tangent.y;
-    if (size > 1) {
+    if (size > 1 && !drawingArrows()) {
       const a = Math.atan2(dy,dx), tip = Math.min(12,size*.45);
       ctx.strokeStyle = graphColors.speed; ctx.lineWidth = 4; ctx.lineCap='round';
       ctx.beginPath(); ctx.moveTo(ballX,ballY); ctx.lineTo(ballX+dx,ballY+dy); ctx.lineTo(ballX+dx-tip*Math.cos(a-.45),ballY+dy-tip*Math.sin(a-.45)); ctx.moveTo(ballX+dx,ballY+dy); ctx.lineTo(ballX+dx-tip*Math.cos(a+.45),ballY+dy-tip*Math.sin(a+.45)); ctx.stroke(); ctx.strokeStyle='#ffbc42';ctx.lineWidth=2;ctx.stroke();
     }
     speedTag.style.left = `${Math.max(30,Math.min(w-30,ballX+dx*.6))}px`;
     speedTag.style.top = `${Math.max(32,ballY+dy*.6-radius-39)}px`;
-    setLiveMath(speedTag,'v='+quantity(data.speed,2,units.v));
+    setLiveMath(speedTag,speedExpression(data.speed));
     const halfSpeedTag=speedTag.offsetWidth/2+5;
     speedTag.style.left=`${Math.max(halfSpeedTag,Math.min(w-halfSpeedTag,ballX+dx*.6))}px`;
   }
@@ -1717,7 +1799,7 @@ function drawScene() {
     tag.textContent = names[taggedPoint];
     const labelMargin = tag.offsetWidth / 2 + 5;
     tag.style.left = state.phase===3?'50%':`${Math.max(labelMargin, Math.min(w - labelMargin, ballX))}px`;
-    tag.style.top = state.phase===3?'8px':`${Math.max(3, ballY - radius - 25)}px`;
+    tag.style.top = state.phase===3?'8px':showSpeed&&taggedPoint==='start'?`${Math.min(h-tag.offsetHeight-4,ballY+radius+7)}px`:`${Math.max(3, ballY - radius - 25)}px`;
   }
 }
 
@@ -1784,7 +1866,7 @@ function updateGraph() {
   for(const b of $('graph').querySelectorAll('[data-action="graph-mode"]')){const done=graphDone(b.dataset.key);b.classList.toggle('completed',done);b.disabled=!graphModeAllowed(b.dataset.key);b.setAttribute('aria-label',graphLabels[b.dataset.key]+(done?' – betrachtet':''));}
   updateAvailability();
   for(const key of ['h','speed','potential','kinetic']) {
-    const f=graphFields[key]; setLiveMath($('live-'+key), f.tex+'='+quantity(data[key],f.digits,f.unit));
+    const f=graphFields[key]; setLiveMath($('live-'+key), key==='h'?heightExpression(data.h):key==='speed'?speedExpression(data.speed):f.tex+'='+quantity(data[key],f.digits,f.unit));
   }
   setLiveMath($('live-time'),'t='+quantity(time,2,units.s));
   const slider=$('graph-time');slider.value=String(Math.round(time*1000/PERIOD));
@@ -1867,7 +1949,7 @@ $('pendulum').addEventListener('lostpointercapture', event => {
 });
 $('pendulum').addEventListener('keydown', event => {
   const offsets = { ArrowLeft: [-.025, 0], ArrowRight: [.025, 0], ArrowUp: [0, -.025], ArrowDown: [0, .025] };
-  if (!drawingArrows() || loginOpen) return;
+  if (!canDrawArrow()) return;
   if(event.key==='Enter'){event.preventDefault();checkArrow(arrowDraft??state.arrows[state.row]);return;}
   if(!(event.key in offsets))return;
   event.preventDefault();
