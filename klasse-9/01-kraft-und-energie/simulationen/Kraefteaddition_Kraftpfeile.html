@@ -792,7 +792,7 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
 @keyframes boardSuccess{0%{background:#e3ecd5}100%{background:#faf8ef}}
 @media print{body{background:#fff}body::before{display:none}.workspace{box-shadow:none}}
 </style>
-</head>
+<style id="compact-text">#subtitle:empty,#introSub:empty,#theoryChoiceFeedback:empty,.theory-nav .theory-micro:empty,.workspace-head p:empty,#labPanel>p:empty{display:none!important}.intro{min-height:0;padding:16px 20px}.hero-art{min-height:0;height:85px;width:105px;padding:4px}.hero-art svg{max-height:80px}.hero-right{display:flex;align-items:center}.hero-progress{padding:9px 12px}.theory-copy{gap:9px}.theory-copy p{line-height:1.45}#completionText{font-size:14px;line-height:1.5}#zeroBtn{white-space:normal;min-height:48px} @media(max-width:650px){.hero-art{display:none}.intro{padding:14px}.hero-right{display:block}}</style></head>
 <body>
 <div class="shell">
 <header class="top">
@@ -830,17 +830,17 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
     <div class="theory-copy" aria-live="polite"><span class="theory-index" id="theoryIndex">Schritt 1 von 4</span><h3 id="theoryTitle">Die Erde zieht den Ball nach unten.</h3><p id="theoryDescription">Auch wenn der Ball gerade in der Luft ist, wirkt die Gewichtskraft auf ihn. Wir stellen sie durch einen Pfeil dar.</p>
       <div id="theoryConcept" class="theory-concept"><span class="theory-concept-icon">↘</span><span>Ein Kraftpfeil macht die Kraft sichtbar.</span></div>
       <div id="theoryDirectionControls" class="theory-controls hidden" aria-label="Kraftrichtung vorhersagen">
-        <strong>Deine Vermutung: Wohin wirkt die Gewichtskraft?</strong>
+        <strong>Wohin zeigt der Pfeil?</strong>
         <div class="theory-choices"><button type="button" class="theory-choice" data-theory-direction="up">Nach oben</button><button type="button" class="theory-choice" data-theory-direction="down">Nach unten</button></div>
       </div>
       <div id="theoryControls" class="theory-controls hidden" aria-label="Gewichtskräfte vergleichen">
-        <strong>Beide Bälle sind gleich groß. Welcher braucht den längeren Kraftpfeil?</strong>
+        <strong>Welcher Kraftpfeil ist länger?</strong>
         <div class="theory-choices"><button type="button" class="theory-choice" data-theory-mag="2">Ball A</button><button type="button" class="theory-choice" data-theory-mag="4">Ball B</button></div>
       </div>
       <p id="theoryChoiceFeedback" class="theory-micro" role="status" aria-live="polite"></p>
     </div>
   </div>
-  <div class="theory-nav"><button type="button" class="btn small" id="theoryBack">← Zurück</button><span class="theory-micro">Beobachte, wie der Kraftpfeil entsteht.</span><button type="button" class="btn primary" id="theoryNext">Weiter →</button></div>
+  <div class="theory-nav"><button type="button" class="btn small" id="theoryBack">← Zurück</button><span class="theory-micro"></span><button type="button" class="btn primary" id="theoryNext">Weiter →</button></div>
 </div>
 
  <div id="introPracticeStage">
@@ -851,9 +851,9 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
   <div id="introFeedback" class="flow-feedback" role="status" aria-live="polite">Wähle ein Beispiel oder ziehe an der Pfeilspitze.</div>
   <div id="introAdjust" class="flow-tools" aria-label="Pfeil mit Tasten bewegen"><span class="flow-small">Pfeilspitze anpassen:</span><button class="btn small" type="button" data-intro-nudge="left" aria-label="Links">←</button><button class="btn small" type="button" data-intro-nudge="up" aria-label="Hoch">↑</button><button class="btn small" type="button" data-intro-nudge="down" aria-label="Runter">↓</button><button class="btn small" type="button" data-intro-nudge="right" aria-label="Rechts">→</button></div></div>
   <div id="introFacts" class="flow-notes">
-   <div class="force-fact"><strong>Angriffspunkt</strong><p>Dort wirkt die Kraft auf den Körper. Hier beginnt der Pfeil.</p></div>
-   <div class="force-fact"><strong>Richtung</strong><p>Die Pfeilspitze zeigt die Kraftrichtung – nicht unbedingt die Bewegungsrichtung.</p></div>
-   <div class="force-fact"><strong>Betrag</strong><p>Die Länge zeigt die Stärke: <strong>Mehr Kraft bedeutet einen längeren Pfeil</strong> beim selben Maßstab.</p></div>
+   <div class="force-fact"><strong>Angriffspunkt</strong><p>Hier beginnt der Kraftpfeil.</p></div>
+   <div class="force-fact"><strong>Richtung</strong><p>Die Spitze zeigt die Kraftrichtung, nicht zwingend die Bewegungsrichtung.</p></div>
+   <div class="force-fact"><strong>Betrag</strong><p>Je größer die Kraft, desto länger der Pfeil (gleicher Maßstab).</p></div>
   </div>
  </div>
  <div class="example-picks" id="introExamples"><button class="btn small" type="button" data-example="right">Kleine Kraft nach rechts</button><button class="btn small" type="button" data-example="up">Doppelt so groß, nach oben</button><button class="btn small" type="button" data-example="left">Gleicher Betrag, nach links</button></div>
@@ -863,7 +863,7 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
 </section>
 <main class="layout" id="mainLab" style="display:none">
 <section class="workspace" aria-label="Interaktive Kräftezeichnung">
- <div class="workspace-head"><div><h2>Dein Zeichenlabor</h2><p>Direkt mit Finger, Stift oder Maus arbeiten</p></div><span class="pill" id="stage">Pfeile verschieben</span></div>
+ <div class="workspace-head"><div><h2>Zeichenfläche</h2><p></p></div><span class="pill" id="stage">Pfeile verschieben</span></div>
  <details id="experiment" class="apparatus"><summary>Versuchsaufbau: drei Seilkräfte</summary><div class="apparatus-line"><svg viewBox="0 0 270 160" role="img" aria-label="Zwei Rollen und drei gleich schwere Laststücke. Die Seile treffen sich unter Winkeln von etwa hundertzwanzig Grad am Knoten.">
 <rect x="20" y="8" width="7" height="145" rx="2" fill="#b8b39d"/><rect x="241" y="8" width="7" height="145" rx="2" fill="#b8b39d"/>
 <circle cx="24" cy="25" r="12" fill="#eee9d9" stroke="#6b705b" stroke-width="3"/><circle cx="245" cy="25" r="16" fill="#eee9d9" stroke="#6b705b" stroke-width="3"/>
@@ -881,14 +881,14 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
 </section>
 <aside class="side">
  <div class="panel full"><div class="phase" id="phaseName">Auftrag</div><div class="task" id="task">Verschiebe den Kraftpfeil.</div><div class="mathbar" id="forces"></div><div class="feedback" id="feedback" aria-live="polite">Berühre den farbigen Kraftpfeil und verschiebe ihn.</div>
- <div id="predictionWrap" class="hidden"><div class="predict-label">Vorhersage: Wohin zeigt die Resultierende?</div><div class="predictions" id="predictions"></div></div>
+ <div id="predictionWrap" class="hidden"><div class="predict-label">Vermutung: Richtung der Resultierenden?</div><div class="predictions" id="predictions"></div></div>
  <div id="controls" class="side-controls"><button type="button" class="btn" id="undoBtn">↶ Rückgängig</button><button type="button" class="btn" id="hintBtn">Tipp ansehen</button></div><div id="hintText" class="hinttext hidden"></div>
  <div id="nudgeBox" class="nudgebox"><div class="nudge-title" id="nudgeTitle">Auch ohne Ziehen: mit den Pfeiltasten bewegen</div><div class="nudge-controls"><button class="btn" data-nudge="left" aria-label="Nach links bewegen" type="button">←</button><button class="btn" data-nudge="up" aria-label="Nach oben bewegen" type="button">↑</button><button class="btn" data-nudge="down" aria-label="Nach unten bewegen" type="button">↓</button><button class="btn" data-nudge="right" aria-label="Nach rechts bewegen" type="button">→</button><button class="btn check" id="checkBtn" type="button">Platzierung prüfen</button></div></div>
- <button type="button" class="btn primary hidden" id="zeroBtn" style="width:100%;margin-top:10px">Startpunkt und Endpunkt sind gleich</button></div>
+ <button type="button" class="btn primary hidden" id="zeroBtn" style="width:100%;margin-top:10px">Kein resultierender Kraftpfeil</button></div>
  <div class="panel hidden" id="completionPanel" aria-live="polite"><h2>Zeichnung fertig</h2><p id="completionText"></p><div class="mathbar" id="resultValue"></div>
    <div class="side-controls"><button class="btn primary" id="nextBtn" type="button">Nächste Zeichenaufgabe →</button><button class="btn hidden" id="swapBtn" type="button">Reihenfolge tauschen ↻</button><button class="btn para-action hidden" id="paraBtn" type="button">Auch als Kräfteparallelogramm ◇</button><button class="btn hidden" id="chainBtn" type="button">Als Pfeilkette zeichnen ↶</button><button class="btn hidden" id="returnLabBtn" type="button">Kräfte verändern ✦</button></div>
    <a class="btn small" href="../arbeitsblaetter/kraeftelabor.html" target="_blank" rel="noopener">Arbeitsblatt öffnen und drucken</a></div>
- <div class="panel hidden" id="labPanel"><div class="labtop"><h2 style="margin:0">Dein Kräfte-Labor</h2><select id="forceCount" class="select" aria-label="Anzahl der Kräfte"><option value="2">Zwei Kräfte</option><option value="3">Drei Kräfte</option></select></div><p>Ändere die Kräfte am gemeinsamen Angriffspunkt – mit den Reglern oder indem du die Pfeilspitzen ziehst.</p>
+ <div class="panel hidden" id="labPanel"><div class="labtop"><h2 style="margin:0">Dein Kräfte-Labor</h2><select id="forceCount" class="select" aria-label="Anzahl der Kräfte"><option value="2">Zwei Kräfte</option><option value="3">Drei Kräfte</option></select></div><p></p>
   <div id="editorInstructions">Wähle einen Kraftpfeil aus. Du kannst seine Spitze ziehen oder ihn vom Angriffspunkt P aus neu einzeichnen.</div>
   <div id="forceChoices" role="group" aria-label="Kraft auswählen"></div>
   <div id="labActions" class="lab-action-row">
@@ -899,14 +899,14 @@ select,input,.labtop .select{background:var(--paper);color:var(--ink);border-col
    <div class="research-missions" id="researchMissions">
     <div class="concept-title">Forschungsauftrag wählen</div>
     <div class="mission-grid">
-     <button type="button" class="mission-btn" data-mission="balance"><strong>Gleichgewicht finden</strong><span>Drei Kräfte ohne Resultierende</span></button>
+     <button type="button" class="mission-btn" data-mission="balance"><strong>Gleichgewicht finden</strong><span>Drei Kräfte im Gleichgewicht</span></button>
      <button type="button" class="mission-btn" data-mission="same"><strong>Gleiche Resultierende</strong><span>Zwei verschiedene Kombinationen</span></button>
      <button type="button" class="mission-btn" data-mission="one"><strong>Nur eine Kraft ändern</strong><span>Wirkung gezielt untersuchen</span></button>
     </div><p class="mission-status" id="missionStatus" aria-live="polite">Oder experimentiere ganz frei.</p>
-   </div><div id="labSliders"></div><button class="btn primary" id="applyLab" style="width:100%" type="button">Diese Kräfte als Pfeilkette addieren →</button><button class="btn para-action" id="labParaBtn" style="width:100%;margin-top:8px" type="button">Kräfteparallelogramm zeichnen ◇</button><div id="paraNote" class="labtips hidden">Das Parallelogramm ist hier für zwei nicht parallele Kräfte vorgesehen. Wähle gegebenenfalls zwei Kräfte und verändere einen Winkel.</div><div class="labtips">Die Pfeillänge steht für den Betrag. <span data-tex="0^{\circ}"></span> zeigt nach rechts, <span data-tex="90^{\circ}"></span> nach oben.</div></div>
+   </div><div id="labSliders"></div><button class="btn primary" id="applyLab" style="width:100%" type="button">Diese Kräfte als Pfeilkette addieren →</button><button class="btn para-action" id="labParaBtn" style="width:100%;margin-top:8px" type="button">Kräfteparallelogramm zeichnen ◇</button><div id="paraNote" class="labtips hidden">Parallelogramm: nur bei zwei nicht parallelen Kräften.</div><div class="labtips">Die Pfeillänge steht für den Betrag. <span data-tex="0^{\circ}"></span> zeigt nach rechts, <span data-tex="90^{\circ}"></span> nach oben.</div></div>
  </aside>
 </main>
-<footer class="footnote">Physikalisches Modell: Kräfte am Verbindungsknoten; reibungsfreie Umlenkrollen und ruhende Lasten beim Seilversuch. Im freien Labor sind Kraftbeträge und Winkel frei wählbare Modellwerte. Keine Anmeldung oder Datenübertragung. Laboreinstellungen werden ausschließlich in diesem Browser gespeichert.</footer>
+<footer class="footnote">Modell: ideale Rollen, ruhende Lasten. Lernstand und Laboreinstellungen bleiben lokal im Browser.</footer>
 </div>
 
 <script>
@@ -1182,19 +1182,19 @@ try{labMemory=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch(_){}
 function storeLab(){if(state.mode!=='lab')return;labMemory={forces:clone(state.forces),order:[...state.order],mission:state.mission,missionBase:clone(state.missionBase),missionSuccess:state.missionSuccess,experimentId:state.experimentId};try{localStorage.setItem(STORAGE,JSON.stringify(labMemory))}catch(_){}}
 const presets=[
  {title:'Die zwei schrägen Seilkräfte',subtitle:'Zwei gleich große Zugkräfte wirken schräg nach oben.',tag:'Zwei Seilkräfte',forces:[{mag:.5,ang:150},{mag:.5,ang:30}],scale:260,origin:{x:250,y:285}},
- {title:'Das Kräfteparallelogramm',subtitle:'Dieselben zwei Seilkräfte – zeichne die Resultierende auf einem zweiten Weg.',tag:'Neue Zeichenmethode',method:'para',forces:[{mag:.5,ang:150},{mag:.5,ang:30}],scale:260,origin:{x:340,y:285}},
- {title:'Drei Kräfte im Gleichgewicht',subtitle:'Ergänze die dritte, gleich große Zugkraft und zeichne die geschlossene Pfeilkette.',tag:'Kräftegleichgewicht',forces:[{mag:.5,ang:150},{mag:.5,ang:30},{mag:.5,ang:270}],scale:260,origin:{x:250,y:285}},
- {title:'Eine größere Zugkraft',subtitle:'Die Kraft nach unten ist jetzt größer. Zeichne die neue Pfeilkette und ihre Resultierende.',tag:'Eine Größe verändern',forces:[{mag:.5,ang:150},{mag:.5,ang:30},{mag:1,ang:270}],scale:260,origin:{x:250,y:285}},
- {title:'Zwei Kräfte im rechten Winkel',subtitle:'Setze die beiden senkrechten Kraftpfeile aneinander und zeichne die Resultierende.',tag:'Senkrechte Kräfte',forces:[{mag:2,ang:0},{mag:1,ang:90}],scale:80,origin:{x:230,y:330}},
- {title:'Kräfte in entgegengesetzter Richtung',subtitle:'Verbinde die beiden gegenläufigen Kraftpfeile und zeichne die verbleibende Kraft.',tag:'Gegensinnige Kräfte',forces:[{mag:2,ang:0},{mag:1,ang:180}],scale:80,origin:{x:245,y:270}},
- {title:'Pfeilkette: zwei schräge Kräfte',subtitle:'Verbinde die beiden Kraftpfeile Spitze an Anfang. Zeichne anschließend die Resultierende.',tag:'Zeichenübungen · Pfeilkette 1 von 4',practice:true,forces:[{mag:1.5,ang:20},{mag:1,ang:85}],scale:80,origin:{x:230,y:310}},
- {title:'Pfeilkette: ein stumpfer Winkel',subtitle:'Auch bei weit auseinanderliegenden Richtungen bleiben Länge und Richtung beim Verschieben gleich.',tag:'Zeichenübungen · Pfeilkette 2 von 4',practice:true,forces:[{mag:2,ang:10},{mag:1.5,ang:140}],scale:75,origin:{x:270,y:300}},
- {title:'Pfeilkette: drei verschiedene Kräfte',subtitle:'Setze alle drei Kraftpfeile zu einer Kette zusammen. Zeichne vom Anfang zum letzten Ende.',tag:'Zeichenübungen · Pfeilkette 3 von 4',practice:true,forces:[{mag:1.5,ang:0},{mag:1,ang:100},{mag:1.5,ang:240}],scale:75,origin:{x:300,y:260}},
- {title:'Pfeilkette: gleich große Gegenkräfte',subtitle:'Verbinde die beiden gleich langen, entgegengesetzten Pfeile. Prüfe, ob Anfang und Ende zusammenfallen.',tag:'Zeichenübungen · Pfeilkette 4 von 4',practice:true,forces:[{mag:1.5,ang:30},{mag:1.5,ang:210}],scale:90,origin:{x:300,y:300}},
- {title:'Parallelogramm: ein spitzer Winkel',subtitle:'Zeichne beide parallelen Seiten und dann die Diagonale vom gemeinsamen Angriffspunkt.',tag:'Zeichenübungen · Parallelogramm 1 von 4',practice:true,method:'para',forces:[{mag:1.5,ang:15},{mag:1,ang:65}],scale:100,origin:{x:300,y:320}},
- {title:'Parallelogramm: ein rechter Winkel',subtitle:'Ergänze das Rechteck aus den beiden senkrechten Kräften und zeichne die Resultierende.',tag:'Zeichenübungen · Parallelogramm 2 von 4',practice:true,method:'para',forces:[{mag:1,ang:135},{mag:2,ang:45}],scale:80,origin:{x:300,y:300}},
- {title:'Parallelogramm: ein stumpfer Winkel',subtitle:'Übertrage jeden Kraftpfeil parallel an die andere Pfeilspitze und verbinde P mit der gegenüberliegenden Ecke.',tag:'Zeichenübungen · Parallelogramm 3 von 4',practice:true,method:'para',forces:[{mag:2,ang:20},{mag:1.5,ang:150}],scale:85,origin:{x:330,y:300}},
- {title:'Parallelogramm: Kräfte nach unten',subtitle:'Die Kräfte zeigen diesmal nach unten. Zeichne beide Hilfsseiten und die Diagonale.',tag:'Zeichenübungen · Parallelogramm 4 von 4',practice:true,method:'para',forces:[{mag:1.5,ang:200},{mag:1,ang:285}],scale:90,origin:{x:400,y:170}}
+ {title:'Das Kräfteparallelogramm',subtitle:'Addiere dieselben Kräfte mit einem Parallelogramm.',tag:'Neue Zeichenmethode',method:'para',forces:[{mag:.5,ang:150},{mag:.5,ang:30}],scale:260,origin:{x:340,y:285}},
+ {title:'Drei Kräfte im Gleichgewicht',subtitle:'Ergänze die dritte Zugkraft.',tag:'Kräftegleichgewicht',forces:[{mag:.5,ang:150},{mag:.5,ang:30},{mag:.5,ang:270}],scale:260,origin:{x:250,y:285}},
+ {title:'Eine größere Zugkraft',subtitle:'Die Kraft nach unten ist größer.',tag:'Eine Größe verändern',forces:[{mag:.5,ang:150},{mag:.5,ang:30},{mag:1,ang:270}],scale:260,origin:{x:250,y:285}},
+ {title:'Zwei Kräfte im rechten Winkel',subtitle:'',tag:'Senkrechte Kräfte',forces:[{mag:2,ang:0},{mag:1,ang:90}],scale:80,origin:{x:230,y:330}},
+ {title:'Kräfte in entgegengesetzter Richtung',subtitle:'',tag:'Gegensinnige Kräfte',forces:[{mag:2,ang:0},{mag:1,ang:180}],scale:80,origin:{x:245,y:270}},
+ {title:'Pfeilkette: zwei schräge Kräfte',subtitle:'',tag:'Zeichenübungen · Pfeilkette 1 von 4',practice:true,forces:[{mag:1.5,ang:20},{mag:1,ang:85}],scale:80,origin:{x:230,y:310}},
+ {title:'Pfeilkette: ein stumpfer Winkel',subtitle:'',tag:'Zeichenübungen · Pfeilkette 2 von 4',practice:true,forces:[{mag:2,ang:10},{mag:1.5,ang:140}],scale:75,origin:{x:270,y:300}},
+ {title:'Pfeilkette: drei verschiedene Kräfte',subtitle:'',tag:'Zeichenübungen · Pfeilkette 3 von 4',practice:true,forces:[{mag:1.5,ang:0},{mag:1,ang:100},{mag:1.5,ang:240}],scale:75,origin:{x:300,y:260}},
+ {title:'Pfeilkette: entgegengesetzte Kräfte',subtitle:'',tag:'Zeichenübungen · Pfeilkette 4 von 4',practice:true,forces:[{mag:1.5,ang:30},{mag:1.5,ang:210}],scale:90,origin:{x:300,y:300}},
+ {title:'Parallelogramm: ein spitzer Winkel',subtitle:'',tag:'Zeichenübungen · Parallelogramm 1 von 4',practice:true,method:'para',forces:[{mag:1.5,ang:15},{mag:1,ang:65}],scale:100,origin:{x:300,y:320}},
+ {title:'Parallelogramm: ein rechter Winkel',subtitle:'',tag:'Zeichenübungen · Parallelogramm 2 von 4',practice:true,method:'para',forces:[{mag:1,ang:135},{mag:2,ang:45}],scale:80,origin:{x:300,y:300}},
+ {title:'Parallelogramm: ein stumpfer Winkel',subtitle:'',tag:'Zeichenübungen · Parallelogramm 3 von 4',practice:true,method:'para',forces:[{mag:2,ang:20},{mag:1.5,ang:150}],scale:85,origin:{x:330,y:300}},
+ {title:'Parallelogramm: Kräfte nach unten',subtitle:'',tag:'Zeichenübungen · Parallelogramm 4 von 4',practice:true,method:'para',forces:[{mag:1.5,ang:200},{mag:1,ang:285}],scale:90,origin:{x:400,y:170}}
 ];
 const clone=a=>JSON.parse(JSON.stringify(a));
 const hypot=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
@@ -1236,10 +1236,10 @@ function centerIntroCanvas(){
 function scheduleCenterIntro(){requestAnimationFrame(centerIntroCanvas)}
 
 const theorySteps=[
- {title:'Die Erde zieht den Ball nach unten.',description:'Ein Ball wird losgelassen. Die Erde zieht ihn nach unten. Diese Gewichtskraft stellen wir als Kraftpfeil dar. Wir vernachlässigen den Luftwiderstand.',concept:'Eine Kraft hat einen Betrag und eine Richtung.',icon:'↓'},
- {title:'Wo beginnt der Kraftpfeil?',description:'Wir zeichnen den Pfeil von dem Punkt aus, an dem wir die Kraft am Körper betrachten. Bei der Gewichtskraft des Balls wählen wir vereinfacht den Schwerpunkt.',concept:'Der Pfeil beginnt am Angriffspunkt.',icon:'⊙'},
- {title:'Wohin zeigt der Kraftpfeil?',description:'Denke an den frei fallenden Ball: In welche Richtung zieht die Erde? Entscheide zuerst, danach erscheint der Pfeil.',concept:'Richtung und Richtungssinn erkennst du an der Pfeilspitze.',icon:'↓'},
- {title:'Welcher Ball hat die größere Gewichtskraft?',description:'Die beiden Bälle sind gleich groß, aber Ball B besitzt die doppelte Masse. Vergleiche ihre Gewichtskräfte und entscheide, welcher Pfeil länger sein muss.',concept:'Bei gleichem Maßstab bedeutet ein größerer Kraftbetrag einen längeren Pfeil.',icon:'↕'}
+ {title:'Die Erde zieht den Ball nach unten.',description:'Auf den fallenden Ball wirkt die Gewichtskraft (ohne Luftwiderstand).',concept:'Eine Kraft hat einen Betrag und eine Richtung.',icon:'↓'},
+ {title:'Wo beginnt der Kraftpfeil?',description:'Bei der Gewichtskraft beginnt der Pfeil im Schwerpunkt.',concept:'Der Pfeil beginnt am Angriffspunkt.',icon:'⊙'},
+ {title:'Wohin zeigt der Kraftpfeil?',description:'Wohin wirkt die Gewichtskraft?',concept:'Die Pfeilspitze zeigt die Kraftrichtung.',icon:'↓'},
+ {title:'Welcher Ball hat die größere Gewichtskraft?',description:'Ball B hat die doppelte Masse von Ball A.',concept:'Größere Kraft → längerer Pfeil (gleicher Maßstab).',icon:'↕'}
 ];
 function renderTheory(){
  const i=clamp(flow.theoryStep,0,theorySteps.length-1),data=theorySteps[i];
@@ -1249,7 +1249,7 @@ function renderTheory(){
  $('theoryIndex').textContent=`Schritt ${i+1} von ${theorySteps.length}`;
  $('theoryTitle').textContent=data.title;
  $('theoryDescription').textContent=data.description;
- $('theoryConcept').innerHTML=`<span class="theory-concept-icon" aria-hidden="true">${data.icon}</span><span>${choiceDone?data.concept:'Wähle zuerst eine Antwort. Überprüfe dann deine Vermutung.'}</span>`;
+ $('theoryConcept').innerHTML=`<span class="theory-concept-icon" aria-hidden="true">${data.icon}</span><span>${choiceDone?data.concept:'Wähle eine Antwort.'}</span>`;
  $('theoryBack').disabled=i===0;
  $('theoryNext').disabled=!choiceDone;
  $('theoryNext').textContent=i===theorySteps.length-1?'Kraftpfeile selbst zeichnen →':'Weiter →';
@@ -1261,9 +1261,9 @@ function renderTheory(){
  // Above is a raw JavaScript String.raw literal. Correct TeX backslashes below if necessary.
  $('theoryMagnitude').dataset.tex=$('theoryMagnitude').dataset.tex.replaceAll('\\\\','\\');
  delete $('theoryMagnitude').dataset.last;
- $('theoryChoiceFeedback').textContent=i===2?(flow.directionSolved?'Richtig: Die Gewichtskraft wirkt senkrecht nach unten.':'Wähle zunächst eine Richtung.'):
-  i===3?(flow.magnitudeCompared?'Richtig: Doppelte Masse bedeutet am selben Ort ungefähr doppelte Gewichtskraft und doppelte Pfeillänge.':'Beachte die beiden Massen. Die Pfeile werden erst nach deiner Antwort angezeigt.'):
-  'Beobachte die Zeichnung und gehe danach zum nächsten Schritt.';
+ $('theoryChoiceFeedback').textContent=i===2?(flow.directionSolved?'Richtig: Die Gewichtskraft wirkt senkrecht nach unten.':'Wähle eine Richtung.'):
+  i===3?(flow.magnitudeCompared?'Richtig! Doppelte Masse → doppelte Gewichtskraft → doppelte Pfeillänge.':'Vergleiche die Massen.'):
+  '';
  document.querySelectorAll('[data-theory-direction]').forEach(b=>{const selected=flow.directionSolved&&b.dataset.theoryDirection==='down';b.setAttribute('aria-pressed',String(selected));});
  document.querySelectorAll('[data-theory-mag]').forEach(b=>{const selected=flow.magnitudeCompared&&Number(b.dataset.theoryMag)===4;b.setAttribute('aria-pressed',String(selected));});
  const arrow=(x,y,len)=>`<path d="M${x} ${y}V${y+len}" fill="none" stroke="#fffdf7" stroke-width="13" stroke-linecap="round" opacity=".9"/><path d="M${x} ${y}V${y+len}" stroke="#246044" stroke-width="6" stroke-linecap="round"/><path d="M${x} ${y+len+5}l-13 -23h26z" fill="#246044"/>`;
@@ -1295,19 +1295,19 @@ function introPaint(){const a=introAnchor;const e=flow.end;const step=flow.intro
 function showIntroPractice(reset=false){flow.introStep=1;if(reset)flow.practiceIndex=0;flow.practicePassed=false;flow.end=null;introText();introPaint();scheduleCenterIntro()}
 function introText(){const pr=flow.introStep===1;
  $('introTitle').textContent=pr?'Jetzt zeichnest du Kraftpfeile':'Wie zeichnet man eine Kraft?';
- $('introSub').textContent=pr?'Ziehe vom Angriffspunkt A einen Pfeil. Prüfe Richtung und Länge anhand des Punktrasters.':'Am Beispiel der Gewichtskraft lernst du einen Kraftpfeil Schritt für Schritt kennen.';
+ $('introSub').textContent=pr?'Zeichne ab A. Nutze das Punktraster.':'';
  $('introCount').innerHTML=pr?'Zeichenaufgabe '+texHTML(String.raw`${flow.practiceIndex+1}\; / \; ${practiceTasks.length}`):'Theorie-Input';
  $('theoryStage').classList.toggle('hidden',pr);$('introPracticeStage').classList.toggle('hidden',!pr);$('introFacts').classList.toggle('hidden',pr);$('introExamples').classList.toggle('hidden',pr);$('introModule').classList.toggle('practice-mode',pr);if(!pr)renderTheory();
  $('introTaskDetail').innerHTML=pr?'Zeichne einen Pfeil: '+texHTML(String.raw`F=${num(practiceTasks[flow.practiceIndex].mag)}\,\mathrm{N}`)+' · '+practiceTasks[flow.practiceIndex].dir:'Vergleiche die drei Beispiele und verändere die Pfeilspitze.';
  $('gridScaleLabel').classList.toggle('hidden',!pr);$('introNext').textContent=pr?(flow.practiceIndex===practiceTasks.length-1?'Zur Kräfteaddition →':'Nächsten Pfeil zeichnen →'):'Kraftpfeile selbst zeichnen →';
  $('introNext').disabled=pr&&!flow.practicePassed;
- if(pr){$('introFeedback').className='flow-feedback';$('introFeedback').textContent='Beginne bei A und ziehe bis zur gewünschten Pfeilspitze. Mit den Pfeiltasten kannst du nachjustieren.'}
+ if(pr){$('introFeedback').className='flow-feedback';$('introFeedback').textContent='Ziehe ab A oder nutze die Pfeiltasten.'}
  math($('introModule'));
 }
 function introFeedback(message,type=''){$('introFeedback').textContent=message;$('introFeedback').className='flow-feedback '+type}
 function introCheck(){if(flow.introStep!==1||!flow.end)return introFeedback('Zeichne zuerst deinen Kraftpfeil.','warn');const target=practiceTasks[flow.practiceIndex],current=introVal();const delta=Math.abs(((current.ang-target.ang+540)%360)-180);
  if(Math.abs(current.mag-target.mag)<=.14&&delta<=16){flow.practicePassed=true;introFeedback('Richtig! Angriffspunkt, Richtung und Betrag stimmen.','good');$('introNext').disabled=false;}
- else{flow.practicePassed=false;introFeedback(delta>16?'Prüfe die Richtung deiner Pfeilspitze.':'Prüfe die Pfeillänge: Passt der Betrag der Kraft?','warn');$('introNext').disabled=true;}
+ else{flow.practicePassed=false;introFeedback(delta>16?'Prüfe die Richtung deiner Pfeilspitze.':'Prüfe die Pfeillänge.','warn');$('introNext').disabled=true;}
 }
 function introPointerDown(e){const p=introPoint(e),canStart=flow.introStep===0?flow.end&&hypot(flow.end,p)<45:hypot(introAnchor,p)<53||flow.end&&hypot(flow.end,p)<35;
  if(!canStart){introFeedback('Beginne bei A'+(flow.introStep===0?' oder ziehe an der Pfeilspitze.':'.'),'warn');return}
@@ -1328,7 +1328,7 @@ function renderForceChoices(){if(!$('forceChoices'))return;const selected=state.
  $('newForceBtn').disabled=state.order.length>=3;$('deleteForceBtn').disabled=state.order.length<=2;
  const s=state.editorTool==='sketch';$('redrawForceBtn').classList.toggle('active',s);
  $('redrawForceBtn').textContent=s?'✕ Zeichnen abbrechen':'✏ Ausgewählte Kraft zeichnen';
- $('editorInstructions').textContent=s?`Zeichne ${'F'+(selected+1)}: Setze bei P an, halte den Finger gedrückt und ziehe zur Pfeilspitze. Die Länge bestimmt den Betrag.`:'Wähle einen Kraftpfeil. Ziehe seine Spitze oder tippe auf „Ausgewählte Kraft zeichnen“, um ihn neu vom Punkt P aus zu zeichnen.';
+ $('editorInstructions').textContent=s?`Zeichne ${'F'+(selected+1)}: Setze bei P an, halte den Finger gedrückt und ziehe zur Pfeilspitze. Die Länge bestimmt den Betrag.`:'Wähle eine Kraft. Ziehe ihre Spitze oder nutze die Regler.';
 }
 function startSketch(){if(state.phase!=='edit')return;state.editorTool=state.editorTool==='sketch'?'move':'sketch';state.sketchEnd=null;refresh();if(state.editorTool==='sketch')setFeedback('Beginne mit dem Finger genau bei P und ziehe einen Kraftpfeil.','neutral');}
 function finishSketch(){const p=state.sketchEnd;state.sketchEnd=null;if(!p){paint();return}const origin={x:435,y:242};const delta=sub(p,origin),len=vNorm(delta),newMag=Math.round(clamp(len/state.scale,.5,2.5)*10)/10;
@@ -1350,17 +1350,17 @@ function paraCoords(){
  return {a,b,c,d:add(b,vec(state.order[1]))};
 }
 function beginPara(source='dedicated'){
- if(!canDrawPara()) {setFeedback('Für ein echtes Parallelogramm brauchst du zwei nicht parallele Kräfte. Ändere im Labor einen Winkel.','warn');return;}
+ if(!canDrawPara()) {setFeedback('Für das Parallelogramm brauchst du zwei nicht parallele Kräfte.','warn');return;}
  state.paraSource=source;state.phase='para1';state.hint=0;state.paraSegment=null;state.drawEnd=null;
  state.paraDone=[false,false];state.paraFailures=0;state.prediction=null;
  $('completionPanel').classList.add('hidden');$('hintText').classList.add('hidden');refresh();
- setFeedback('Die beiden Kräfte beginnen bei P. Zeichne jetzt selbst die erste fehlende Seite des Parallelogramms.','neutral');
+ setFeedback('Zeichne die erste fehlende Seite.','neutral');
 }
 function finishPara(){
  state.phase='paraReflect';state.hint=0;
  if(state.mode==='lab')missionCheck();
  completeDrawing();
- setFeedback('Geschafft! Du hast das Parallelogramm geschlossen und seine Diagonale gezeichnet.','good');
+ setFeedback('Richtig! Die Diagonale ist die Resultierende.','good');
  $('canvasScroll').classList.add('solved');
 }
 function paraExpected(){const {a,b,c,d}=paraCoords();
@@ -1383,9 +1383,9 @@ function checkPara(){
   paint();return;
  }
  if(state.phase==='para1'){state.paraDone[0]=true;state.phase='para2';state.paraSegment=null;state.paraFailures=0;state.hint=0;$('hintText').classList.add('hidden');
-  setFeedback('Erste Parallele korrekt! Die Strecke ist parallel und gleich lang zur zweiten Kraft. Zeichne jetzt die andere Seite.','good');refresh()}
+  setFeedback('Richtig! Zeichne die zweite Parallele.','good');refresh()}
  else if(state.phase==='para2'){state.paraDone[1]=true;state.phase='paraResult';state.paraSegment=null;state.paraFailures=0;state.hint=0;$('hintText').classList.add('hidden');
-  setFeedback('Parallelogramm geschlossen! Ziehe nun die Diagonale von P zur gegenüberliegenden Ecke.','good');refresh()}
+  setFeedback('Parallelogramm fertig. Zeichne die Diagonale.','good');refresh()}
  else {state.drawEnd={...target.end};finishPara()}
 }
 
@@ -1398,8 +1398,9 @@ function updateDrawingResult(){
  $('chainBtn').classList.toggle('hidden',!done||state.phase!=='paraReflect');
  $('returnLabBtn').classList.toggle('hidden',!done||state.mode!=='lab');
  if(!done)return;
- $('completionText').textContent=state.mode==='guided'&&state.level===presets.length-1?'Alle Zeichenaufgaben geschafft! Im freien Labor kannst du eigene Kräfte zeichnen.':state.phase==='paraReflect'?'Beide Hilfsseiten und die Diagonale sind korrekt gezeichnet.':zeroResult()?'Die Pfeilkette ist geschlossen. Die resultierende Kraft ist null.':'Die Pfeilkette und die eingezeichnete Resultierende stimmen.';
- $('resultValue').innerHTML=texHTML(zeroResult()?String.raw`\vec F_{\mathrm{res}}=\vec 0`:String.raw`F_{\mathrm{res}}=${num(vNorm(sumVector())/state.scale)}\,\mathrm{N}`);
+ $('completionText').textContent=zeroResult()?'Anfang und Ende der Pfeilkette fallen zusammen. Die Kräfte heben sich gegenseitig auf. Die resultierende Kraft hat den Betrag null und keine Richtung. Deshalb lässt sich kein resultierender Kraftpfeil zeichnen. Es herrscht Kräftegleichgewicht.':state.mode==='guided'&&state.level===presets.length-1?'Alle Zeichenaufgaben geschafft!':state.phase==='paraReflect'?'Die Diagonale ist die Resultierende.':'Die Resultierende stimmt.';
+ const magnitude=vNorm(sumVector())/state.scale;
+ $('resultValue').innerHTML=texHTML(zeroResult()?String.raw`\vec F_{\mathrm{res}}=\vec 0\quad(F_{\mathrm{res}}=0\,\mathrm{N})`:magnitude<.01?String.raw`0\,\mathrm{N}<F_{\mathrm{res}}<0{,}01\,\mathrm{N}`:String.raw`F_{\mathrm{res}}\approx ${num(magnitude)}\,\mathrm{N}`);
  math($('resultValue'));
 }
 function completeDrawing(){
@@ -1413,7 +1414,7 @@ function missionCheck(){
  if(state.mode!=='lab'||state.mission==='none')return;
  const current=forceSnapshot(),result=current.result;let success=false,message='';
  if(state.mission==='balance'){
-  success=state.order.length===3&&Math.hypot(result.x,result.y)<.12;
+  success=state.order.length===3&&zeroResult();
   message=success?'Forschungsziel erreicht: Die Kraftsumme ist null.':'Noch keine Nullresultierende: Verändere Winkel oder Beträge und konstruiere erneut.';
  } else if(!state.missionBase){state.missionBase=current;message='Erste Zeichnung gespeichert. Verändere die Kräfte und konstruiere ein zweites Mal.';}
  else if(state.mission==='same'){
@@ -1432,21 +1433,21 @@ function missionCheck(){
 }
 function renderMissionStatus(override){
  const text=override||(state.mission==='none'?'Freies Experiment: Wähle selbst Beträge und Richtungen.':state.mission==='balance'?'Auftrag: Erzeuge mit drei Kräften eine Nullresultierende.':state.mission==='same'?(state.missionBase?'Erste Resultierende gespeichert. Finde jetzt eine andere Kräfteanordnung mit demselben Ergebnis.':'Konstruiere zunächst eine Resultierende. Sie wird als Vergleich gespeichert.'):state.mission==='one'?(state.missionBase?'Ändere jetzt nur den Betrag einer einzigen Kraft und konstruiere erneut.':'Konstruiere zuerst die Ausgangskräfte. Danach veränderst du genau eine Kraft.'):'' );
- $('missionStatus').textContent=state.missionSuccess?'Forschungsziel erreicht! Du kannst einen neuen Versuch starten oder deinen Erfolg mit anderen Kräften wiederholen.':text;$('missionStatus').classList.toggle('achieved',state.missionSuccess);
+ $('missionStatus').textContent=state.missionSuccess?'Forschungsziel erreicht!':text;$('missionStatus').classList.toggle('achieved',state.missionSuccess);
  document.querySelectorAll('[data-mission]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mission===state.mission)));
 }
 function selectMission(id){
  if(state.mode!=='lab'||state.phase!=='edit')return;
  if(state.mission===id){state.mission='none';state.missionBase=null;state.missionSuccess=false;}
  else{state.mission=id;state.missionBase=null;state.missionSuccess=false;if(id==='balance'){state.order=[0,1,2];state.forces=[{mag:.5,ang:150},{mag:.5,ang:30},{mag:1,ang:270}];}if(id==='same'||id==='one'){state.order=[0,1];state.forces=[{mag:1,ang:140},{mag:1.5,ang:20},{mag:1,ang:270}];}}
- state.selectedForce=state.order[0];state.editorTool='move';storeLab();refresh();setFeedback('Forschungsauftrag gewählt. Verändere die Kräfte und überprüfe sie durch deine Konstruktion.','neutral');
+ state.selectedForce=state.order[0];state.editorTool='move';storeLab();refresh();setFeedback('Verändere und addiere die Kräfte.','neutral');
 }
-function zeroResult(){return vNorm(sumVector())<2.8}
+function zeroResult(){return vNorm(sumVector())/state.scale<1e-8}
 function point(s){const p=$('board').createSVGPoint();p.x=s.clientX;p.y=s.clientY;const m=$('board').getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0}}
-function unitDir(){const v=sumVector(),l=vNorm(v);if(l<1)return 'none';const angle=(Math.atan2(-v.y,v.x)*180/Math.PI+360)%360;if(angle<23||angle>=337)return 'right';if(angle<67)return 'ne';if(angle<113)return 'up';if(angle<157)return 'nw';if(angle<203)return 'left';if(angle<247)return 'sw';if(angle<293)return 'down';return 'se'}
+function unitDir(){const v=sumVector(),l=vNorm(v);if(zeroResult())return 'none';const angle=(Math.atan2(-v.y,v.x)*180/Math.PI+360)%360;if(angle<23||angle>=337)return 'right';if(angle<67)return 'ne';if(angle<113)return 'up';if(angle<157)return 'nw';if(angle<203)return 'left';if(angle<247)return 'sw';if(angle<293)return 'down';return 'se'}
 function setFeedback(msg,type='neutral'){$('feedback').textContent=msg;$('feedback').className='feedback '+type}
 function calculateOriginForLab(){const cumul=[{x:0,y:0}];let sum={x:0,y:0};for(const i of state.order){const f=state.forces[i],a=f.ang*Math.PI/180;sum=add(sum,{x:f.mag*Math.cos(a),y:-f.mag*Math.sin(a)});cumul.push(sum)}const xs=cumul.map(p=>p.x),ys=cumul.map(p=>p.y);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);state.scale=Math.min(72,420/Math.max(.25,maxX-minX),330/Math.max(.25,maxY-minY));state.origin={x:270-(minX+maxX)*state.scale/2,y:237-(minY+maxY)*state.scale/2};}
-function startChain(){state.paraSource=null;state.paraSegment=null;state.paraDone=[false,false];state.phase='place';state.drag=null;state.placed=1;state.drawEnd=null;state.keyboardDraw=false;state.hint=0;state.miss=false;state.prediction=null;state.pos=[];const a=state.order[0];state.pos[a]={...state.origin};state.order.forEach((j,k)=>{if(k){const v=vec(j),b=k===1?{x:615,y:320}:{x:630,y:130};state.pos[j]={x:clamp(b.x,570,730),y:clamp(b.y,65,390-Math.max(v.y,0))}}});$('hintText').classList.add('hidden');$('experiment').open=state.mode==='guided'&&state.level<2;refresh();setFeedback('Berühre den farbigen Pfeil und lege seinen Anfang an die Spitze des vorherigen.');}
+function startChain(){state.paraSource=null;state.paraSegment=null;state.paraDone=[false,false];state.phase='place';state.drag=null;state.placed=1;state.drawEnd=null;state.keyboardDraw=false;state.hint=0;state.miss=false;state.prediction=null;state.pos=[];const a=state.order[0];state.pos[a]={...state.origin};state.order.forEach((j,k)=>{if(k){const v=vec(j),b=k===1?{x:615,y:320}:{x:630,y:130};state.pos[j]={x:clamp(b.x,570,730),y:clamp(b.y,65,390-Math.max(v.y,0))}}});$('hintText').classList.add('hidden');$('experiment').open=state.mode==='guided'&&state.level<2;refresh();setFeedback('Ziehe den beweglichen Pfeil an die vorherige Spitze.');}
 function loadGuided(idx){state.mode='guided';state.level=clamp(idx,0,presets.length-1);const p=presets[state.level];state.forces=clone(p.forces);state.scale=p.scale;state.origin={...p.origin};state.order=state.forces.map((_,i)=>i);state.swapped=false;if(p.method==='para')beginPara('dedicated');else startChain();}
 function loadLab(reset=false){
  if(reset){labMemory=null;try{localStorage.removeItem(STORAGE)}catch(_){}}
@@ -1456,33 +1457,33 @@ function loadLab(reset=false){
  state.order=backup?.order?.length>=2?[...backup.order]:[0,1];state.scale=72;state.origin={x:435,y:242};state.swapped=false;
  state.mission=backup?.mission||'none';state.missionBase=backup?.missionBase||null;state.missionSuccess=Boolean(backup?.missionSuccess);state.experimentId=backup?.experimentId||0;
  state.phase='edit';state.selectedForce=state.order.includes(state.selectedForce)?state.selectedForce:state.order[0];state.editorTool='move';state.sketchEnd=null;state.placed=0;state.drag=null;state.drawEnd=null;state.hint=0;state.miss=false;state.prediction=null;
- $('experiment').open=false;refresh();storeLab();setFeedback('Deine Kräfte sind bereit. Du kannst sie verändern oder eine Forschungsidee ausprobieren.');
+ $('experiment').open=false;refresh();storeLab();setFeedback('Verändere die Kräfte oder wähle einen Forschungsauftrag.');
 }
-function layoutText(){const isLab=state.mode==='lab';const p=presets[state.level];$('chapter').textContent=isLab?'Freies Labor · eigene Kräfte':p.tag;$('title').textContent=isLab?(state.phase==='edit'?'Deine Kräfte, dein Experiment':'Dein eigenes Kraftpolygon'):p.title;$('subtitle').textContent=isLab?'Verändere Betrag und Richtung – konstruiere anschließend die Resultierende.':p.subtitle;
+function layoutText(){const isLab=state.mode==='lab';const p=presets[state.level];$('chapter').textContent=isLab?'Freies Labor · eigene Kräfte':p.tag;$('title').textContent=isLab?(state.phase==='edit'?'Deine Kräfte, dein Experiment':'Dein eigenes Kraftpolygon'):p.title;$('subtitle').textContent=isLab?'Verändere die Kräfte und addiere sie.':p.subtitle;
  $('switchBtn').textContent=isLab?'Zurück zu den Aufgaben':'Freies Labor ✦';$('switchBtn').disabled=!canUseLab();$('switchBtn').classList.toggle('hidden',!canUseLab());$('backBtn').disabled=false;$('backBtn').classList.toggle('hidden',isLab);$('backBtn').textContent='← Vorherige Aufgabe';$('labPanel').classList.toggle('hidden',!(isLab&&state.phase==='edit'));$('labParaBtn').disabled=!canDrawPara();$('experiment').classList.toggle('hidden',isLab||state.level>1);$('nudgeBox').classList.toggle('hidden',state.phase==='edit'||isDrawingComplete());$('controls').classList.toggle('hidden',state.phase==='edit'||isDrawingComplete());$('predictionWrap').classList.toggle('hidden',state.phase!=='draw');$('zeroBtn').classList.toggle('hidden',state.phase!=='draw');
- $('nudgeTitle').textContent=isParaPhase()?'Alternative zum Zeichnen · Linienende mit Pfeiltasten bewegen':'Alternative zum Ziehen · Pfeil mit Tasten bewegen';
+ $('nudgeTitle').textContent=isParaPhase()?'Pfeiltasten':'Pfeiltasten';
  $('checkBtn').textContent=isParaPhase()?'Linie prüfen':'Platzierung prüfen';
  const phases={place:'Pfeile verbinden',draw:'Resultierende finden',reflect:'Pfeilkette fertig',edit:'Kräfte einstellen',para1:'Erste Parallele zeichnen',para2:'Zweite Parallele zeichnen',paraResult:'Diagonale zeichnen',paraReflect:'Parallelogramm fertig'};$('stage').textContent=phases[state.phase];$('phaseName').textContent=['reflect','paraReflect'].includes(state.phase)?'Gut gemacht!':state.phase==='edit'?'Entdecker-Labor':'Dein Auftrag';
- if(state.phase==='edit'){$('task').textContent='Baue deine eigene Kräftekombination.'}
- else if(state.phase==='place'){const active=state.order[state.placed];$('task').innerHTML='Verschiebe '+texHTML(tex(active))+' mit <strong>unveränderter Richtung und Länge</strong> an die Spitze des vorherigen Pfeils.';}
- else if(state.phase==='draw'){$('task').textContent='Zeichne einen Pfeil vom Startpunkt P zum Ende deiner Pfeilkette. Fallen beide Punkte zusammen, nutze die Schaltfläche darunter.';}
- else if(state.phase==='para1'){$('task').innerHTML='Setze an der Spitze von '+texHTML(tex(state.order[0]))+' an. Zeichne eine <strong>parallele, gleich lange Strecke</strong> zur zweiten Kraft.';}
- else if(state.phase==='para2'){$('task').innerHTML='Setze an der Spitze von '+texHTML(tex(state.order[1]))+' an. Zeichne eine <strong>parallele, gleich lange Strecke</strong> zur ersten Kraft.';}
- else if(state.phase==='paraResult'){$('task').textContent='Zeichne die Diagonale vom gemeinsamen Angriffspunkt P zur gegenüberliegenden Ecke. Das ist die Resultierende.';}
+ if(state.phase==='edit'){$('task').textContent='Stelle deine Kräfte ein.'}
+ else if(state.phase==='place'){const active=state.order[state.placed];$('task').innerHTML='Verschiebe '+texHTML(tex(active))+' an die vorherige Spitze. Länge und Richtung bleiben gleich.';}
+ else if(state.phase==='draw'){$('task').textContent='Zeichne vom Startpunkt P zur letzten Pfeilspitze. Fallen beide zusammen, wähle „Kein resultierender Kraftpfeil“.';}
+ else if(state.phase==='para1'){$('task').innerHTML='Beginne an der Spitze von '+texHTML(tex(state.order[0]))+'. Zeichne parallel und gleich lang zur zweiten Kraft.';}
+ else if(state.phase==='para2'){$('task').innerHTML='Beginne an der Spitze von '+texHTML(tex(state.order[1]))+'. Zeichne parallel und gleich lang zur ersten Kraft.';}
+ else if(state.phase==='paraResult'){$('task').textContent='Zeichne die Diagonale von P zur gegenüberliegenden Ecke.';}
  else if(state.phase==='paraReflect'){$('task').textContent='Dein Kräfteparallelogramm ist vollständig gezeichnet.';}
  else {$('task').textContent='Deine Kräfteaddition ist fertig.';}
  const allowed=isLab?state.order.map(i=>i):state.forces.map((_,i)=>i);$('forces').innerHTML=allowed.map(i=>texHTML(String.raw`F_${i+1}=${num(state.forces[i].mag)}\,\mathrm{N}`)).join('');
  $('hintBtn').textContent=state.hint?'Nächster Tipp':'Tipp ansehen';$('undoBtn').disabled=state.phase==='place'&&state.placed===1;$('hintText').classList.toggle('hidden',state.hint===0);
  $('progressText').innerHTML=isLab?'Freier Versuch':texHTML(String.raw`\text{Aufgabe }${state.level+1}\text{ von }${presets.length}`);
  $('steps').innerHTML=isLab?'<span class="pill">Experimentiermodus</span>':presets.map((_,i)=>`<span class="step ${state.completed.has(i)?'done':''} ${i===state.level?'current':''}" title="Aufgabe ${i+1}" aria-label="Aufgabe ${i+1} ${state.completed.has(i)?'abgeschlossen':''}"></span>`).join('');
- $('legend').innerHTML=allowed.map(i=>`<span><i class="stroke c${i}" ${i===0?'style="background:var(--blue)"':''}></i>${texHTML(tex(i))}</span>`).join('')+(['draw','reflect','paraResult','paraReflect'].includes(state.phase)?`<span><i class="stroke result"></i>${texHTML(String.raw`\vec F_{\mathrm{res}}`)}</span>`:'');
+ $('legend').innerHTML=allowed.map(i=>`<span><i class="stroke c${i}" ${i===0?'style="background:var(--blue)"':''}></i>${texHTML(tex(i))}</span>`).join('')+(['draw','reflect','paraResult','paraReflect'].includes(state.phase)&&!(state.phase==='reflect'&&zeroResult())?`<span><i class="stroke result"></i>${texHTML(String.raw`\vec F_{\mathrm{res}}`)}</span>`:'');
  math($('task'));math($('forces'));math($('legend'));math($('progressText'));
- $('taskStrip').textContent=state.phase==='place'?'Ziehe den farbigen Pfeil mit unveränderter Länge und Richtung an die vorherige Spitze.':state.phase==='draw'?'Zeichne die Resultierende vom Startpunkt zum Ende der Pfeilkette.':state.phase==='para1'?'Zeichne die erste parallele Seite des Parallelogramms.':state.phase==='para2'?'Zeichne die zweite parallele Seite des Parallelogramms.':state.phase==='paraResult'?'Zeichne die Diagonale von P zur gegenüberliegenden Ecke.':state.phase==='edit'?'Verändere die Kraftpfeile direkt oder mit den Reglern.':'Zeichnung geprüft. Starte die nächste Zeichenaufgabe.';
+ $('taskStrip').textContent=state.phase==='place'?'Ziehe den farbigen Pfeil mit unveränderter Länge und Richtung an die vorherige Spitze.':state.phase==='draw'?'Zeichne von P zur letzten Spitze – oder wähle unten „Kein resultierender Kraftpfeil“.':state.phase==='para1'?'Zeichne die erste parallele Seite des Parallelogramms.':state.phase==='para2'?'Zeichne die zweite parallele Seite des Parallelogramms.':state.phase==='paraResult'?'Zeichne die Diagonale von P zur gegenüberliegenden Ecke.':state.phase==='edit'?'Verändere die Kraftpfeile direkt oder mit den Reglern.':'Zeichnung geprüft. Starte die nächste Zeichenaufgabe.';
  updateDrawingResult();if(isLab&&state.phase==='edit')renderMissionStatus();
  $('nextBtn').textContent=state.level===presets.length-1?'Zum freien Labor ✦':state.level===5?'Weitere Zeichenaufgaben →':'Nächste Zeichenaufgabe →';
  $('chainBtn').textContent='Pfeilkette erneut zeichnen ↶';
 }
-function renderPrediction(){if(state.phase!=='draw')return;const opts=[['up','↑'],['down','↓'],['left','←'],['right','→'],['ne','↗'],['nw','↖'],['se','↘'],['sw','↙'],['none','Null']];$('predictions').innerHTML=opts.map(([v,l])=>`<button type="button" class="prediction ${state.prediction===v?'active':''}" data-predict="${v}" aria-pressed="${state.prediction===v}" title="${v==='none'?'Keine Resultierende':v}">${v==='none'?texHTML(String.raw`\vec 0`):l}</button>`).join('');math($('predictions'));}
+function renderPrediction(){if(state.phase!=='draw')return;const opts=[['up','↑'],['down','↓'],['left','←'],['right','→'],['ne','↗'],['nw','↖'],['se','↘'],['sw','↙'],['none','Null']];$('predictions').innerHTML=opts.map(([v,l])=>`<button type="button" class="prediction ${state.prediction===v?'active':''}" data-predict="${v}" aria-pressed="${state.prediction===v}" title="${v==='none'?'Resultierende ist null':v}">${v==='none'?texHTML(String.raw`\vec 0`):l}</button>`).join('');math($('predictions'));}
 let lastBoardScene='';
 function focusBoardForNarrowScreens(){
  const scroll=$('canvasScroll');
@@ -1547,21 +1548,21 @@ function paint(){const editing=state.phase==='edit';if(editing){const possible=c
  }
  else {if(state.phase==='place'&&state.miss){const i=state.order[state.placed],last=state.order[state.placed-1],target=add(state.pos[last],vec(last));content+=`<circle cx="${target.x}" cy="${target.y}" r="13" fill="none" stroke="#8c7541" stroke-width="3" stroke-dasharray="4 4"/><circle cx="${target.x}" cy="${target.y}" r="5" fill="#ded2ad"/>`;}
  for(const i of state.order){const a=state.pos[i],v=vec(i),active=state.phase==='place'&&i===state.order[state.placed],label=add(a,{x:v.x*.55+(v.x>0?15:-10),y:v.y*.55-20});content+=vecSVG(i,a,v,active);overlay.push({pos:label,cls:`c${i}`,tex:tex(i)});}
- if(state.phase==='draw'){let to=state.drawEnd;if(to&&hypot(to,start)>4){content+=resultSVG(start,to);overlay.push({pos:{x:(start.x+to.x)/2,y:(start.y+to.y)/2-18},cls:'result',tex:String.raw`\vec F_{\mathrm{res}}`})}content+=`<circle cx="${start.x}" cy="${start.y}" r="21" fill="none" stroke="#a28a52" stroke-width="2.5" stroke-dasharray="5 5"/>`}
- if(state.phase==='reflect'){if(zeroResult()){content+=`<circle cx="${start.x}" cy="${start.y}" r="29" fill="none" stroke="#608346" stroke-width="4"/><circle cx="${start.x}" cy="${start.y}" r="23" fill="none" stroke="#bacba4" stroke-width="3"/>`}
+ if(state.phase==='draw'){let to=state.drawEnd;if(to&&hypot(to,start)>1e-7){content+=resultSVG(start,to);overlay.push({pos:{x:(start.x+to.x)/2,y:(start.y+to.y)/2-18},cls:'result',tex:String.raw`\vec F_{\mathrm{res}}`})}content+=`<circle cx="${start.x}" cy="${start.y}" r="21" fill="none" stroke="#a28a52" stroke-width="2.5" stroke-dasharray="5 5"/>`}
+ if(state.phase==='reflect'){if(zeroResult()){content+=`<circle cx="${start.x}" cy="${start.y}" r="29" fill="none" stroke="#608346" stroke-width="4"/><circle cx="${start.x}" cy="${start.y}" r="23" fill="none" stroke="#bacba4" stroke-width="3"/><text x="${start.x}" y="${start.y+48}" text-anchor="middle" font-size="15" font-weight="800" fill="#365532">Kräftegleichgewicht</text>`}
  else {const to=endPoint();content+=resultSVG(start,to);overlay.push({pos:{x:(start.x+to.x)/2,y:(start.y+to.y)/2-20},cls:'result',tex:String.raw`\vec F_{\mathrm{res}}`});}}
  }
  $('board').innerHTML=content;labels(overlay);
 }
-function resultSVG(a,b){const v=sub(b,a),len=vNorm(v);if(len<5)return '';const ux=v.x/len,uy=v.y/len,bx=b.x-ux*19,by=b.y-uy*19,ox=-uy*11,oy=ux*11;return `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#4f7e26" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M${b.x},${b.y}L${bx+ox},${by+oy}L${bx-ox},${by-oy}Z" fill="#4f7e26"/>`}
-function checkPlacement(){if(state.phase!=='place')return;const j=state.order[state.placed],last=state.order[state.placed-1],target=add(state.pos[last],vec(last)),d=hypot(state.pos[j],target);if(d<=28){state.pos[j]={...target};state.placed++;state.miss=false;state.hint=0;$('hintText').classList.add('hidden');$('canvasScroll').classList.remove('solved');void $('canvasScroll').offsetWidth;$('canvasScroll').classList.add('board-pulse');setFeedback('Genau! Die Pfeile berühren sich mit Spitze und Anfang.','good');if(state.placed>=state.order.length){state.phase='draw';state.drawEnd=null;setFeedback('Die Pfeilkette ist fertig. Jetzt fehlt die Resultierende – zeichne sie selbst.','good')}refresh();}
+function resultSVG(a,b){const v=sub(b,a),len=vNorm(v);if(len<1e-7)return '';const ux=v.x/len,uy=v.y/len,head=Math.min(19,len*.55),half=Math.min(11,head*.58),bx=b.x-ux*head,by=b.y-uy*head,ox=-uy*half,oy=ux*half;return `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#4f7e26" stroke-width="${Math.min(5,len*.45)}" stroke-linecap="round" fill="none"/><path d="M${b.x},${b.y}L${bx+ox},${by+oy}L${bx-ox},${by-oy}Z" fill="#4f7e26"/>`}
+function checkPlacement(){if(state.phase!=='place')return;const j=state.order[state.placed],last=state.order[state.placed-1],target=add(state.pos[last],vec(last)),d=hypot(state.pos[j],target);if(d<=28){state.pos[j]={...target};state.placed++;state.miss=false;state.hint=0;$('hintText').classList.add('hidden');$('canvasScroll').classList.remove('solved');void $('canvasScroll').offsetWidth;$('canvasScroll').classList.add('board-pulse');setFeedback('Richtig: Spitze an Anfang.','good');if(state.placed>=state.order.length){state.phase='draw';state.drawEnd=null;setFeedback('Pfeilkette fertig. Bestimme die Resultierende.','good')}refresh();}
  else{state.miss=true;const desc=d>95?'Noch zu weit entfernt.':'Fast geschafft!';setFeedback(desc+' Der Kreis markiert nun die Spitze des vorherigen Pfeils.','warn');paint()}}
-function checkResult(){if(state.phase!=='draw')return;const v=sumVector(),p=state.drawEnd;if(zeroResult()){if(p&&hypot(p,state.origin)>24){state.drawEnd=null;setFeedback('Vergleiche noch einmal den Anfang der Pfeilkette mit ihrem Ende.','warn')}else setFeedback('Hier lohnt sich die Prüfung: Sind Anfang und Ende wirklich derselbe Punkt?','warn');paint();return}
- if(!p||hypot(p,state.origin)<22){setFeedback('Zeichne den Pfeil vom Startpunkt P zur letzten Pfeilspitze.','warn');return}
- const d=hypot(p,endPoint());if(d<=25){state.drawEnd={...endPoint()};finish()}
+function checkResult(){if(state.phase!=='draw')return;const v=sumVector(),p=state.drawEnd;if(zeroResult()){if(p&&hypot(p,state.origin)>24){state.drawEnd=null;setFeedback('Vergleiche Anfang und Ende der Pfeilkette.','warn')}else setFeedback('Anfang und Ende fallen zusammen. Wähle die passende Schaltfläche.','warn');paint();return}
+ if(!p||hypot(p,state.origin)<Math.min(22,vNorm(v)*.25)){setFeedback('Zeichne den Pfeil vom Startpunkt P zur letzten Pfeilspitze.','warn');return}
+ const d=hypot(p,endPoint()),drawn=sub(p,state.origin),sameDirection=drawn.x*v.x+drawn.y*v.y>0;if(d<=25&&sameDirection){state.drawEnd={...endPoint()};finish()}
  else{const expected=endPoint(),dx=p.x-expected.x,dy=p.y-expected.y;const message=Math.abs(dx)>Math.abs(dy)?(dx>0?'Dein Pfeil endet noch zu weit rechts.':'Dein Pfeil endet noch zu weit links.'):(dy>0?'Dein Pfeil endet noch zu weit unten.':'Dein Pfeil endet noch zu weit oben.');state.drawEnd=null;setFeedback(message+' Vergleiche den Endpunkt deiner Pfeilkette.','warn');paint()}}
-function zeroClick(){if(state.phase!=='draw')return;if(zeroResult())finish();else setFeedback('Der letzte Pfeil endet nicht bei P. Es bleibt eine Resultierende – zeichne sie.','warn')}
-function finish(){state.phase='reflect';state.hint=0;if(state.mode==='lab')missionCheck();completeDrawing();setFeedback('Treffer! Die Konstruktion stimmt. Du kannst direkt weiterzeichnen.','good');$('canvasScroll').classList.add('solved');}
+function zeroClick(){if(state.phase!=='draw')return;if(zeroResult()){state.drawEnd=null;finish();}else setFeedback('Die Pfeilkette endet nicht bei P. Zeichne die Resultierende.','warn')}
+function finish(){state.phase='reflect';state.hint=0;if(state.mode==='lab')missionCheck();completeDrawing();setFeedback(zeroResult()?'Richtig! Kräftegleichgewicht.':'Richtig! Die Resultierende stimmt.','good');$('canvasScroll').classList.add('solved');}
 function moveActive(dx,dy){if(state.phase==='place'){const i=state.order[state.placed],v=vec(i),p=state.pos[i];state.pos[i]={x:clamp(p.x+dx,35+Math.max(0,-v.x),820-Math.max(0,v.x)),y:clamp(p.y+dy,25+Math.max(0,-v.y),432-Math.max(0,v.y))};paint()}
  else if(state.phase==='draw'){if(!state.drawEnd){state.drawEnd=add(state.origin,{x:70,y:0});state.keyboardDraw=true}state.drawEnd={x:clamp(state.drawEnd.x+dx,20,835),y:clamp(state.drawEnd.y+dy,20,440)};paint();}
  else if(isParaPhase()&&state.phase!=='paraReflect'){const exp=paraExpected(),p=paraDrawEnd()||add(exp.start,{x:35,y:-20});const next={x:clamp(p.x+dx,20,835),y:clamp(p.y+dy,20,440)};if(state.phase==='paraResult')state.drawEnd=next;else state.paraSegment=next;paint();}}
@@ -1572,7 +1573,7 @@ function undo(){if(isParaPhase()){if(state.phase==='para1'){state.paraSegment=nu
  refresh();return}
  if(state.phase==='draw'){state.phase='place';state.placed=state.order.length-1;state.drawEnd=null;state.miss=false;const i=state.order[state.placed];state.pos[i]=state.order.length>2?{x:630,y:130}:{x:615,y:320};refresh();setFeedback('Letzten Pfeil zurückgenommen.','neutral');return}
  if(state.phase==='place'&&state.placed>1){state.placed--;const i=state.order[state.placed];state.pos[i]=state.placed>1?{x:630,y:130}:{x:615,y:320};state.miss=false;refresh();setFeedback('Pfeil zurückgenommen.','neutral')}}
-function hint(){state.hint=Math.min(3,state.hint+1);const tips=isParaPhase()?(state.phase==='para1'?['Die erste neue Seite beginnt an der Spitze des ersten Kraftpfeils.','Zeichne in dieselbe Richtung wie die zweite Kraft – die beiden Linien sind parallel.','Die neue Strecke ist genauso lang wie die zweite Kraft.']:state.phase==='para2'?['Beginne an der Spitze des zweiten Kraftpfeils.','Die zweite neue Seite verläuft parallel zum ersten Kraftpfeil.','Beide neuen Seiten treffen sich in derselben gegenüberliegenden Ecke.']:['Die Resultierende ist eine Diagonale des Parallelogramms.','Beginne am gemeinsamen Angriffspunkt P.','Die Diagonale führt zur Ecke gegenüber von P.']):state.phase==='place'?['Der Anfang des zu bewegenden Pfeils ist der kleine Kreis.','Lege diesen Kreis auf die Pfeilspitze des vorherigen Pfeils. Seine Richtung und Länge bleiben gleich.','Der gestrichelte Zielkreis erscheint nach einem Fehlversuch. Verschiebe den Pfeil möglichst genau dorthin.']:state.phase==='draw'?['Suche den Beginn des ersten und das Ende des letzten Kraftpfeils.','Die Resultierende verbindet diese beiden Punkte. Beide Punkte können auch zusammenfallen.','Zeichne vom Startpunkt P zum letzten Pfeilende. Falls beide Punkte identisch sind, nutze die Schaltfläche unter den Tasten.']:['Nutze die Pfeilspitzen, um Kräfte zu verändern.'];$('hintText').textContent=tips[Math.max(0,state.hint-1)];$('hintText').classList.remove('hidden');$('hintBtn').textContent=state.hint>=3?'Alle Tipps gesehen':'Nächster Tipp';}
+function hint(){state.hint=Math.min(3,state.hint+1);const tips=isParaPhase()?(state.phase==='para1'?['Die erste neue Seite beginnt an der Spitze des ersten Kraftpfeils.','Zeichne in dieselbe Richtung wie die zweite Kraft – die beiden Linien sind parallel.','Die neue Strecke ist genauso lang wie die zweite Kraft.']:state.phase==='para2'?['Beginne an der Spitze des zweiten Kraftpfeils.','Die zweite neue Seite verläuft parallel zum ersten Kraftpfeil.','Beide neuen Seiten treffen sich in derselben gegenüberliegenden Ecke.']:['Die Resultierende ist eine Diagonale des Parallelogramms.','Beginne am gemeinsamen Angriffspunkt P.','Die Diagonale führt zur Ecke gegenüber von P.']):state.phase==='place'?['Der Anfang des zu bewegenden Pfeils ist der kleine Kreis.','Lege diesen Kreis auf die Pfeilspitze des vorherigen Pfeils. Seine Richtung und Länge bleiben gleich.','Der gestrichelte Zielkreis erscheint nach einem Fehlversuch. Verschiebe den Pfeil möglichst genau dorthin.']:state.phase==='draw'?['Suche den Beginn des ersten und das Ende des letzten Kraftpfeils.','Die Resultierende verbindet Anfang und Ende.','Fallen Anfang und Ende zusammen, gibt es keinen Kraftpfeil mit einer Richtung.']:['Nutze die Pfeilspitzen, um Kräfte zu verändern.'];$('hintText').textContent=tips[Math.max(0,state.hint-1)];$('hintText').classList.remove('hidden');$('hintBtn').textContent=state.hint>=3?'Alle Tipps gesehen':'Nächster Tipp';}
 let panAnimation=0;
 function autoPanTick(){
  if(!state.drag){panAnimation=0;return;}
@@ -1608,7 +1609,7 @@ function dragMove(e){if(!state.drag||state.drag.id!==e.pointerId)return;e.preven
  else if(d.kind==='sketch'){state.sketchEnd={x:clamp(p.x,20,840),y:clamp(p.y,20,444)};}
  else if(d.kind==='edit'){const v=sub(p,{x:435,y:242}),n=vNorm(v);state.forces[d.index].mag=clamp(Math.round(n/state.scale*10)/10,.5,2.5);state.forces[d.index].ang=(Math.round((Math.atan2(-v.y,v.x)*180/Math.PI+360)%360/5)*5)%360;syncSliders(d.index);storeLab()}
  paint();}
-function dragEnd(e){if(!state.drag||state.drag.id!==e.pointerId)return;e.preventDefault();const d=state.drag;state.drag=null;try{$('board').releasePointerCapture(e.pointerId)}catch(_){}if(d.kind==='sketch'){finishSketch();return;}if(d.kind==='place')checkPlacement();if(d.kind==='result')checkResult();if(d.kind==='para')checkPara();if(d.kind==='edit'){storeLab();setFeedback('Kraft verändert. Prüfe die angezeigten Werte – oder starte die Addition.','neutral');paint()}}
+function dragEnd(e){if(!state.drag||state.drag.id!==e.pointerId)return;e.preventDefault();const d=state.drag;state.drag=null;try{$('board').releasePointerCapture(e.pointerId)}catch(_){}if(d.kind==='sketch'){finishSketch();return;}if(d.kind==='place')checkPlacement();if(d.kind==='result')checkResult();if(d.kind==='para')checkPara();if(d.kind==='edit'){storeLab();setFeedback('Kraft verändert.','neutral');paint()}}
 function startLabAddition(){if(state.phase!=='edit')return;storeLab();calculateOriginForLab();state.order=state.order.slice();state.swapped=false;startChain();$('experiment').open=false;}
 function startLabPara(){if(state.phase!=='edit')return;if(!canDrawPara())return;storeLab();calculateOriginForLab();state.order=state.order.slice();state.swapped=false;beginPara('lab');$('experiment').open=false;}
 function swap(){if(state.phase!=='reflect')return;state.order.reverse();state.swapped=true;if(state.mode==='lab')calculateOriginForLab();startChain();setFeedback('Neue Reihenfolge! Untersuche, ob sich die Resultierende verändert.','neutral')}
@@ -1619,7 +1620,7 @@ $('labParaBtn').addEventListener('click',startLabPara);$('paraBtn').addEventList
 $('panLeft').addEventListener('click',()=>{$('canvasScroll').scrollBy({left:-230,behavior:'smooth'});});
 $('panRight').addEventListener('click',()=>{$('canvasScroll').scrollBy({left:230,behavior:'smooth'});});
 $('showForces').addEventListener('click',()=>{state.showModel=!state.showModel;$('apForce').classList.toggle('hidden',!state.showModel);$('showForces').textContent=state.showModel?'Kraftpfeile ausblenden':'Kraftpfeile im Aufbau zeigen'});
-$('predictions').addEventListener('click',e=>{const btn=e.target.closest('[data-predict]');if(!btn)return;state.prediction=btn.dataset.predict;renderPrediction();setFeedback('Vermutung notiert. Jetzt prüfe sie durch deine Zeichnung.','neutral')});
+$('predictions').addEventListener('click',e=>{const btn=e.target.closest('[data-predict]');if(!btn)return;state.prediction=btn.dataset.predict;renderPrediction();setFeedback('Prüfe deine Vermutung.','neutral')});
 $('labSliders').addEventListener('input',e=>{const a=e.target.closest('[data-param]');if(!a||state.phase!=='edit')return;const i=Number(a.dataset.i);state.forces[i][a.dataset.param]=Number(a.value);syncSliders(i);paint();storeLab()});
 document.querySelectorAll('[data-mission]').forEach(btn=>btn.addEventListener('click',()=>selectMission(btn.dataset.mission)));
 $('forceCount').addEventListener('change',e=>{if(state.phase!=='edit')return;state.order=Number(e.target.value)===2?[0,1]:[0,1,2];state.selectedForce=state.order[0];renderSliders();paint();storeLab()});
