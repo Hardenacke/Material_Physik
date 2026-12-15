@@ -250,6 +250,194 @@ button[aria-pressed=true],button.on{background:#DBFCFF;border-color:#5899E2;colo
 #fire{border:2px solid #4DAA57;background:#4DAA5724;color:#333333}
 #fire:hover:not(:disabled){background:#4DAA5738;color:#333333}
 
+
+/* Finales Energielabor: grossflaechige, dynamische Balken und unmittelbare Darstellungsschalter. */
+.overlay-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 8px}
+.overlay-controls .overlay-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;min-width:0;min-height:50px;border:1px solid #33333344;background:#FEFFF1;color:#333333;text-align:left}
+.overlay-controls .overlay-toggle[aria-pressed=true]{background:#FEFFF1}
+.overlay-controls .height-toggle{border-left:4px solid #5899E2}
+.overlay-controls .speed-toggle{border-left:4px solid #4DAA57}
+.overlay-controls .height-toggle[aria-pressed=true]{background:#5899E21c;border-color:#5899E2}
+.overlay-controls .speed-toggle[aria-pressed=true]{background:#4DAA5720;border-color:#4DAA57}
+.overlay-copy{display:grid;gap:2px;min-width:0}
+.overlay-name{font-size:.8rem;font-weight:750;line-height:1.15}
+.overlay-number,.overlay-off{font-size:.81rem;font-weight:600;color:#333333}
+.overlay-number .katex{font-size:.97em}
+.toggle-track{width:34px;height:19px;flex:0 0 auto;position:relative;border:1px solid #33333366;border-radius:20px;background:#33333314}
+.toggle-track i{position:absolute;left:2px;top:2px;width:13px;height:13px;background:#333333;border:1px solid #333333;border-radius:50%;transition:transform .16s ease}
+.overlay-toggle[aria-pressed=true] .toggle-track i{transform:translateX(15px);background:#FEFFF1}
+.height-toggle[aria-pressed=true] .toggle-track{background:#5899E2;border-color:#333333}
+.speed-toggle[aria-pressed=true] .toggle-track{background:#4DAA57;border-color:#333333}
+@media(prefers-reduced-motion:reduce){.toggle-track i{transition:none}}
+.energy-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.energy-tabs.two-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.energy-tabs button{min-height:44px;padding:5px 3px;font-size:.78rem;overflow-wrap:normal}
+.energy-tabs button[aria-pressed=true]{background:#DBFCFF;border:2px solid #5899E2}
+.energy-switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.energy-switches button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;min-width:0;padding:5px 2px;text-align:center;font-size:.79rem;background:#FEFFF1}
+.energy-switches button[aria-pressed=true]{background:#FEFFF1;border-color:#33333377}
+.energy-switches button[aria-pressed=false]{background:#33333308;border-style:dashed}
+.energy-switch-name{display:flex;align-items:center;justify-content:center;gap:3px}
+.energy-switch-name .swatch{width:15px;min-width:15px;margin-right:0}
+.energy-switches button[aria-pressed=true][data-series=pot]{border-bottom:4px solid #5899E2}
+.energy-switches button[aria-pressed=true][data-series=kin]{border-bottom:4px solid #4DAA57}
+.energy-switches button[aria-pressed=true][data-series=total]{border-bottom:4px solid #333333}
+.energy-switches .energy-now{font-size:.76rem;white-space:nowrap;line-height:1.2}
+.energy-switches .energy-now .katex{font-size:1em}
+.final-energy .own-summary{font-size:.73rem;padding:6px}
+.final-energy .own-summary>div{gap:4px}
+.final-energy .graph-wrap svg{display:block;width:100%;height:auto;max-height:260px}
+.final-energy .graph-wrap .svgtx{font-size:15px}
+.final-energy .side{gap:8px}
+.final-energy .stage-card{position:sticky;top:8px}
+.final-energy .task{gap:9px}
+@media(min-width:930px){
+ .layout.final-energy{grid-template-columns:minmax(160px,.67fr) minmax(0,1.76fr) minmax(300px,1.12fr)}
+}
+@media(min-width:930px) and (max-width:1090px){
+ .layout.final-energy{grid-template-columns:166px minmax(0,1fr) 306px;gap:9px}
+ 
+}
+@media(min-width:700px) and (max-width:929px){
+ .layout.final-energy{grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr)}
+ .final-energy .task{grid-column:1/-1}
+ .final-energy .side{grid-column:2}
+}
+@media(max-width:699px){
+ .final-energy .stage-card{position:static}
+ .overlay-controls{padding:0 8px 8px;gap:5px}
+ .overlay-controls .overlay-toggle{padding:5px;gap:4px}
+ .overlay-name{font-size:.75rem}
+}
+@media(min-width:930px) and (max-height:800px){
+ .final-energy .transport button{font-size:.85rem;padding:8px 5px;gap:4px}
+ .final-energy .transport svg{width:15px;height:15px}
+}
+@media(min-width:700px) and (max-width:929px){
+ .final-energy .transport button{font-size:.85rem;padding:8px 5px}
+ .final-energy .task .task-actions{grid-row:1/span 4}
+}
+@media(min-width:930px) and (max-height:720px){
+ .final-energy .scene-wrap{height:clamp(220px,calc(100dvh - 378px),370px)}
+ .final-energy .scene{height:100%;width:100%}
+ .final-energy .graph-wrap svg{max-height:205px}
+ .final-energy .side{gap:6px}
+}
+
+/* Zusammenhang von Messgroessen und Energieformen; thematisch gegliederte Hilfen. */
+.formula.formula-pot,.calc-head-pot{border-left:4px solid #5899E2;background:#5899E214}
+.formula.formula-kin,.calc-head-kin{border-left:4px solid #4DAA57;background:#4DAA5714}
+.formula.formula-total{border-left:4px solid #333333;background:#33333308}
+.calc-head-pot,.calc-head-kin{border-radius:6px;padding:4px 2px}
+.tips-panel{display:flex;flex-direction:column;gap:7px;max-height:min(65dvh,510px);overscroll-behavior:contain}
+.tips-heading button{min-width:44px;min-height:44px}
+.tips-heading,.tip-categories,.tip-wait{flex:0 0 auto}.tip-categories{display:grid;gap:5px}
+.tip-category.wide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;min-height:44px;padding:5px 8px;font-size:.82rem;background:#FEFFF1;color:#333333}
+.tip-category[aria-expanded=true]{border-color:#5899E2;box-shadow:inset 3px 0 #5899E2;background:#FEFFF1}
+.tip-category:disabled{opacity:.60}
+.tip-nr{font-size:.72rem;font-weight:800;white-space:nowrap}
+.tip-title{font-weight:720;overflow-wrap:normal}
+.tip-indicator{font-weight:800}
+.tip-details{display:grid;flex:1 1 auto;min-height:82px;overflow-y:auto;overscroll-behavior:contain;align-content:start;gap:6px;margin:0;padding:8px;border:1px solid #33333324;border-radius:10px;background:#FEFFF1}
+.tip-details .tip-item button{min-height:44px;font-size:.8rem;padding:6px 7px;gap:5px;background:#FEFFF1}
+.tip-details .tip-item button[aria-pressed=true]{background:#DBFCFF}
+.tip-details .tip-item .tip-height{border-left:4px solid #5899E2}
+.tip-details .tip-item .tip-speed{border-left:4px solid #4DAA57}
+.tip-details .tip-item .tip-height[aria-pressed=true]{background:#5899E21c}
+.tip-details .tip-item .tip-speed[aria-pressed=true]{background:#4DAA5720}
+.tip-details .tip-state{background:#FEFFF1;border:1px solid #33333330;flex:none}
+.tip-wait{font-size:.75rem}
+@media(min-width:930px) and (max-height:850px){
+ .layout[data-phase="3"] .transport button{font-size:.85rem;padding:8px 5px;gap:4px}
+ .layout[data-phase="3"] .transport svg{width:15px;height:15px}
+}
+@media(min-width:700px) and (max-width:929px){
+ .layout[data-phase="3"] .task:has(.formula-pot) .task-actions{grid-row:1/span 6}
+}
+@media(min-width:930px) and (max-height:720px){
+ .layout[data-phase="3"] .scene-wrap{height:clamp(220px,calc(100dvh - 378px),370px)}
+ .layout[data-phase="3"] .scene{height:100%;width:100%}
+}
+/* Platz für Eingabefelder und rückwärts gerichtete Auswertung. */
+.task-actions{display:grid;gap:7px}
+.back-analysis{font-size:.8rem;font-weight:650;min-height:44px;padding:6px 8px}
+.field-hint{overflow-wrap:anywhere}
+.sum-table input{min-height:44px}
+@media(min-width:930px){
+ .layout[data-phase="3"]:not(.graph-mode){grid-template-columns:minmax(167px,.68fr) minmax(0,1.7fr) minmax(280px,1.03fr)}
+}
+@media(min-width:700px) and (max-width:929px){
+ .layout[data-phase="3"]:not(.graph-mode){grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr)}
+}
+/* Rechenfeedback neben der lesbaren KaTeX-Vorschau statt in einer zusätzlichen Zeile. */
+.calc-row>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
+.calc-row>div>input,.calc-row>div>.field-hint{grid-column:1/-1}
+.calc-row>div>.subtle{grid-column:1;min-width:0}
+.calc-row>div:has(input.ok)>.field-hint{grid-column:2;grid-row:2;font-weight:750}
+@media(min-width:700px) and (max-width:929px){
+ .layout[data-phase="3"] .task:has([data-trend]) .task-actions{grid-row:1/span 6}
+ .layout[data-phase="3"] .task:has(.formula-total) .task-actions{grid-row:1/span 6}
+}
+@media(min-width:930px) and (max-height:720px){
+ .layout[data-phase="3"]:not(.graph-mode) .table th,.layout[data-phase="3"]:not(.graph-mode) .table td{padding:5px 3px}
+ .layout[data-phase="3"]:not(.graph-mode) .side{gap:6px}
+ .layout[data-phase="3"]:not(.graph-mode) .calc-grid{gap:6px}
+}
+/* Offene Vergleichswerkstatt: beide Operationen gleichwertig, ohne Vorauswahl. */
+.operation-box{display:grid;gap:6px;padding:8px;border:1px solid #33333330;border-radius:10px;background:#FEFFF1}
+.operation-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.operation-picker button{font-size:.8rem;min-height:44px;padding:7px 4px;display:flex;align-items:center;justify-content:center;gap:5px;overflow-wrap:normal}
+.operation-picker button[aria-pressed=true]{background:#DBFCFF;border-color:#5899E2}
+.comparison-table{table-layout:fixed;font-size:.84rem}
+.comparison-table th,.comparison-table td{padding:7px 3px;text-align:center;white-space:normal;min-width:0}
+.comparison-table th:first-child{width:15%}
+.comparison-table.has-operation th:last-child{width:35%;border-bottom:3px solid #333333}
+.comparison-table th:nth-child(2){border-bottom:3px solid #5899E2}
+.comparison-table th:nth-child(3){border-bottom:3px solid #4DAA57}
+.comparison-table input{min-height:44px;width:100%;padding:5px;font-size:.86rem;text-align:center}
+.comparison-table .katex{font-size:.9em}
+.comparison-table input[aria-invalid=true]{border:2px dashed #333333;background:#DBFCFF}
+.comparison-table input.ok{border:2px solid #333333;box-shadow:inset 4px 0 #4DAA57}
+.energy-switches.two-series{grid-template-columns:repeat(2,minmax(0,1fr))}
+.energy-switch-name{min-width:0}
+.energy-switches [data-series=total] .energy-switch-name .katex{font-size:.9em}
+@media(min-width:930px) and (max-width:1090px){.layout.graph-mode:not(.final-energy){grid-template-columns:172px minmax(0,1fr) 300px}}
+@media(min-width:930px) and (max-height:720px){.final-energy .operation-box{padding:5px;gap:4px}.final-energy .graph-wrap svg{max-height:185px}}
+/* Abspieltempo in fünf Stufen, ohne das physikalische Modell zu verändern. */
+.secondary-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0 12px 11px}
+.tempo-control{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.tempo-title{font-size:.78rem;font-weight:700;white-space:nowrap}
+/* Die sieben Positionen sind bewusst ohne Zahlen beschriftet. */
+.tempo-scale{min-width:0;display:grid;gap:0}
+.tempo-labels{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 2px;font-size:.71rem;font-weight:600;line-height:1.2}
+.tempo-labels span:nth-child(2){text-align:center;font-weight:800}
+.tempo-labels span:last-child{text-align:right}
+.tempo-track{position:relative;min-width:0;height:44px;isolation:isolate}
+.tempo-track::before{content:"";position:absolute;left:14px;right:14px;top:calc(50% - 2px);height:4px;border-radius:4px;background:#33333345}
+.tempo-ticks{position:absolute;inset:0 14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.tempo-ticks i{display:block;position:relative;width:0;height:0}
+.tempo-ticks i::before{content:"";position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#FEFFF1;border:1.5px solid #333333}
+.tempo-ticks .normal-tick::before{width:11px;height:11px;border:2px solid #333333;background:#DBFCFF}
+#tempo-range{position:relative;z-index:1;display:block;width:100%;height:44px;min-height:44px;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+#tempo-range::-webkit-slider-runnable-track{height:28px;background:transparent;border:none}
+#tempo-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;background:#5899E2;border:2px solid #333333;border-radius:50%;box-shadow:0 1px 3px #33333330}
+#tempo-range::-moz-range-track{height:28px;background:transparent;border:none}
+#tempo-range::-moz-range-thumb{width:24px;height:24px;background:#5899E2;border:2px solid #333333;border-radius:50%}
+#tempo-range:focus-visible{outline-offset:1px;border-radius:9px}
+#motion-note:empty{display:none}
+#motion-note{font-size:.73rem;text-align:center}
+#single-step{justify-self:center;min-height:44px}
+.own-energy-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;text-align:center}
+.own-energy-legend span{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.82rem}
+.own-values-table .own-near td,.own-values-table .own-near th{background:#DBFCFF}
+@media(min-width:930px) and (max-height:870px){
+ .stage-card .scene-wrap{height:auto;max-height:clamp(190px,calc(100dvh - 370px),430px)}
+ .stage-card .scene{display:block;width:100%;height:auto;max-height:clamp(190px,calc(100dvh - 370px),430px)}
+ .layout[data-phase="3"] .stage-card .scene-wrap,.layout[data-phase="3"] .stage-card .scene{max-height:clamp(180px,calc(100dvh - 444px),420px)}
+ .stage-card .transport{padding:8px 10px 6px;gap:6px}
+ .stage-card .secondary-controls{padding:0 10px 9px}
+}
+@media(max-width:620px){.tempo-control{grid-template-columns:1fr;gap:4px}.secondary-controls{padding:0 8px 10px}}
 </style>
 </head>
 <body>
@@ -261,7 +449,10 @@ button[aria-pressed=true],button.on{background:#DBFCFF;border-color:#5899E2;colo
 <section class="card stage-card" aria-label="Pendel-Simulation">
 <div class="stage-top"><div class="stage-title">Versuchsaufbau</div><span class="live-badge" id="running-state">Pausiert</span></div>
 <div class="params"><span class="param" data-tex="m=100\,\mathrm{g}"></span><span class="param" data-tex="l=0{,}60\,\mathrm{m}"></span><span class="param" data-tex="g=9{,}81\,\mathrm{m/s^2}"></span><span class="param">Reibung: keine</span></div>
-<div class="live-values" id="live-values" hidden><span class="param height-reading" id="h-live"></span><span class="param velocity-reading" id="v-live"></span></div><div class="scene-wrap">
+<div class="live-values overlay-controls" id="live-values" hidden role="group" aria-label="Darstellungen im Pendel">
+<button type="button" class="overlay-toggle height-toggle" id="toggle-h" aria-pressed="true" aria-label="Höhe ein- oder ausblenden"><span class="overlay-copy"><span class="overlay-name">Höhe <span data-tex="h"></span></span><span class="overlay-number" id="h-live"></span><span class="overlay-off" id="h-off" hidden>Aus</span></span><span class="toggle-track" aria-hidden="true"><i></i></span></button>
+<button type="button" class="overlay-toggle speed-toggle" id="toggle-v" aria-pressed="true" aria-label="Geschwindigkeitsvektor ein- oder ausblenden"><span class="overlay-copy"><span class="overlay-name">Geschwindigkeit <span data-tex="\vec v"></span></span><span class="overlay-number" id="v-live"></span><span class="overlay-off" id="v-off" hidden>Aus</span></span><span class="toggle-track" aria-hidden="true"><i></i></span></button>
+</div><div class="scene-wrap">
 <svg class="scene" id="scene" viewBox="0 0 620 435" role="img" aria-label="Fadenpendel mit den Messpunkten A, B und C">
 <defs>
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#33333325" stroke-width=".75"/></pattern>
@@ -296,7 +487,7 @@ button[aria-pressed=true],button.on{background:#DBFCFF;border-color:#5899E2;colo
 <button id="pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3H8V17H5ZM12 3H15V17H12Z" fill="currentColor"/></svg>Pause</button>
 <button id="reset-motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-1 6M4 7V2M4 7H9" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>Zurücksetzen</button>
 </div>
-<div class="secondary-controls" id="secondary-controls" hidden><button id="slow" aria-pressed="false">Zeitlupe</button><button id="single-step" data-tex="\text{Einzelschritt }+0{,}01\,\mathrm{s}"></button><span class="subtle" id="motion-note">Beobachte eine vollständige Schwingung.</span></div>
+<div class="secondary-controls" id="secondary-controls"><div class="tempo-control"><label class="tempo-title" for="tempo-range">Abspieltempo</label><div class="tempo-scale"><div class="tempo-labels" aria-hidden="true"><span>Langsamer</span><span>Normal</span><span>Schneller</span></div><div class="tempo-track"><div class="tempo-ticks" aria-hidden="true"><i></i><i></i><i></i><i class="normal-tick"></i><i></i><i></i><i></i></div><input id="tempo-range" type="range" min="0" max="6" step="1" value="3" aria-label="Abspieltempo" aria-valuetext="Normal"></div></div></div><button id="single-step" data-tex="\text{Einzelschritt }+0{,}01\,\mathrm{s}"></button><span class="subtle" id="motion-note">Beobachte eine vollständige Schwingung.</span></div>
 </section>
 <aside class="card side" id="side" aria-label="Messinstrumente und Auswertung"></aside>
 </div>
@@ -345,17 +536,31 @@ function buildModel(){
 }
 const model=buildModel(), E0=M*G*Hmax;
 const KEY='pendellabor-hybrid-ef-v3';
-const fresh=()=>({phase:0,observed:false,oriented:false,zero:false,h:[null,null,null],v:[null,null,null],hDraft:['','',''],vDraft:['','',''],paperH:false,paperV:false,digital:true,calc:{},checked:false,prediction:null,analysis:'calc',hypothesis:null,sumDraft:['','',''],sumChecked:false,trend:null,reviewKey:null,usedH:false,usedV:false,conclusion:false,final:false});
+const fresh=()=>({phase:0,observed:false,oriented:false,zero:false,h:[null,null,null],v:[null,null,null],hDraft:['','',''],vDraft:['','',''],paperH:false,paperV:false,digital:true,calc:{},checked:false,prediction:null,analysis:'calc',discoveryVersion:2,tempo:null,compareOp:null,modelOp:null,sumDraft:['','',''],sumChecked:false,diffDraft:['','',''],diffChecked:false,reviewKey:null,usedH:false,usedV:false,final:false});
 let s=fresh();
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.h)&&saved.h.length===3&&Array.isArray(saved.v)&&saved.v.length===3){s={...fresh(),...saved};if(typeof saved.oriented!=='boolean')s.oriented=Boolean(saved.observed&&(saved.phase>0||saved.zero||saved.h.some(Number.isFinite)||saved.v.some(Number.isFinite)));if(typeof saved.analysis!=='string'){s.analysis='calc';s.final=false;s.checked=false;s.conclusion=false;s.usedH=saved.h.some(Number.isFinite)?null:false;s.usedV=saved.v.some(Number.isFinite)?null:false;}}}catch(e){}
-let teacher=false, teacherSnapshot=null, t=0,running=s.phase<3&&!matchMedia('(prefers-reduced-motion: reduce)').matches, slow=s.phase===1||s.phase===2;
-let ruler=false,gun=false,meterReading=null,zeroH=.08,markH=.10,rulerX=548,showH=true,showV=true,series={pot:true,kin:true,total:false},choice='',checkedMessage='',message='',lastFrame=null,lastDisplay=-1;
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.h)&&saved.h.length===3&&Array.isArray(saved.v)&&saved.v.length===3){s={...fresh(),...saved};if(typeof saved.oriented!=='boolean')s.oriented=Boolean(saved.observed&&(saved.phase>0||saved.zero||saved.h.some(Number.isFinite)||saved.v.some(Number.isFinite)));if(typeof saved.analysis!=='string'){s.analysis='calc';s.final=false;s.checked=false;s.usedH=saved.h.some(Number.isFinite)?null:false;s.usedV=saved.v.some(Number.isFinite)?null:false;}}}catch(e){}
+if(s.analysis!=='calc'){if(!s.digital||s.checked)s.final=true;s.analysis='calc'}
+s.discoveryVersion=2;
+if(!['plus','minus'].includes(s.compareOp))s.compareOp=null;
+if(!['plus','minus'].includes(s.modelOp))s.modelOp=null;
+delete s.seenOps;delete s.conclusion;
+const playbackRates=[.0625,.25,.5,1,1.5,2,3];
+const playbackLabels=['Sehr langsam','Langsam','Etwas langsamer','Normal','Etwas schneller','Schnell','Sehr schnell'];
+if(s.tempo===.125)s.tempo=.0625;
+if(!playbackRates.includes(s.tempo))s.tempo=null;
+function playbackRate(){return s.tempo??1}
+function syncTempo(){
+ const el=$('tempo-range'),index=playbackRates.indexOf(playbackRate());
+ el.value=index;el.setAttribute('aria-valuetext',playbackLabels[index]);
+}
+let teacher=false, teacherSnapshot=null, t=0,running=s.phase<3&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ruler=false,gun=false,meterReading=null,zeroH=.08,markH=.10,rulerX=548,showH=null,showV=null,series={pot:true,kin:true,total:Boolean(s.modelOp)},choice='',checkedMessage='',message='',lastFrame=null,lastDisplay=-1;
 const tipDefs=[
  {id:'path',name:'Pendelbahn',description:'Zeigt die Bahn der Pendelkugel.'},
  {id:'angle',name:'Winkel',description:'Zeigt den Winkel zur Nulllage.'},
  {id:'time',name:'Zeit',description:'Zeigt die Zeit seit dem Start.'}
 ];
-let tipsOpen=false,tipsStart=null,tipsUnlocked=0,tipFlags={path:false,angle:false,time:false};
+let tipsOpen=false,activeTip=null,tipsStart=null,tipsUnlocked=0,tipFlags={path:false,angle:false,time:false};
 const concepts={
  A:['A · Linker Umkehrpunkt','Hier kehrt die Kugel ihre Bewegungsrichtung um.'],
  B:['B · Tiefpunkt','Hier ist die Kugel am tiefsten. Der Faden steht senkrecht.'],
@@ -364,7 +569,7 @@ const concepts={
  nullniveau:['Nullniveau','Das Nullniveau ist die Höhe, von der aus du misst. Lege es durch die Kugelmitte in B.'],
  nulllinie:['Nulllinie','Die Nulllinie markiert das Nullniveau.']
 };
-let openConcept=null,nullVisible=false,lineMoved=false,lastZero=zeroH,cued=null,ownView=false,adjustOpen=false,sumMessage='',nextFeedback='',transferChoice=null;
+let openConcept=null,nullVisible=false,lineMoved=false,lastZero=zeroH,cued=null,ownView=false,energyView='bars',adjustOpen=false,sumMessage='',nextFeedback='',transferChoice=null;
 
 const numericH=()=>s.h.every(Number.isFinite),numericV=()=>s.v.every(Number.isFinite);
 const allH=()=>s.zero&&(numericH()||(!s.digital&&s.paperH)),allV=()=>numericV()||(!s.digital&&s.paperV),measured=()=>allH()&&allV();
@@ -382,7 +587,7 @@ function nav(){
 }
 function go(p){
  if(!allowed(p))return;
- s.phase=p;slow=p===1||p===2;tipsOpen=false;openConcept=null;nullVisible=false;lineMoved=false;lastZero=zeroH;adjustOpen=false;ownView=false;nextFeedback='';
+ if(s.phase!==p){tipsStart=null;tipsUnlocked=0;activeTip=null;}s.phase=p;tipsOpen=false;openConcept=null;nullVisible=false;lineMoved=false;lastZero=zeroH;adjustOpen=false;ownView=false;energyView='bars';nextFeedback='';
  if(p===1||p===2){running=true;lastFrame=null;}
  ruler=false;gun=false;meterReading=null;message='';choice='';checkedMessage='';sumMessage='';save();renderUI();if(p===3&&!teacher&&!s.final)maybeReview();
 }
@@ -412,22 +617,23 @@ function syncCue(){
  else if(s.phase===2)id=allV()?'next-phase':!gun?'toggle-gun':meterReading===null?'fire':null;
  else if(s.phase===3&&!s.final){
   const inputs=[...$('side').querySelectorAll('[data-calc]')];
-  id=s.analysis==='sum'?(!s.digital||s.sumChecked||teacher?'next-phase':[...$('side').querySelectorAll('[data-sum]')].every(el=>Number.isFinite(n(el.value)))?'check-sum':null):s.analysis==='compare'?'next-phase':!s.digital||s.checked||teacher?'next-phase':inputs.length&&inputs.every(el=>Number.isFinite(n(el.value)))?'check-calc':null;
+  id=!s.digital||s.checked||teacher?'next-phase':inputs.length&&inputs.every(el=>Number.isFinite(n(el.value)))?'check-calc':null;
  }
  let el=id?$(id):null;if(el&&el.disabled)el=null;
  if(el!==cued){cued?.classList.remove('next-action');cued=el;cued?.classList.add('next-action')}
 }
+
+function backAnalysis(label){return '<button id="back-analysis" class="wide back-analysis">← '+label+'</button>'}
 function task(){
  const phase=s.phase, out=s.final&&phase===3;
  if(phase===0&&!s.oriented)return '<div class="kicker">Beobachten</div><h2>Wie bewegt sich das Pendel?</h2><p class="lead">Beobachte eine vollständige Schwingung.</p><p class="subtle">Notiere deine Beobachtungen auf dem Arbeitsblatt.</p><div class="task-actions"><button id="establish-points" class="primary wide" '+(!s.observed&&!teacher?'disabled':'')+'>Punkte festlegen →</button></div>';
- if(phase===0)return '<div class="kicker">Orientieren</div><h2>Messpunkte</h2><p class="lead">Untersuche diese drei Punkte.</p>'+pointConcepts()+conceptDetail()+'<p class="subtle">Beobachte, wann die Kugel A, B und C erreicht.</p><div class="task-actions"><button id="next-phase" class="primary wide">Weiter: Nullniveau →</button></div>';
+ if(phase===0)return '<div class="kicker">Orientieren</div><h2>Messpunkte</h2><p class="lead">Wie verändern sich Höhe und Geschwindigkeit? Untersuche die drei Punkte.</p>'+pointConcepts()+conceptDetail()+'<p class="subtle">Beobachte, wann die Kugel A, B und C erreicht.</p><div class="task-actions"><button id="next-phase" class="primary wide">Weiter: Nullniveau →</button></div>';
  if(phase===1&&!s.zero)return '<div class="kicker">Höhenbezug</div><h2>Wann ist die Kugel am tiefsten?</h2><p class="lead">Beobachte, wann die Kugel '+conceptButton('B')+' durchläuft.</p><div class="concept-row">'+conceptButton('nulllage','Nulllage')+conceptButton('nullniveau','Nullniveau')+conceptButton('nulllinie','Nulllinie')+'</div>'+conceptDetail()+'<p class="subtle">'+(!nullVisible?'Blende die Nulllinie ein.':'Verschiebe die Nulllinie durch die Kugelmitte in B.')+'</p>';
  if(phase===1)return '<div class="kicker">Höhe messen</div><h2>Welche Höhe hat die Kugel?</h2><p class="lead">Blende das Lineal ein und miss die Höhe an A, B und C.</p>'+pointConcepts()+conceptDetail()+'<p class="subtle">Richte die Messlinie auf die Kugelmitte aus. Lies die Höhe ab und notiere sie.</p><div class="task-actions"><button id="next-phase" class="primary wide next" '+(!allH()&&!teacher?'disabled':'')+'>Weiter →</button></div>';
  if(phase===2)return '<div class="kicker">Geschwindigkeit messen</div><h2>Welche Geschwindigkeit hat die Kugel?</h2><p class="lead">Blende das Messgerät ein. Miss bei A, B und C.</p>'+pointConcepts()+conceptDetail()+'<p class="subtle">Drücke „Messen“, sobald die Kugel den gewünschten Punkt erreicht. Notiere den Wert. Zeichne die Richtung auf dem Arbeitsblatt ein.</p><div class="task-actions"><button id="next-phase" class="primary wide next" '+(!allV()&&!teacher?'disabled':'')+'>Energien berechnen →</button></div>';
- if(!out&&s.analysis==='sum')return '<div class="kicker">Vermutung prüfen</div><h2>Berechne die Gesamtenergie.</h2><p class="lead">Bilde für A, B und C die Summe beider Energien.</p><div class="formula">'+math(T`E_{\mathrm{gesamt}}=E_{\mathrm{pot}}+E_{\mathrm{kin}}`)+'</div><p class="subtle">'+(s.digital?'Trage deine Ergebnisse ein.':'Berechne die Summen auf deinem Arbeitsblatt.')+'</p><div class="task-actions"><button id="next-phase" class="primary wide">Werte vergleichen →</button><p id="action-feedback" class="subtle" role="status">'+esc(nextFeedback)+'</p></div>';
- if(!out&&s.analysis==='compare')return '<div class="kicker">Messreihe</div><h2>Vergleiche die Gesamtenergien.</h2><p class="lead">Welche Aussage trifft auf deine Werte zu?</p><div class="choices"><button data-trend="similar" aria-pressed="'+(s.trend==='similar')+'">Die Summen sind annähernd gleich.</button><button data-trend="different" aria-pressed="'+(s.trend==='different')+'">Die Summen unterscheiden sich deutlich.</button></div><p class="subtle">Wähle eine Aussage und überprüfe sie am Modell.</p><div class="task-actions"><button id="next-phase" class="primary wide" '+(!s.trend&&!teacher?'disabled':'')+'>Modell vergleichen →</button></div>';
- if(!out)return '<div class="kicker">Auswerten</div><h2>Berechne die Energien.</h2><p class="lead">Berechne die Lage- und Bewegungsenergie für A, B und C.</p><div class="formula">'+math(T`E_{\mathrm{pot}}=mgh`)+'</div><div class="formula">'+math(T`E_{\mathrm{kin}}=\frac12mv^2`)+'</div><p class="subtle">Verwende '+math(T`\mathrm{kg},\,\mathrm m,\,\mathrm{m/s}`) +'. Runde auf '+math(T`0{,}001\,\mathrm J`)+'. Vergleiche deine Ergebnisse.</p><div class="task-actions"><button id="next-phase" class="primary wide">'+(s.digital?'Vergleichen →':'Vergleichen →')+'</button><p id="action-feedback" class="subtle" role="status">'+esc(nextFeedback)+'</p></div>';
- return '<div class="kicker">Energien im Verlauf</div><h2>Was bleibt gleich?</h2><p class="lead">Beobachte den Energieverlauf des Pendels ohne Reibung.</p><p class="subtle">Blende die Energiekurven ein. Vergleiche die Gesamtenergie mit deinen Ergebnissen. Erkläre mögliche Abweichungen.</p><div class="task-actions"><div class="instrument-box"><h3>Im Pendel anzeigen</h3><button id="toggle-h" aria-pressed="'+showH+'">Höhe '+math('h')+'</button><button id="toggle-v" aria-pressed="'+showV+'">Vektor '+math(T`\vec v`)+'</button></div><button id="finish" class="primary wide next">Erklären →</button></div>';
+ if(!out)return '<div class="kicker">Auswerten</div><h2>Berechne die Energien.</h2><p class="lead">Berechne die Lage- und Bewegungsenergie für A, B und C.</p><div class="formula formula-pot">'+math(T`E_{\mathrm{pot}}=mgh`)+'</div><div class="formula formula-kin">'+math(T`E_{\mathrm{kin}}=\frac12mv^2`)+'</div><p class="subtle">Verwende '+math(T`\mathrm{kg},\,\mathrm m,\,\mathrm{m/s}`) +'. Runde auf '+math(T`0{,}001\,\mathrm J`)+'. Vergleiche deine Ergebnisse.</p><div class="task-actions"><button id="next-phase" class="primary wide">Zum Modell →</button><p id="action-feedback" class="subtle" role="status">'+esc(nextFeedback)+'</p></div>';
+ return '<div class="kicker">Modell</div><h2>Freie Erkundung</h2><p class="subtle">Alle Darstellungen sind frei wählbar.</p><div class="task-actions">'+backAnalysis('Zu den Rechnungen')+'</div>';
+
 }
 function table(){
  if(!s.digital)return '';
@@ -451,7 +657,7 @@ function bindMeasurements(){
    if(edit){
     const old=s[k][i],next=valid?value/(k==='h'?100:1):null;
     s[k+'Draft'][i]=el.value;s[k][i]=next;
-    if(old!==next){s.checked=false;s.final=false;s.analysis='calc';s.hypothesis=null;s.trend=null;s.sumDraft[i]='';s.sumChecked=false;s.reviewKey=null;s.conclusion=false;delete s.calc[(k==='h'?'pot':'kin')+i];}
+    if(old!==next){s.checked=false;s.final=false;s.analysis='calc';s.compareOp=null;s.modelOp=null;s.sumDraft[i]='';s.diffDraft[i]='';s.sumChecked=false;s.diffChecked=false;s.reviewKey=null;delete s.calc[(k==='h'?'pot':'kin')+i];}
     const bad=[...$('side').querySelectorAll('[data-measure]')].some(e=>e.getAttribute('aria-invalid')==='true');
     $('measure-feedback').textContent=bad?(k==='h'?'Gib die Höhe in Zentimetern ein. Prüfe die Skala.':'Gib den Geschwindigkeitsbetrag als positive Zahl oder null ein.'):'Trage die abgelesenen Werte ein.';
     save();updateNav();
@@ -486,22 +692,45 @@ function adjust(label,id,value,min,max,step,visible=true){
  return '<label for="'+id+'">'+label+'</label><div class="adjust"><button data-adjust="'+id+'" data-delta="-1" aria-label="'+label+' verringern">−</button><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" aria-label="'+label+'"><button data-adjust="'+id+'" data-delta="1" aria-label="'+label+' erhöhen">+</button></div>';
 }
 function calcTable(){
- return '<div class="calc-grid"><div class="calc-row"><span></span><span>'+math(Etex.pot+T`\ (\mathrm J)`)+'</span><span>'+math(Etex.kin+T`\ (\mathrm J)`)+'</span></div>'+letters.map((l,i)=>'<div class="calc-row"><b>'+l+'</b>'+['pot','kin'].map(k=>'<div><input type="text" inputmode="decimal" autocomplete="off" aria-label="'+(k==='pot'?'Potenzielle':'Kinetische')+' Energie Punkt '+l+' in Joule" aria-describedby="calc-hint-'+k+i+'" data-calc="'+k+i+'" value="'+esc(s.calc[k+i]||'')+'"><div class="subtle" id="preview-'+k+i+'"></div><div class="field-hint" id="calc-hint-'+k+i+'"></div></div>').join('')+'</div>').join('')+'<button class="wide" id="check-calc">Berechnungen prüfen</button><div id="calc-feedback" class="subtle" role="status">'+esc(checkedMessage)+'</div></div>';
+ return '<div class="calc-grid"><div class="calc-row"><span></span><span class="calc-head-pot">'+math(Etex.pot+T`\ (\mathrm J)`)+'</span><span class="calc-head-kin">'+math(Etex.kin+T`\ (\mathrm J)`)+'</span></div>'+letters.map((l,i)=>'<div class="calc-row"><b>'+l+'</b>'+['pot','kin'].map(k=>'<div><input type="text" inputmode="decimal" autocomplete="off" aria-label="'+(k==='pot'?'Potenzielle':'Kinetische')+' Energie Punkt '+l+' in Joule" aria-describedby="calc-hint-'+k+i+'" data-calc="'+k+i+'" value="'+esc(s.calc[k+i]||'')+'"><div class="subtle" id="preview-'+k+i+'"></div><div class="field-hint" id="calc-hint-'+k+i+'"></div></div>').join('')+'</div>').join('')+'<button class="wide" id="check-calc">Berechnungen prüfen</button><div id="calc-feedback" class="subtle" role="status">'+esc(checkedMessage)+'</div></div>';
 }
 function ownNumber(k,i){
  const v=n(k==='total'?s.sumDraft[i]:s.calc[k+i]);
  return Number.isFinite(v)&&v>=0?v:null;
 }
 function numberCell(v){return Number.isFinite(v)?math(number(v,3)):'–'}
-function sumTable(){
- return '<table class="table sum-table"><thead><tr><th>Punkt</th><th>'+math(Etex.pot)+'</th><th>'+math(Etex.kin)+'</th><th>'+math(Etex.total)+'</th></tr></thead><tbody>'+letters.map((l,i)=>'<tr><th>'+l+'</th><td>'+numberCell(ownNumber('pot',i))+'</td><td>'+numberCell(ownNumber('kin',i))+'</td><td><input data-sum="'+i+'" inputmode="decimal" autocomplete="off" type="text" aria-label="Gesamtenergie Punkt '+l+' in Joule" aria-describedby="sum-hint-'+i+'" value="'+esc(s.sumDraft[i])+'"><div class="subtle measure-preview" id="sum-preview-'+i+'"></div><div class="field-hint" id="sum-hint-'+i+'"></div></td></tr>').join('')+'</tbody></table><p class="subtle">Alle Energien in '+math(T`\mathrm J`)+'.</p><button id="check-sum" class="wide">Summen prüfen</button><div id="sum-feedback" class="subtle" role="status">'+esc(sumMessage)+'</div>';
+const comboTex={minus:Etex.pot+'-'+Etex.kin,plus:Etex.pot+'+'+Etex.kin};
+const comboName={minus:'Subtrahieren',plus:'Addieren'};
+function operationButtons(kind,selected){
+ return '<div class="operation-picker" role="group" aria-label="Rechenoperation auswählen">'+['minus','plus'].map(op=>'<button data-'+kind+'-op="'+op+'" aria-pressed="'+(selected===op)+'" aria-label="'+comboName[op]+'">'+math(op==='minus'?'-':'+')+' <span>'+comboName[op]+'</span></button>').join('')+'</div>';
 }
-function ownChart(){
- const rows=letters.map((l,i)=>({l,pot:ownNumber('pot',i),kin:ownNumber('kin',i),total:ownNumber('total',i)}));
- if(rows.some(r=>['pot','kin','total'].some(k=>r[k]===null)))return '<div class="notice">Trage deine berechneten Energien ein.</div>';
- const max=Math.max(.001,...rows.flatMap(r=>[r.pot,r.kin,r.total]));
- // Bars use learner-entered energies (including learner-entered totals), never the model reference.
- return '<div class="own-chart"><h3>Meine Energiewerte</h3><div class="own-legend">'+['pot','kin','total'].map(k=>'<span><i class="swatch '+k+'" style="--c:'+colors[k]+'"></i>'+math(Etex[k])+'</span>').join('')+'</div>'+rows.map(r=>'<div class="own-point"><b>'+r.l+'</b><div class="own-point-bars">'+['pot','kin','total'].map(k=>'<div class="own-bar-row"><span>'+math(Etex[k])+'</span><div class="own-track" role="img" aria-label="'+esc(k==='pot'?'Lageenergie':k==='kin'?'Bewegungsenergie':'Gesamtenergie')+'"><i style="--c:'+colors[k]+';width:'+(100*r[k]/max)+'%"></i></div><span>'+math(q(r[k],'J',3))+'</span></div>').join('')+'</div></div>').join('')+'</div>';
+function ownValuesView(){
+ const values=letters.map((_,i)=>['pot','kin'].map(k=>ownNumber(k,i)));
+ if(values.some(row=>row.some(v=>v===null)))return '<div class="notice">Noch keine vollständigen eigenen Energiewerte.</div>';
+ let max=Math.max(.32,...values.flat()),step=.1,limit=.32;
+ if(max>.32){const target=max/4,power=10**Math.floor(Math.log10(target));step=[1,2,5,10].map(a=>a*power).find(a=>a>=target);limit=step*4}
+ const left=48,top=20,bottom=174,right=331,Y=e=>bottom-(bottom-top)*e/limit;
+ let svg='<svg id="own-energy-bars" viewBox="0 0 340 202" role="img" aria-label="Säulendiagramm deiner berechneten Lage- und Bewegungsenergien in A, B und C"><rect width="340" height="202" fill="#FEFFF1"/>';
+ for(let i=0;i<=Math.floor(limit/step+1e-8);i++){const e=i*step,y=Y(e);svg+='<path d="M'+left+' '+y+'H'+right+'" stroke="#33333325"/>'+fo(0,y-9,44,19,number(e,step<1?1:0))}
+ svg+='<path d="M'+left+' '+top+'V'+bottom+'H'+right+'" fill="none" stroke="#333333" stroke-width="1.2"/>'+fo(1,1,45,20,T`E\ (\mathrm J)`);
+ values.forEach((row,i)=>{const x=65+89*i;svg+='<g id="own-point-'+i+'"><rect id="own-focus-'+i+'" x="'+(x-8)+'" y="'+top+'" width="78" height="'+(bottom-top)+'" rx="5" fill="#DBFCFF" stroke="#5899E2" stroke-width="1.3" hidden/>';
+ row.forEach((v,j)=>{const y=Y(v),h=bottom-y;svg+='<rect x="'+(x+31*j)+'" y="'+y+'" width="28" height="'+h+'" rx="2" fill="'+colors[j?'kin':'pot']+'" stroke="#333333" stroke-width="1" visibility="'+(h>1e-8?'visible':'hidden')+'"/>'});
+ svg+=fo(x-3,178,68,23,letters[i])+'</g>'});
+ svg+='</svg>';
+ const table='<table class="table comparison-table own-values-table"><thead><tr><th>Punkt</th><th>'+math(Etex.pot)+'</th><th>'+math(Etex.kin)+'</th></tr></thead><tbody>'+letters.map((l,i)=>'<tr id="own-row-'+i+'"><th scope="row">'+l+'</th>'+values[i].map(v=>'<td>'+numberCell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ return '<p class="subtle model-note">Deine berechneten Werte an A, B und C.</p><div class="graph-wrap">'+svg+'</div><div class="own-energy-legend">'+['pot','kin'].map(k=>'<span><i class="swatch '+k+'" style="--c:'+colors[k]+'"></i>'+math(Etex[k])+'</span>').join('')+'</div>'+table+'<p class="subtle">Einheit: '+math(T`\mathrm J`)+'. Die Markierung folgt der Kugel in der Nähe der Messpunkte.</p>';
+}
+function updateOwnView(v){
+ if(!$('own-energy-bars'))return;
+ for(let i=0;i<letters.length;i++){const near=Math.abs(v.angle-model.angles[i])<.10;show($('own-focus-'+i),near);$('own-row-'+i).classList.toggle('own-near',near)}
+}
+function modelKeys(){return s.modelOp?['pot','kin','total']:['pot','kin']}
+function modelEnergyTex(k){return k!=='total'?Etex[k]:comboTex[s.modelOp]||Etex.total}
+function modelEnergyName(k){return k==='pot'?'Potenzielle Energie':k==='kin'?'Kinetische Energie':s.modelOp==='minus'?'Differenz der Energien':'Addition der Energien'}
+function modelEnergy(k,v){return k!=='total'?v[k]:s.modelOp==='minus'?v.pot-v.kin:v.pot+v.kin}
+function modelSwitches(){
+ const keys=modelKeys();
+ return '<div class="energy-switches '+(keys.length===2?'two-series':'')+'" role="group" aria-label="Darstellungen ein- und ausblenden">'+keys.map(k=>'<button data-series="'+k+'" aria-pressed="'+series[k]+'" aria-label="'+modelEnergyName(k)+'"><span class="energy-switch-name"><i class="swatch '+k+'" style="--c:'+colors[k]+'"></i>'+math(modelEnergyTex(k))+'</span><span class="energy-now" id="now-'+k+'"></span></button>').join('')+'</div>';
 }
 function predictionPanel(){
  return '<div class="prediction"><h3>Deine Vermutung</h3><p class="subtle">Wo erwartest du den größten Geschwindigkeitsbetrag?</p><div class="prediction-choices">'+letters.map((l,i)=>'<button data-prediction="'+i+'" aria-pressed="'+(s.prediction===i)+'">'+l+'</button>').join('')+'</div><p class="subtle">Überprüfe die Vermutung später.</p></div>';
@@ -509,22 +738,77 @@ function predictionPanel(){
 function tipHeader(title,wide=false){
  return '<div class="side-head'+(wide?' only-tips':'')+'">'+(title?'<h2>'+title+'</h2>':'')+'<button id="tips-toggle" class="'+(wide?'wide':'small')+'" aria-expanded="'+tipsOpen+'" aria-controls="tips-panel" aria-label="Tipps und Hilfen">🛈 '+(wide?'Tipps &amp; Hilfen':'Tipps')+'</button></div><div class="tips-panel" id="tips-panel" '+(tipsOpen?'':'hidden')+'></div>';
 }
+function tipContent(){
+ if(s.phase===0&&!s.oriented)return [
+  ['Beobachten','Verfolge die Kugel vom Start bis zur Rückkehr an ihre Ausgangsposition.'],
+  ['Bewegung beschreiben','Achte darauf, wo die Kugel ihre Richtung ändert und wo sie schneller oder langsamer wird.'],
+  ['Beobachtung sichern','Beschreibe auf dem Arbeitsblatt, wie sich die Bewegung im Laufe einer Schwingung verändert.']
+ ];
+ if(s.phase===0)return [
+  ['Messpunkte verstehen','Tippe auf A, B oder C im Arbeitsauftrag. Dort findest du die Bedeutung der Punkte.'],
+  ['Zeitpunkt finden','A ist der linke Umkehrpunkt, B der Tiefpunkt. Suche C rechts auf Höhe des Buchstabens. Nutze bei Bedarf Pause.'],
+  ['Vermutung bilden','Vergleiche die Bewegung bei A, B und C. Überlege, an welchem Punkt der Geschwindigkeitsbetrag am größten sein könnte.']
+ ];
+ if(s.phase===1&&!s.zero)return [
+  ['Bezugshöhe','Beobachte den tiefsten Punkt der Bewegung. Dort legst du die Nulllinie durch die Kugelmitte.'],
+  ['Nulllinie einstellen','Blende die Nulllinie ein. Ziehe sie im Bild nach oben oder unten. Alternativ nutze den Regler.'],
+  ['Kontrollieren','Schalte bei Bedarf Zeitlupe ein. Pausiere nahe B und prüfe die Lage der Linie.']
+ ];
+ if(s.phase===1)return [
+  ['Höhe verstehen','Miss den senkrechten Abstand zwischen Nullniveau und Kugelmitte, nicht die Strecke auf der Pendelbahn.'],
+  ['Lineal benutzen','Verschiebe das Lineal und die Messlinie. Lies die Höhe ab, sobald die Kugel die gewünschte Position erreicht.'],
+  ['Messung prüfen','Wiederhole die Messung bei Bedarf in Zeitlupe. Prüfe, ob du die Werte in Zentimetern notiert hast.']
+ ];
+ if(s.phase===2)return [
+  ['Geschwindigkeit verstehen','Der Geschwindigkeitsbetrag beschreibt, wie schnell die Kugel ist. Die Richtung liegt entlang der Pendelbahn.'],
+  ['Messgerät benutzen','Blende das Gerät ein. Tippe auf Messen, wenn die Kugel A, B oder C erreicht. Der Messwert bleibt stehen.'],
+  ['Messung prüfen','Miss bei Bedarf erneut mit Zeitlupe oder Pause. Notiere den Betrag in m/s und beachte die Bewegungsrichtung.']
+ ];
+ if(s.final)return [
+  ['Balken','Die Balken zeigen die momentanen Werte in Joule.'],
+  ['Zeitverlauf','Das Diagramm zeigt eine Schwingung. Die Markierung bewegt sich mit dem Pendel.'],
+  ['Bedienung','Die Darstellungen lassen sich einzeln ein- und ausschalten. Das Abspieltempo ändert nicht die physikalischen Messwerte.']
+ ];
+ return [
+  ['Einheiten umrechnen','Setze die Masse in Kilogramm und die Höhe in Metern ein. Die Geschwindigkeit muss in m/s vorliegen.'],
+  ['Formeln einsetzen','Setze für jeden Punkt seine gemessene Höhe und seinen Geschwindigkeitsbetrag ein. Quadriere bei der Bewegungsenergie zuerst die Geschwindigkeit.'],
+  ['Rechnung prüfen','Prüfe die Einheiten und deine Taschenrechnereingabe. Runde die Energiewerte erst am Ende auf drei Nachkommastellen in Joule.']
+ ];
+}
+function overlayOn(k){return (k==='h'?showH:showV)??s.final}
+function toggleOverlay(k){
+ if(s.phase!==3)return;
+ if(k==='h')showH=!overlayOn(k);else showV=!overlayOn(k);
+ lastDisplay=-1;draw();
+}
+function tipToggle(d,on,attr='data-tip',accent=''){
+ return '<div class="tip-item"><button '+attr+'="'+d.id+'" class="wide '+accent+'" title="'+esc(d.description)+'" aria-pressed="'+on+'">'+esc(d.name)+'<span class="tip-state">'+(on?'Ein':'Aus')+'</span></button></div>';
+}
 function renderTips(){
  const root=$('tips-panel');if(!root)return;
- const focused=root.contains(document.activeElement)?document.activeElement.dataset.tip:null;
+ const focusEl=root.contains(document.activeElement)?document.activeElement:null;
+ const focusAttr=focusEl&&['tipCategory','tip','overlayTip'].find(k=>focusEl.dataset[k]!==undefined);
+ const focusValue=focusAttr?focusEl.dataset[focusAttr]:null,scroll=root.scrollTop,detailScroll=$('tip-details')?.scrollTop??0;
  root.hidden=!tipsOpen;
  if(!tipsOpen)return;
- const context=s.phase===0?'Beobachte die Bewegung der Kugel.':s.phase===1&&!s.zero?'Lege die Nulllinie durch die Kugelmitte in B.':s.phase===1?'Miss den senkrechten Abstand der Kugelmitte zum Nullniveau.':s.phase===2?'Miss am gewünschten Punkt. Die Anzeige bleibt bis zur nächsten Messung stehen.':s.analysis==='sum'?'Vergleiche deine drei Summen.':s.analysis==='compare'||s.final?'Vergleiche deine Summen. Das Modell berücksichtigt keine Reibung.':'Setze die Masse in Kilogramm und die Höhe in Metern ein. Quadriere den Geschwindigkeitsbetrag.';
- root.innerHTML='<div class="tips-heading"><b>Hilfen</b><button id="close-tips" aria-label="Tipps schließen">×</button></div><p class="subtle context-tip">'+esc(context)+'</p>'+tipDefs.slice(0,tipsUnlocked).map(d=>'<div class="tip-item"><button title="'+esc(d.description)+'" data-tip="'+d.id+'" class="wide" aria-pressed="'+tipFlags[d.id]+'">'+d.name+'<span class="tip-state">'+(tipFlags[d.id]?'Ein':'Aus')+'</span></button></div>').join('')+(tipsUnlocked<tipDefs.length?'<p class="subtle tip-wait" role="status">'+(tipsUnlocked===0?'Weitere Hilfen folgen …':'Weitere Hilfen folgen …')+'</p>':'');
+ const hints=tipContent(), titles=['Darstellungen',...hints.map(x=>x[0])];
+ let detail='';
+ if(activeTip===0){
+  detail='<div class="tip-details" id="tip-details"><p class="subtle">Blende die gewünschten Darstellungen ein oder aus.</p>'+tipDefs.map(d=>tipToggle(d,tipFlags[d.id])).join('')+(s.phase===3?tipToggle({id:'h',name:'Höhe h',description:'Zeigt die Höhe über dem Nullniveau.'},overlayOn('h'),'data-overlay-tip','tip-height')+tipToggle({id:'v',name:'v-Vektor',description:'Zeigt Richtung und Betrag der Geschwindigkeit.'},overlayOn('v'),'data-overlay-tip','tip-speed'):'')+'</div>';
+ }else if(activeTip!==null)detail='<div class="tip-details" id="tip-details"><p class="subtle">'+esc(hints[activeTip-1][1])+'</p></div>';
+ root.innerHTML='<div class="tips-heading"><b>Tipps &amp; Hilfen</b><button id="close-tips" aria-label="Tipps schließen">×</button></div><div class="tip-categories">'+titles.map((name,i)=>'<div><button class="tip-category wide" data-tip-category="'+i+'" aria-expanded="'+(i===activeTip)+'" '+(i===activeTip?'aria-controls="tip-details" ':'')+(i>tipsUnlocked?'disabled ':'')+'><span class="tip-nr">Tipp '+(i+1)+'</span><span class="tip-title">'+esc(name)+'</span><span class="tip-indicator" aria-hidden="true">'+(i>tipsUnlocked?'…':i===activeTip?'−':'+')+'</span></button></div>').join('')+'</div>'+detail+(tipsUnlocked<3?'<p class="subtle tip-wait" role="status">Weitere Tipps werden nach und nach verfügbar.</p>':'');
  $('close-tips').onclick=()=>{tipsOpen=false;$('tips-toggle').setAttribute('aria-expanded','false');renderTips();$('tips-toggle').focus()};
+ root.querySelectorAll('[data-tip-category]').forEach(el=>el.onclick=()=>{const i=+el.dataset.tipCategory;activeTip=activeTip===i?null:i;renderTips()});
  root.querySelectorAll('[data-tip]').forEach(el=>el.onclick=()=>{
   const id=el.dataset.tip;tipFlags[id]=!tipFlags[id];el.setAttribute('aria-pressed',tipFlags[id]);el.querySelector('.tip-state').textContent=tipFlags[id]?'Ein':'Aus';lastDisplay=-1;draw();
  });
- if(focused)root.querySelector('[data-tip="'+focused+'"]')?.focus({preventScroll:true});
+ root.querySelectorAll('[data-overlay-tip]').forEach(el=>el.onclick=()=>toggleOverlay(el.dataset.overlayTip));
+ if(focusAttr){const attr=focusAttr.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());root.querySelector('[data-'+attr+'="'+focusValue+'"]')?.focus({preventScroll:true});}
+ root.scrollTop=scroll;if($('tip-details'))$('tip-details').scrollTop=detailScroll;
 }
 function syncTips(){
  if(tipsStart===null)return;
- const n=Math.min(tipDefs.length,Math.floor((performance.now()-tipsStart)/3000));
+ const n=Math.min(3,Math.floor((performance.now()-tipsStart)/3000));
  if(n>tipsUnlocked){tipsUnlocked=n;if(tipsOpen)renderTips();}
 }
 function bindTips(){
@@ -542,16 +826,16 @@ function side(){
  if(s.phase===1&&!s.zero)return tipHeader('Nullniveau')+'<div class="instrument-box">'+adjust('Nulllinie verschieben','zero-range',zeroH*100,-6,36,1)+'<button class="wide primary" id="set-zero">Nullniveau bestätigen</button><div class="subtle" id="feedback" role="status">'+esc(message||'Lege die Nulllinie durch die Kugelmitte in B.')+'</div></div>';
  if(s.phase===1)return tipHeader('Lineal')+'<button id="toggle-ruler" class="wide" aria-pressed="'+ruler+'">'+(ruler?'Lineal ausblenden':'Lineal einblenden')+'</button>'+(ruler?'<p class="subtle">Verschiebe Lineal und Messlinie im Bild.</p><details id="adjust-details" class="instrument-box" '+(adjustOpen?'open':'')+'><summary>Lineal einstellen</summary>'+adjust('Messlinie verschieben','height-range',markH*100,0,40,1)+adjust('Lineal seitlich verschieben','ruler-range',rulerX,65,548,10)+'</details>':'')+measureEntries('h');
  if(s.phase===2)return tipHeader('Messgerät')+'<button id="toggle-gun" class="wide" aria-pressed="'+gun+'">'+(gun?'Messgerät ausblenden':'Messgerät einblenden')+'</button>'+(gun?'<div class="instrument-box"><p class="subtle">Letzter Messwert</p><div class="readout" id="gun-read">'+(meterReading===null?'—':math(q(meterReading,'v')))+'</div><button id="fire" class="primary wide">Messen</button></div>':'')+measureEntries('v');
- if(!s.final&&s.analysis==='sum')return tipHeader('Summen')+(s.digital?sumTable():'<div class="notice">Vergleiche die Summen auf dem Arbeitsblatt.</div>');
- if(!s.final&&s.analysis==='compare')return tipHeader('Deine Werte')+(s.digital?ownChart():'<div class="notice">Vergleiche deine Summen auf dem Arbeitsblatt.</div>')+(s.prediction!==null?'<p class="subtle">Vermutung: '+letters[s.prediction]+'. Prüfe deine Vermutung anhand der Messwerte.</p>':'');
  if(!s.final)return tipHeader(s.digital?'Berechnung':'Arbeitsblatt')+table()+(s.digital?calcTable():'<p class="subtle">Berechne die Energien auf dem Arbeitsblatt.</p>');
- const tabs=s.digital?'<div class="view-tabs"><button id="view-model" aria-pressed="'+!ownView+'">Modell</button><button id="view-own" aria-pressed="'+ownView+'">Meine Werte</button></div>':'';
- if(ownView&&s.digital)return tipHeader('Eigene Werte')+tabs+ownChart()+'<p class="subtle">Deine berechneten Werte an A, B und C.</p>';
- return tipHeader('Ideales Modell')+tabs+(s.digital&&letters.every((_,i)=>ownNumber('total',i)!==null)?'<div class="own-summary"><b>Deine Summen</b><div>'+letters.map((l,i)=>'<span>'+l+' '+math(q(ownNumber('total',i),'J',3))+'</span>').join('')+'</div></div>':'')+'<p class="subtle model-note">Modellwerte ohne Reibung.</p><div class="graph-wrap" id="graph-wrap"></div><div class="legend">'+['pot','kin','total'].map(k=>'<button data-series="'+k+'" aria-pressed="'+series[k]+'"><span><i class="swatch '+k+'" style="--c:'+colors[k]+'"></i>'+math(Etex[k])+'</span><span class="energy-now" id="now-'+k+'"></span></button>').join('')+'</div><div class="bars">'+['pot','kin','total'].map(k=>'<div class="bar-row" id="barrow-'+k+'"><span>'+math(Etex[k])+'</span><div class="bar-track"><div class="bar-fill" id="bar-'+k+'" style="--c:'+colors[k]+'"></div></div></div>').join('')+'</div>';
+ const tabs='<div class="view-tabs energy-tabs '+(s.digital?'':'two-tabs')+'" role="group" aria-label="Energiedarstellung"><button id="view-model" aria-pressed="'+(!ownView&&energyView==='bars')+'">Balken</button><button id="view-time" aria-pressed="'+(!ownView&&energyView==='time')+'">Zeitverlauf</button>'+(s.digital?'<button id="view-own" aria-pressed="'+ownView+'">Meine Werte</button>':'')+'</div>';
+ if(ownView&&s.digital)return tipHeader('Eigene Werte')+tabs+ownValuesView();
+ return tipHeader('Energien')+tabs+'<p class="subtle model-note">Modellwerte ohne Reibung'+(energyView==='time'?' · eine Schwingung':'')+'</p><div class="graph-wrap" id="graph-wrap"></div>'+modelSwitches()+'<div class="operation-box"><p class="subtle">Darstellungen kombinieren (freiwillig)</p>'+operationButtons('model',s.modelOp)+'</div>';
+
+
 
 }
 function renderUI(){
- nav();$('layout').dataset.phase=String(s.phase);$('layout').classList.toggle('graph-mode',s.phase===3&&(s.final||s.analysis==='sum'||s.analysis==='compare'));$('task').innerHTML=task();$('side').innerHTML=side();renderMath($('task'));renderMath($('side'));$('protocol').classList.toggle('on',s.digital);$('protocol').setAttribute('aria-pressed',s.digital);$('protocol').textContent=s.digital?'Tabelle: ein':'Tabelle: aus';$('teacher').classList.toggle('on',teacher);$('teacher').textContent=teacher?'Lehrkraft aktiv':'Lehrkraft';$('slow').setAttribute('aria-pressed',slow);
+ nav();$('layout').dataset.phase=String(s.phase);$('layout').classList.toggle('graph-mode',s.phase===3&&s.final);$('layout').classList.toggle('final-energy',s.phase===3&&s.final);$('task').innerHTML=task();$('side').innerHTML=side();renderMath($('task'));renderMath($('side'));$('protocol').classList.toggle('on',s.digital);$('protocol').setAttribute('aria-pressed',s.digital);$('protocol').textContent=s.digital?'Tabelle: ein':'Arbeitsblatt';$('protocol').setAttribute('aria-label',s.digital?'Digitaler Modus – zum Arbeitsblatt wechseln':'Arbeitsblatt-Modus – digitale Tabelle einschalten');$('teacher').classList.toggle('on',teacher);$('teacher').textContent=teacher?'Lehrkraft aktiv':'Lehrkraft';syncTempo();
  const action=(id,fn)=>{if($(id))$(id).onclick=fn};
  bindMeasurements();bindTips();bindConcepts();
  action('establish-points',()=>{if(!s.observed&&!teacher)return;s.oriented=true;openConcept=null;save();renderUI()});
@@ -559,31 +843,21 @@ function renderUI(){
 
  action('next-phase',()=>{
   if(s.phase<3){go(s.phase+1);return}
-  if(s.analysis==='calc'){
+  if(!s.final){
    if(maybeReview())return;
    if(s.digital&&!teacher&&!checkCalc()){setActionFeedback('Überprüfe deine Rechnungen.');return}
-   openConclusion();return;
-  }
-  if(s.analysis==='sum'){
-   if(s.digital&&!teacher&&!checkSum()){setActionFeedback('Überprüfe deine Summen.');return}
-   s.analysis='compare';nextFeedback='';save();renderUI();return
-  }
-  if(s.analysis==='compare'&&(s.trend||teacher)){
-   s.final=true;ownView=false;showH=true;showV=true;series={pot:true,kin:true,total:false};running=true;lastFrame=null;save();renderUI()
+   s.analysis='calc';s.final=true;ownView=false;energyView='bars';series={pot:true,kin:true,total:Boolean(s.modelOp)};running=true;lastFrame=null;nextFeedback='';save();renderUI()
   }
  });
- action('view-model',()=>{ownView=false;renderUI()});action('view-own',()=>{ownView=true;renderUI()});
- action('check-sum',checkSum);
+ action('back-analysis',()=>{s.analysis='calc';s.final=false;ownView=false;nextFeedback='';checkedMessage='';sumMessage='';save();renderUI()});
+ action('view-model',()=>{ownView=false;energyView='bars';renderUI()});action('view-time',()=>{ownView=false;energyView='time';renderUI()});action('view-own',()=>{ownView=true;renderUI()});
  $('side').querySelectorAll('[data-prediction]').forEach(b=>b.onclick=()=>{s.prediction=+b.dataset.prediction;save();$('side').querySelectorAll('[data-prediction]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('task').querySelectorAll('[data-trend]').forEach(b=>b.onclick=()=>{s.trend=b.dataset.trend;save();$('task').querySelectorAll('[data-trend]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('next-phase').disabled=false});
+ $('side').querySelectorAll('[data-model-op]').forEach(b=>b.onclick=()=>{s.modelOp=s.modelOp===b.dataset.modelOp?null:b.dataset.modelOp;series.total=Boolean(s.modelOp);save();renderUI();$('side').querySelector('[data-model-op="'+b.dataset.modelOp+'"]')?.focus({preventScroll:true})});
  if($('adjust-details'))$('adjust-details').ontoggle=()=>{adjustOpen=$('adjust-details')?.open||false};
- $('side').querySelectorAll('[data-sum]').forEach(el=>{const i=+el.dataset.sum;function update(edit){const val=n(el.value),preview=$('sum-preview-'+i);if(Number.isFinite(val)&&val>=0&&val<=1e6)setMath(preview,q(val,'J',Math.min(6,(el.value.split(/[.,]/)[1]||'').length)));else{preview.textContent='';delete preview.dataset.lastTex}if(edit){s.sumDraft[i]=el.value;s.sumChecked=false;s.trend=null;el.classList.remove('ok','bad');el.removeAttribute('aria-invalid');$('sum-hint-'+i).textContent='';save();syncCue()}}el.oninput=()=>update(true);update(false)});
-
-
  action('toggle-ruler',()=>{ruler=!ruler;if(ruler){s.usedH=true;save()}else adjustOpen=false;message='';renderUI()});
  action('toggle-gun',()=>{gun=!gun;message='';renderUI()});
  action('set-zero',setZero);action('fire',fire);
- action('toggle-h',()=>{showH=!showH;renderUI()});action('toggle-v',()=>{showV=!showV;renderUI()});action('finish',finish);
+ action('toggle-h',()=>toggleOverlay('h'));action('toggle-v',()=>toggleOverlay('v'));
  action('check-calc',checkCalc);
  [['zero-range','zeroH'],['height-range','markH'],['ruler-range','rulerX']].forEach(([id,k])=>{const el=$(id);if(!el)return;el.oninput=()=>{if(k==='zeroH')zeroH=+el.value/100;if(k==='markH')markH=+el.value/100;if(k==='rulerX')rulerX=+el.value;draw();};});
  $('side').querySelectorAll('[data-adjust]').forEach(el=>el.onclick=()=>{const target=$(el.dataset.adjust);target.value=clamp(+target.value+(+target.step)*(+el.dataset.delta),+target.min,+target.max);target.dispatchEvent(new Event('input'))});
@@ -593,11 +867,11 @@ function renderUI(){
    const val=n(el.value),node=$('preview-'+k);
    if(Number.isFinite(val)&&Math.abs(val)<=1e6)setMath(node,q(val,'J',Math.min(6,(el.value.split(/[.,]/)[1]||'').length)));
    else{node.textContent='';delete node.dataset.lastTex}
-   if(edit){s.calc[k]=el.value;s.checked=false;s.sumChecked=false;s.sumDraft[+k.slice(-1)]='';s.trend=null;el.classList.remove('ok','bad');el.removeAttribute('aria-invalid');$('calc-hint-'+k).textContent='';save();syncCue()}
+   if(edit){s.calc[k]=el.value;s.checked=false;s.sumChecked=false;s.diffChecked=false;s.sumDraft[+k.slice(-1)]='';s.diffDraft[+k.slice(-1)]='';el.classList.remove('ok','bad');el.removeAttribute('aria-invalid');$('calc-hint-'+k).textContent='';save();syncCue()}
   }
   el.oninput=()=>preview(true);preview(false)
  });
- if(s.phase===3&&s.final&&!ownView&&$('graph-wrap')){buildGraph();$('side').querySelectorAll('[data-series]').forEach(el=>el.onclick=()=>{series[el.dataset.series]=!series[el.dataset.series];el.setAttribute('aria-pressed',series[el.dataset.series]);draw();});}
+ if(s.phase===3&&s.final&&!ownView&&$('graph-wrap')){if(energyView==='bars')buildBarChart();else buildGraph();$('side').querySelectorAll('[data-series]').forEach(el=>el.onclick=()=>{series[el.dataset.series]=!series[el.dataset.series];el.setAttribute('aria-pressed',series[el.dataset.series]);lastDisplay=-1;draw();});}
  lastDisplay=-1;draw();
 }
 function start(){if(running)return;running=true;lastFrame=null;message='';draw()}
@@ -620,44 +894,43 @@ function fire(){
  $('live').textContent='Neuer Messwert. Trage ihn beim passenden Punkt ein.';
 }
 function setActionFeedback(text){nextFeedback=text;const el=$('action-feedback');if(el)el.textContent=text}
+const energyTolerance=.0005+1e-9;
+const approximately=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=energyTolerance;
+function calcDiagnosis(k,i,val,expected){
+ if(!Number.isFinite(val))return 'Zahl eingeben.';
+ if(val<0)return 'Energie nicht negativ.';
+ if(approximately(val,expected))return '✓';
+ if(Math.abs(val-Math.round(expected*100)/100)<1e-8)return 'Genauer runden.';
+ if(expected>0&&Math.abs(val/expected-1000)<20)return 'Masse in kg?';
+ if(k==='pot'&&expected>0&&Math.abs(val/expected-100)<2)return 'Höhe in m?';
+ if(k==='kin'&&s.v[i]>.05&&approximately(val,M*s.v[i]/2))return 'Geschwindigkeit quadrieren.';
+ if(k==='kin'&&expected>0&&approximately(val,2*expected))return 'Faktor ½ prüfen.';
+ return 'Rechnung prüfen.';
+}
 function checkCalc(){
  if(!numericH()||!numericV()){checkedMessage='Trage zuerst deine Messwerte ein.';if($('calc-feedback'))$('calc-feedback').textContent=checkedMessage;return false}
- let ok=true,missing=false,rounding=false,unitsError=false;
+ let ok=true,missing=false,rounding=false;
  for(let i=0;i<3;i++)for(const k of ['pot','kin']){
   const el=$('side').querySelector('[data-calc="'+k+i+'"]');if(!el)continue;
   const val=n(el.value),expected=k==='pot'?M*G*s.h[i]:M*s.v[i]**2/2;
-  const good=Number.isFinite(val)&&val>=0&&Math.abs(val-expected)<=.002;
-  const coarse=!good&&Number.isFinite(val)&&Math.abs(val-Math.round(expected*100)/100)<.000001;
-  const factor=!good&&Number.isFinite(val)&&expected>0&&(Math.abs(val/expected-100)<2||Math.abs(val/expected-1000)<20);
-  rounding||=coarse;unitsError||=factor;missing||=!Number.isFinite(val);
+  const diagnosis=calcDiagnosis(k,i,val,expected),good=diagnosis==='✓';
+  rounding||=diagnosis==='Genauer runden.';missing||=!Number.isFinite(val);
   el.classList.toggle('ok',good);el.classList.toggle('bad',!good&&el.value.trim()!=='');el.setAttribute('aria-invalid',String(!good));
-  $('calc-hint-'+k+i).textContent=good?'✓':!Number.isFinite(val)?'Zahl eingeben.':coarse?'Genauer runden.':factor?'Einheit prüfen.':'Rechnung prüfen.';
-  ok&&=good;
+  $('calc-hint-'+k+i).textContent=diagnosis;ok&&=good;
  }
- s.checked=ok;save();checkedMessage=ok?'Die Rechnungen passen zu deinen Messwerten.':missing?'Ergänze alle Werte in Joule.':rounding?'Runde auf Tausendstel Joule.':unitsError?'Prüfe die Einheiten von Masse und Höhe.':'Prüfe die markierten Rechnungen. Hast du den Geschwindigkeitsbetrag quadriert?';
+ s.checked=ok;save();checkedMessage=ok?'Die Rechnungen passen zu deinen Messwerten.':missing?'Ergänze alle Werte in Joule.':rounding?'Runde auf Tausendstel Joule.':'Prüfe die Hinweise an den markierten Feldern.';
  $('calc-feedback').textContent=checkedMessage;if(ok)setActionFeedback('');syncCue();return ok
 }
-function checkSum(){
- let ok=true;
- for(let i=0;i<3;i++){
-  const el=$('side').querySelector('[data-sum="'+i+'"]');if(!el)continue;
-  const val=n(el.value),p=ownNumber('pot',i),k=ownNumber('kin',i);
-  const good=p!==null&&k!==null&&Number.isFinite(val)&&val>=0&&Math.abs(val-p-k)<=.002;
-  el.classList.toggle('ok',good);el.classList.toggle('bad',!good&&el.value.trim()!=='');el.setAttribute('aria-invalid',String(!good));$('sum-hint-'+i).textContent=good?'✓':!Number.isFinite(val)?'Zahl eingeben.':'Addiere deine beiden Werte.';ok&&=good
- }
- s.sumChecked=ok;save();sumMessage=ok?'Deine Summen stimmen.':'Überprüfe deine Summen.';$('sum-feedback').textContent=sumMessage;if(ok)setActionFeedback('');syncCue();return ok
+let modalWasRunning=false;
+function openModal(html){
+ const dialog=$('dialog');if(!dialog.open)modalWasRunning=running;
+ running=false;lastFrame=null;$('dialog-content').innerHTML=html;renderMath($('dialog-content'));
+ const title=$('dialog-content').querySelector('h2');if(title){title.id='dialog-title';title.tabIndex=-1;dialog.setAttribute('aria-labelledby','dialog-title')}
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;title?.focus({preventScroll:true});draw();
 }
-function openModal(html){running=false;$('dialog-content').innerHTML=html;renderMath($('dialog-content'));if(!$('dialog').open)$('dialog').showModal();draw();}
-function closeModal(){$('dialog').close()}
-function openConclusion(){
- openModal('<div class="kicker">Deine Vermutung</div><h2>Welchen Zusammenhang vermutest du?</h2><p>Vergleiche deine Energiewerte und wähle eine Vermutung.</p><div class="choices" id="conclusion-choices">'+['Beide Energien bleiben einzeln ungefähr gleich.','Die Summe aus Lage- und Bewegungsenergie bleibt ungefähr gleich.','Die Differenz der beiden Energien bleibt ungefähr gleich.'].map((v,i)=>'<button data-choice="'+i+'" aria-pressed="'+(s.hypothesis===i)+'">'+v+'</button>').join('')+'</div><p class="subtle" id="choice-feedback" role="status"></p><div class="row"><button id="modal-back">Zurück</button><button id="reveal" class="primary" '+(s.hypothesis===null?'disabled':'')+'>Vermutung prüfen →</button></div>');
- $('modal-back').onclick=closeModal;$('conclusion-choices').querySelectorAll('button').forEach(el=>el.onclick=()=>{s.hypothesis=+el.dataset.choice;save();$('conclusion-choices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));$('choice-feedback').textContent='Überprüfe deine Vermutung.';$('reveal').disabled=false});
- $('reveal').onclick=()=>{s.analysis='sum';s.final=false;s.trend=null;nextFeedback='';closeModal();save();renderUI()};
-}
-function finish(){
- openModal('<div class="kicker">Erkenntnis sichern</div><h2>Was passiert mit der Energie?</h2><p>Vergleiche deine Summen mit dem idealen Modell. Welche Aussage gilt für die mechanische Energie ohne Reibung?</p><div class="choices" id="final-choices"><button data-final="0">Die mechanische Energie wird beim Schwingen verbraucht.</button><button data-final="1">Die Energie wird zwischen Lage- und Bewegungsenergie umgewandelt. Ihre Summe bleibt konstant.</button><button data-final="2">Am tiefsten Punkt besitzt das Pendel keine Energie.</button></div><p class="subtle" id="final-feedback" role="status"></p><div id="transfer-content" class="instrument-box" hidden><h3>Optional: reales Pendel</h3><p class="subtle">Warum erreicht ein reales Pendel nach einiger Zeit eine geringere Höhe?</p><div class="choices"><button data-transfer="0">Energie wird vernichtet.</button><button data-transfer="1">Ein Teil der mechanischen Energie wird in thermische Energie umgewandelt.</button></div><p id="transfer-feedback" class="subtle" role="status"></p></div><div class="row"><button id="modal-back">Zum Pendel</button></div>');
- $('modal-back').onclick=closeModal;$('final-choices').querySelectorAll('button').forEach(el=>el.onclick=()=>{const ok=el.dataset.final==='1';$('final-choices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));$('final-feedback').textContent=ok?'Richtig. Notiere und begründe den Zusammenhang auf deinem Arbeitsblatt.':'Vergleiche die Gesamtenergie in A, B und C.';if(ok){s.conclusion=true;save();show($('transfer-content'),true);}});$('transfer-content').querySelectorAll('[data-transfer]').forEach(b=>b.onclick=()=>{const ok=b.dataset.transfer==='1';$('transfer-content').querySelectorAll('[data-transfer]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('transfer-feedback').textContent=ok?'Richtig. Mechanische Energie wird in thermische Energie umgewandelt. Die Energie von Pendel und Umgebung bleibt insgesamt erhalten.':'Überlege, was Reibung und Luftwiderstand bewirken.'});
-}
+function closeModal(resume=true){const was=modalWasRunning;modalWasRunning=false;$('dialog').close();if(resume!==false&&was&&!document.hidden){running=true;lastFrame=null;draw()}}
+$('dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 function fo(x,y,w,h,tex,classes=''){return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" class="svgtx '+classes+'" data-tex="'+esc(tex)+'"></div></foreignObject>'}
 function initScene(){
  const pos=(a,r)=>[X+r*Math.sin(a),Y+r*Math.cos(a)];
@@ -668,21 +941,68 @@ function initScene(){
  let ticks='';for(let i=0;i<=40;i++){let y=195-i*4.5,major=i%5===0;ticks+='<line x1="1" y1="'+y+'" x2="'+(major?23:13)+'" y2="'+y+'" stroke="#333333" stroke-width="'+(major?1.4:.8)+'"/>';if(major)ticks+=fo(23,y-10,36,20,number(i,0))}
  ticks+=fo(7,-29,44,17,T`\mathrm{cm}`);$('ruler-ticks').innerHTML=ticks;renderMath($('scene'));
 }
-const gx=47,gy=15,gw=294,gh=158,gmin=0,gmax=.32;
+const gx=47,gy=15,gw=294,gh=158,gmax=.32;
+function graphMin(){return s.modelOp==='minus'?-.32:0}
+function graphTicks(){return s.modelOp==='minus'?[-.3,-.2,-.1,0,.1,.2,.3]:[0,.1,.2,.3]}
 function graphX(t){return gx+gw*t/model.period}
-function graphY(e){return gy+gh*(1-e/gmax)}
+function graphY(e){return gy+gh*(gmax-e)/(gmax-graphMin())}
 function buildGraph(){
- const path=k=>{let a=[];for(let i=0;i<=240;i++){let time=model.period*i/240;const v=model.at(time);a.push((i?'L':'M')+graphX(time).toFixed(2)+' '+graphY(v[k]).toFixed(2));}return a.join(' ')};
- let html='<svg viewBox="0 0 362 224" role="img" aria-label="Energie-Zeit-Diagramm einer Pendelschwingung"><rect x="0" y="0" width="362" height="224" fill="#FEFFF1"/>';
- for(let i=0;i<=3;i++){let e=i*.1,y=graphY(e);html+='<path d="M'+gx+' '+y+'H'+(gx+gw)+'" stroke="#33333325"/>'+fo(0,y-10,42,20,number(e,1));}
+ const path=k=>{let a=[];for(let i=0;i<=240;i++){let time=model.period*i/240;const v=model.at(time);a.push((i?'L':'M')+graphX(time).toFixed(2)+' '+graphY(modelEnergy(k,v)).toFixed(2));}return a.join(' ')};
+ let html='<svg viewBox="0 0 362 224" role="img" aria-label="Energie-Zeit-Diagramm einer Pendelschwingung. Die Markierung wiederholt sich nach jeder Schwingung."><rect x="0" y="0" width="362" height="224" fill="#FEFFF1"/>';
+ for(const e of graphTicks()){let y=graphY(e);html+='<path d="M'+gx+' '+y+'H'+(gx+gw)+'" stroke="#33333325"/>'+fo(0,y-10,42,20,number(e,1));}
  for(let i=0;i<=4;i++){let x=graphX(model.period*i/4);html+='<path d="M'+x+' '+gy+'V'+(gy+gh)+'" stroke="#33333325"/>'+fo(x-22,gy+gh+4,44,20,number(model.period*i/4,2));}
- html+='<path d="M'+gx+' '+gy+'V'+(gy+gh)+'H'+(gx+gw)+'" stroke="#333333" stroke-width="1.5" fill="none"/>'+fo(1,1,45,20,T`E\ (\mathrm J)`)+fo(284,197,68,21,T`t\ (\mathrm s)`);
- for(const k of ['pot','kin','total']){
+ html+='<path d="M'+gx+' '+gy+'V'+(gy+gh)+'H'+(gx+gw)+'" stroke="#333333" stroke-width="1.5" fill="none"/>';
+ if(graphMin()<0)html+='<path d="M'+gx+' '+graphY(0)+'H'+(gx+gw)+'" stroke="#333333" stroke-width="1.2"/>';
+ html+=fo(1,1,45,20,T`E\ (\mathrm J)`)+fo(284,197,68,21,T`t\ (\mathrm s)`);
+ for(const k of modelKeys()){
   const d=path(k),dash=k==='kin'?' stroke-dasharray="9 5"':k==='total'?' stroke-dasharray="2 4"':'';
   html+='<g id="curve-'+k+'">'+(k!=='total'?'<path d="'+d+'" stroke="#333333" stroke-width="4.8"'+dash+' fill="none"/>':'')+'<path d="'+d+'" stroke="'+colors[k]+'" stroke-width="'+(k==='total'?3:2.9)+'"'+dash+' fill="none"/></g><circle id="cursor-'+k+'" r="4.6" fill="'+colors[k]+'" stroke="#333333" stroke-width="1.5"/>';
  }
  html+='<line id="graph-cursor" x1="'+gx+'" x2="'+gx+'" y1="'+gy+'" y2="'+(gy+gh)+'" stroke="#333333" stroke-opacity=".65" stroke-width="1.3" stroke-dasharray="3 3"/></svg>';
  $('graph-wrap').innerHTML=html;renderMath($('graph-wrap'));
+}
+const barAxis={x:48,top:22,bottom:190,max:.32};
+function barY(e){return barAxis.bottom-(barAxis.bottom-barAxis.top)*(clamp(e,graphMin(),barAxis.max)-graphMin())/(barAxis.max-graphMin())}
+function buildBarChart(){
+ const {x,top,bottom}=barAxis,keys=modelKeys();
+ let html='<svg id="energy-bars" viewBox="0 0 340 222" role="img" aria-label="Balkendiagramm der ausgewählten Darstellungen. Gemeinsame Skala in Joule."><rect width="340" height="222" fill="#FEFFF1"/>';
+ for(const e of graphTicks()){const y=barY(e);html+='<line x1="'+x+'" y1="'+y+'" x2="331" y2="'+y+'" stroke="#33333325"/>'+fo(0,y-10,43,20,number(e,1))}
+ html+='<path d="M'+x+' '+top+'V'+bottom+'H331" stroke="#333333" stroke-width="1.2" fill="none"/>';
+ if(graphMin()<0)html+='<path d="M'+x+' '+barY(0)+'H331" stroke="#333333" stroke-width="1.2"/>';
+ html+=fo(1,0,45,20,T`E\ (\mathrm J)`);
+ keys.forEach((k,i)=>{
+  const bx=keys.length===2?86+i*140:67+i*89,w=keys.length===2?82:63;
+  html+='<g id="barrow-'+k+'"><rect x="'+bx+'" y="'+top+'" width="'+w+'" height="'+(bottom-top)+'" rx="3" fill="#33333306" stroke="#33333315"/><rect id="bar-'+k+'" x="'+bx+'" y="'+barY(0)+'" width="'+w+'" height="0" fill="'+colors[k]+'" stroke="#333333" stroke-width="1" rx="2"/>'+fo(bx-12,194,w+24,24,k==='total'?(s.modelOp==='minus'?'-':'+'):modelEnergyTex(k))+'</g>';
+ });
+ $('graph-wrap').innerHTML=html+'</svg>';renderMath($('graph-wrap'))
+}
+function updateEnergyView(v,refresh){
+ if(!$('graph-wrap'))return;
+ const cursor=$('graph-cursor'),x=cursor?graphX(phaseTime()):0;
+ if(cursor)svgAttr(cursor,{x1:x,x2:x});
+ for(const k of modelKeys()){
+  const value=modelEnergy(k,v),column=$('barrow-'+k),bar=$('bar-'+k),curve=$('curve-'+k),point=$('cursor-'+k);
+  if(column)show(column,series[k]);
+  if(bar){const y=barY(value),base=barY(0);svgAttr(bar,{y:Math.min(y,base),height:Math.abs(base-y)});bar.style.visibility=Math.abs(value)>1e-10?'visible':'hidden'}
+  if(curve)show(curve,series[k]);
+  if(point){show(point,series[k]);svgAttr(point,{cx:x,cy:graphY(value)})}
+  if(refresh){
+   const val=$('now-'+k);if(!val)continue;
+   if(series[k])setMath(val,q(value,'J',3));else{val.textContent='Aus';delete val.dataset.lastTex}
+  }
+ }
+}
+function updateOverlayControls(available){
+ show($('live-values'),available);
+ if(!available)return;
+ for(const k of ['h','v']){
+  const on=overlayOn(k);
+  $('toggle-'+k).setAttribute('aria-pressed',String(on));
+  show($(k+'-live'),on);
+  show($(k+'-off'),!on);
+  const tip=$('tips-panel')?.querySelector('[data-overlay-tip="'+k+'"]');
+  if(tip&&tip.getAttribute('aria-pressed')!==String(on)){tip.setAttribute('aria-pressed',String(on));tip.querySelector('.tip-state').textContent=on?'Ein':'Aus';}
+ }
 }
 function draw(){
  const v=model.at(t),a=v.angle;
@@ -693,7 +1013,7 @@ function draw(){
  show($('swing-arc'),tipFlags.path);
  show($('angle-readout'),tipFlags.angle);show($('angle-scale'),tipFlags.angle);show($('angle-arc'),tipFlags.angle);show($('vertical'),tipFlags.angle);
  show($('time-readout'),tipFlags.time);
- const isZero=s.phase===1&&!s.zero&&nullVisible, showNull=isZero||s.phase>=1&&s.zero||s.phase===3&&s.final;
+ const isZero=s.phase===1&&!s.zero&&nullVisible, showNull=isZero||s.phase>=1&&s.zero||s.phase===3&&(s.final||overlayOn('h'));
  if(isZero&&Math.abs(zeroH-lastZero)>1e-8){lineMoved=true;lastZero=zeroH}
  show($('null-guide'),showNull);const nh=isZero?zeroH:0,ny=positionHeight(nh);
  svgAttr($('null-line'),{y1:ny,y2:ny});svgAttr($('null-handle'),{y:ny-13.5});svgAttr($('null-label'),{y:ny+18});show($('null-handle'),isZero);
@@ -702,41 +1022,54 @@ function draw(){
  $('ruler-group').setAttribute('transform','translate('+rulerX+' '+(Y0-195)+')');
  const hy=positionHeight(markH);svgAttr($('height-helper'),{y1:hy,y2:hy});svgAttr($('height-handle'),{y:hy-14});svgAttr($('height-knob'),{cy:hy});svgAttr($('height-label'),{y:hy-10});
  const showGun=s.phase===2&&gun;show($('gun'),showGun);$('beam').setAttribute('d','M101 387 L'+v.x+' '+v.y);
- const final=s.phase===3&&s.final;show($('live-values'),final);show($('h-live'),showH);show($('v-live'),showV);
- show($('height-overlay'),final&&showH);show($('velocity-overlay'),final&&showV);
+ const energyPhase=s.phase===3,final=energyPhase&&s.final;updateOverlayControls(energyPhase);
+ show($('height-overlay'),energyPhase&&overlayOn('h'));show($('velocity-overlay'),energyPhase&&overlayOn('v'));
  let side=v.x<100?1:v.x>520?-1:v.vx>=0?-1:1;let hx=v.x+side*39;svgAttr($('h-shadow'),{x1:v.x,y1:v.y,x2:hx,y2:v.y});svgAttr($('h-arrow'),{x1:hx,y1:v.y,x2:hx,y2:Y0});const heightPx=v.h*S;show($('h-arrow'),heightPx>.5);show($('h-fo'),heightPx>13);for(const key of ['marker-start','marker-end']){if(heightPx>13)$('h-arrow').setAttribute(key,'url(#arrow-height)');else $('h-arrow').removeAttribute(key)}svgAttr($('h-fo'),{x:clamp(hx+(side>0?4:-32),2,587),y:clamp((v.y+Y0)/2-14,0,Y0-25)});
  const vx=v.x+48*v.vx,vy=v.y+48*v.vy;svgAttr($('v-arrow'),{x1:v.x,y1:v.y,x2:vx,y2:vy});show($('v-arrow'),v.v>.015);show($('v-fo'),v.v>.12);if(v.v*48>12)$('v-arrow').setAttribute('marker-end','url(#arrow-green)');else $('v-arrow').removeAttribute('marker-end');svgAttr($('v-fo'),{x:clamp(vx-16,2,585),y:clamp(vy-31,0,400)});
- if(performance.now()-lastDisplay>65||!running||lastDisplay<0){
+ const refresh=performance.now()-lastDisplay>65||!running||lastDisplay<0;
+ if(refresh){
   lastDisplay=performance.now();if(tipFlags.angle)setMath($('angle-value'),T`\varphi=`+q(a*180/Math.PI,'deg',0));if(tipFlags.time)setMath($('time-value'),'t='+q(t,'s',2));
-  if(final){setMath($('h-value'),'h');setMath($('v-value'),T`\vec v`);setMath($('h-live'),'h='+q(v.h*100,'cm',1));setMath($('v-live'),'v='+q(v.v,'v',2));}
+  if(energyPhase){setMath($('h-value'),'h');setMath($('v-value'),T`\vec v`);if(overlayOn('h'))setMath($('h-live'),q(v.h*100,'cm',1));if(overlayOn('v'))setMath($('v-live'),q(v.v,'v',2));}
  }
- $('running-state').textContent=running?'Läuft':'Pausiert';$('running-state').classList.toggle('running',running);$('start').disabled=running;$('pause').disabled=!running;$('single-step').disabled=running;show($('single-step'),tipFlags.time);show($('slow'),s.phase!==0||tipFlags.time);
- const note=$('motion-note');show($('secondary-controls'),s.phase!==0||tipFlags.time);
+ const motionState=running?'Läuft':'Pausiert';if($('running-state').textContent!==motionState)$('running-state').textContent=motionState;$('running-state').classList.toggle('running',running);$('start').disabled=running;$('pause').disabled=!running;$('single-step').disabled=running;show($('single-step'),tipFlags.time);
+ const note=$('motion-note');show($('secondary-controls'),true);
  if(s.phase===0)note.textContent='';
  else if(measurement)note.textContent=running?'Pendel schwingt weiter.':'Pendel pausiert.';
  else note.textContent=s.final?'':'';
- if(final&&$('graph-cursor')){const x=graphX(phaseTime());svgAttr($('graph-cursor'),{x1:x,x2:x});for(const k of ['pot','kin','total']){show($('curve-'+k),series[k]);show($('cursor-'+k),series[k]);show($('barrow-'+k),series[k]);svgAttr($('cursor-'+k),{cx:x,cy:graphY(v[k])});$('bar-'+k).style.width=clamp(100*v[k]/E0,0,100)+'%';if(series[k])setMath($('now-'+k),q(v[k],'J',3));else{$('now-'+k).textContent='aus';delete $('now-'+k).dataset.lastTex;}}}
+ if(final){if(ownView)updateOwnView(v);else updateEnergyView(v,refresh)}
  syncCue();
 }
 function pointerLocal(e){const pt=$('scene').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform($('scene').getScreenCTM().inverse())}
 function drag(id,kind){const el=$(id);let pid=null,offset=0;el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button>0)return;e.preventDefault();pid=e.pointerId;el.setPointerCapture(pid);if(kind==='ruler')offset=pointerLocal(e).x-rulerX;move(e)});const move=e=>{if(pid!==e.pointerId)return;const p=pointerLocal(e);if(kind==='ruler'){rulerX=clamp(p.x-offset,65,548);if($('ruler-range'))$('ruler-range').value=rulerX;}else{let h=clamp(Math.round((Y0-p.y)/S*100)/100,kind==='zero'?-.06:0,kind==='zero'?.36:.4);if(kind==='zero'){zeroH=h;if($('zero-range'))$('zero-range').value=h*100;}else{markH=h;if($('height-range'))$('height-range').value=h*100;}}draw()};el.addEventListener('pointermove',move);['pointerup','pointercancel','lostpointercapture'].forEach(event=>el.addEventListener(event,()=>pid=null))}
-function frame(now){if(running){if(lastFrame!==null)advance(Math.max(0,(now-lastFrame)/1000)*(slow?.25:1));lastFrame=now;draw();}else lastFrame=null;requestAnimationFrame(frame)}
+function frame(now){if(running){if(lastFrame!==null)advance(Math.max(0,(now-lastFrame)/1000)*playbackRate());lastFrame=now;draw();}else lastFrame=null;requestAnimationFrame(frame)}
 $('start').onclick=start;$('pause').onclick=pause;$('reset-motion').onclick=resetMotion;
-$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);};
+$('tempo-range').addEventListener('input',e=>{const rate=playbackRates[Number(e.target.value)];if(!rate)return;s.tempo=rate;lastFrame=null;syncTempo();save()});
 $('single-step').onclick=()=>{if(!running){advance(.01);draw()}};
 $('protocol').onclick=()=>{
- s.digital=!s.digital;ownView=false;if(s.digital&&s.phase===3){if(!['pot','kin'].every(k=>letters.every((_,i)=>ownNumber(k,i)!==null))){s.analysis='calc';s.final=false;s.checked=false}else if(!letters.every((_,i)=>ownNumber('total',i)!==null)&&s.analysis==='compare'){s.analysis='sum';s.final=false;s.sumChecked=false}ownView=false;}save();
+ s.digital=!s.digital;ownView=false;if(s.digital&&s.phase===3){if(!['pot','kin'].every(k=>letters.every((_,i)=>ownNumber(k,i)!==null))){s.analysis='calc';s.final=false;s.checked=false}ownView=false;}save();
  if(s.digital&&!teacher&&s.phase>1&&!numericH()){go(1);return;}
  if(s.digital&&!teacher&&s.phase>2&&!numericV()){go(2);return;}
  renderUI()
 };
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}else{say('Vollbild ist nicht verfügbar.');openModal('<h2>Vollbild</h2><p>Vollbild ist in diesem Browser nicht verfügbar. Nutze auf dem iPad das Querformat.</p><button id="modal-back" class="wide">Weiter</button>');$('modal-back').onclick=closeModal}}catch(e){openModal('<h2>Vollbild nicht verfügbar</h2><p>Nutze auf dem iPad das Querformat.</p><button id="modal-back">Weiter</button>');$('modal-back').onclick=closeModal}};
-$('teacher').onclick=()=>{if(teacher){teacher=false;if(teacherSnapshot){s=JSON.parse(teacherSnapshot.data);t=teacherSnapshot.t;tipFlags=teacherSnapshot.tipFlags;tipsStart=teacherSnapshot.tipsStart;tipsUnlocked=teacherSnapshot.tipsUnlocked;teacherSnapshot=null;}go(s.phase);return}
+$('teacher').onclick=()=>{
+ if(teacher){
+  teacher=false;
+  if(teacherSnapshot){
+   ({s,t,running,ruler,gun,meterReading,zeroH,markH,rulerX,showH,showV,series,tipFlags,tipsStart,tipsUnlocked,activeTip,tipsOpen,openConcept,nullVisible,lineMoved,lastZero,adjustOpen,ownView,energyView,message,checkedMessage,sumMessage,nextFeedback}=teacherSnapshot);
+   teacherSnapshot=null;lastFrame=null;lastDisplay=-1;save();renderUI();
+  }
+  return;
+ }
  openModal('<h2>Lehrkraftmodus</h2><p>Alle Lernphasen freischalten.</p><form id="teacher-form"><label for="pin">Passwort</label><input id="pin" type="password" autocomplete="off"><div id="pin-feedback" class="subtle" role="status"></div><div class="row"><button type="button" id="modal-back">Abbrechen</button><button type="submit" class="primary">Freischalten</button></div></form>');
- $('modal-back').onclick=closeModal;$('teacher-form').onsubmit=e=>{e.preventDefault();if($('pin').value==='Erhaltung18.12'){teacherSnapshot={data:JSON.stringify(s),t,tipFlags:{...tipFlags},tipsStart,tipsUnlocked};teacher=true;closeModal();renderUI();}else $('pin-feedback').textContent='Falsches Passwort.'};
+ $('modal-back').onclick=closeModal;$('teacher-form').onsubmit=e=>{e.preventDefault();if($('pin').value==='Erhaltung18.12'){
+  teacherSnapshot={s:JSON.parse(JSON.stringify(s)),t,running:modalWasRunning,ruler,gun,meterReading,zeroH,markH,rulerX,showH,showV,series:{...series},tipFlags:{...tipFlags},tipsStart,tipsUnlocked,activeTip,tipsOpen,openConcept,nullVisible,lineMoved,lastZero,adjustOpen,ownView,energyView,message,checkedMessage,sumMessage,nextFeedback};
+  teacher=true;closeModal();renderUI();
+ }else $('pin-feedback').textContent='Falsches Passwort.'};
 };
-$('reset-all').onclick=()=>{openModal('<h2>Lernpfad neu beginnen?</h2><p>Deine bisherigen Messwerte und Ergebnisse werden gelöscht.</p><div class="row"><button id="modal-back">Abbrechen</button><button id="confirm-reset" class="primary">Neu beginnen</button></div>');$('modal-back').onclick=closeModal;$('confirm-reset').onclick=()=>{s=fresh();t=0;teacher=false;teacherSnapshot=null;ownView=false;adjustOpen=false;sumMessage='';nextFeedback='';transferChoice=null;openConcept=null;nullVisible=false;lineMoved=false;lastZero=.08;tipsOpen=false;tipsStart=null;tipsUnlocked=0;tipFlags={path:false,angle:false,time:false};slow=false;ruler=false;gun=false;meterReading=null;zeroH=.08;markH=.10;rulerX=548;message='';running=false;closeModal();save();renderUI();}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('reset-all').onclick=()=>{openModal('<h2>Lernpfad neu beginnen?</h2><p>Deine bisherigen Messwerte und Ergebnisse werden gelöscht.</p><div class="row"><button id="modal-back">Abbrechen</button><button id="confirm-reset" class="primary">Neu beginnen</button></div>');$('modal-back').onclick=closeModal;$('confirm-reset').onclick=()=>{s=fresh();series={pot:true,kin:true,total:false};t=0;teacher=false;teacherSnapshot=null;ownView=false;energyView='bars';adjustOpen=false;sumMessage='';nextFeedback='';transferChoice=null;openConcept=null;nullVisible=false;lineMoved=false;lastZero=.08;tipsOpen=false;activeTip=null;tipsStart=null;tipsUnlocked=0;showH=null;showV=null;tipFlags={path:false,angle:false,time:false};ruler=false;gun=false;meterReading=null;zeroH=.08;markH=.10;rulerX=548;message='';running=false;closeModal(false);save();renderUI();}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){modalWasRunning=false;pause()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tipsOpen&&!$('dialog').open){tipsOpen=false;$('tips-toggle')?.setAttribute('aria-expanded','false');renderTips();$('tips-toggle')?.focus()}});
 initScene();drag('null-handle','zero');drag('height-handle','height');drag('ruler-group','ruler');renderMath();renderUI();setInterval(syncTips,150);requestAnimationFrame(frame);
 
 </script>
