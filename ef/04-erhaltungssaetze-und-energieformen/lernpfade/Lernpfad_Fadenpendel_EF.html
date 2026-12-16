@@ -1108,7 +1108,7 @@ function draw(){
  const vx=v.x+48*v.vx,vy=v.y+48*v.vy;svgAttr($('v-arrow'),{x1:v.x,y1:v.y,x2:vx,y2:vy});show($('v-arrow'),v.v>.015);show($('v-fo'),v.v>.12);if(v.v*48>12)$('v-arrow').setAttribute('marker-end','url(#arrow-green)');else $('v-arrow').removeAttribute('marker-end');svgAttr($('v-fo'),{x:clamp(vx-16,2,585),y:clamp(vy-31,0,400)});
  const refresh=performance.now()-lastDisplay>65||!running||lastDisplay<0;
  if(refresh){
-  lastDisplay=performance.now();if(tipFlags.angle)setMath($('angle-value'),T`\varphi=`+q(a*180/Math.PI,'deg',0));if(tipFlags.time)setMath($('time-value'),'t='+q(t,'s',2));
+  lastDisplay=performance.now();if(tipFlags.angle)setMath($('angle-value'),T`\theta=`+q(a*180/Math.PI,'deg',0));if(tipFlags.time)setMath($('time-value'),'t='+q(t,'s',2));
   if(energyPhase){setMath($('h-value'),'h');setMath($('v-value'),T`\vec v`);if(overlayOn('h'))setMath($('h-live'),q(v.h*100,'cm',1));if(overlayOn('v'))setMath($('v-live'),q(v.v,'v',2));}
  }
  const motionState=running?'Läuft':'Pausiert';if($('running-state').textContent!==motionState)$('running-state').textContent=motionState;$('running-state').classList.toggle('running',running);$('start').disabled=running;$('pause').disabled=!running;$('single-step').disabled=running;show($('single-step'),tipFlags.time);
