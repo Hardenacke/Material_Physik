@@ -29,6 +29,7 @@ for (const file of ["index.html", "data.json"]) {
 }
 
 copy(path.join(ROOT, "assets"), path.join(SITE, "assets"));
+copy(path.join(ROOT, "werkzeuge"), path.join(SITE, "werkzeuge"));
 
 for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   if (!entry.isDirectory() || !isContentRoot(entry.name)) continue;
